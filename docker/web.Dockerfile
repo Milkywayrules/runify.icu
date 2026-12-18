@@ -5,7 +5,7 @@ COPY . .
 RUN bun install --frozen-lockfile
 ENV NEXT_TELEMETRY_DISABLED=1
 # `node` runs Next itself; bun only resolves the script (AD-7).
-RUN cd apps/web && node ../../node_modules/next/dist/bin/next build
+RUN cd apps/web && node node_modules/next/dist/bin/next build
 
 FROM node:24-slim
 WORKDIR /app
