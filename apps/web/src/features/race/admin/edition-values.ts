@@ -1,0 +1,98 @@
+import {
+  type Edition,
+  EditionFields,
+  type EventStatus,
+  editionProblems,
+  type RaceLink,
+  type Sport,
+} from "@runify/validation";
+import type { z } from "zod";
+import { fieldErrors } from "./field-errors";
+
+export interface EditionValues {
+  title: string;
+  sport: Sport;
+  startDate: string | null;
+  endDate: string | null;
+  timezone: string;
+  venue: string;
+  city: string;
+  province: string;
+  country: string;
+  organizerName: string;
+  description: string;
+  registrationOpensOn: string | null;
+  registrationClosesOn: string | null;
+  eventStatus: EventStatus;
+  links: RaceLink[];
+}
+
+export type EditionPayload = z.input<typeof EditionFields>;
+
+export const emptyEdition: EditionValues = {
+  title: "",
+  sport: "running",
+  startDate: null,
+  endDate: null,
+  timezone: "Asia/Jakarta",
+  venue: "",
+  city: "",
+  province: "",
+  country: "ID",
+  organizerName: "",
+  description: "",
+  registrationOpensOn: null,
+  registrationClosesOn: null,
+  eventStatus: "scheduled",
+  links: [],
+};
+
+export const editionToValues = (e: Edition): EditionValues => ({
+  title: e.title,
+  sport: e.sport,
+  startDate: e.startDate,
+  endDate: e.endDate,
+  timezone: e.timezone,
+  venue: e.venue ?? "",
+  city: e.city ?? "",
+  province: e.province ?? "",
+  country: e.country,
+  organizerName: e.organizerName ?? "",
+  description: e.description ?? "",
+  registrationOpensOn: e.registrationOpensOn,
+  registrationClosesOn: e.registrationClosesOn,
+  eventStatus: e.eventStatus,
+  links: e.links,
+});
+
+const text = (value: string) => value.trim() || null;
+
+export const editionPayload = (v: EditionValues): EditionPayload => ({
+  title: v.title.trim(),
+  sport: v.sport,
+  startDate: v.startDate || null,
+  endDate: v.endDate || null,
+  timezone: v.timezone,
+  venue: text(v.venue),
+  city: text(v.city),
+  province: text(v.province),
+  country: v.country.trim().toUpperCase(),
+  organizerName: text(v.organizerName),
+  description: text(v.description),
+  registrationOpensOn: v.registrationOpensOn || null,
+  registrationClosesOn: v.registrationClosesOn || null,
+  eventStatus: v.eventStatus,
+  links: v.links.map((link) => ({ ...link, label: link.label.trim(), url: link.url.trim() })),
+});
+
+export function validateEdition(values: EditionValues): Record<string, string> {
+  const payload = editionPayload(values);
+  const parsed = EditionFields.safeParse(payload);
+  const problems = editionProblems({
+    startDate: payload.startDate ?? null,
+    endDate: payload.endDate ?? null,
+    registrationOpensOn: payload.registrationOpensOn ?? null,
+    registrationClosesOn: payload.registrationClosesOn ?? null,
+  });
+  return { ...problems, ...(parsed.success ? {} : fieldErrors(parsed.error)) };
+}
