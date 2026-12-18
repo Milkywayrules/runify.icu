@@ -32,11 +32,11 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 
 - **CAP-2**
   - **intent:** Users can sign in and maintain a session using **email/password** or **magic link** (login auth only).
-  - **success:** Protected routes reject anonymous callers; OAuth activity providers are not login methods in v1.
+  - **success:** Protected routes reject anonymous callers; a password account gets no session until its email is verified; magic-link, verification and reset emails are actually delivered over SMTP; OAuth activity providers are not login methods in v1.
 
 - **CAP-3**
   - **intent:** Logged-in runners add **catalog category rows** to a **private** schedule, see **live** catalog field values on hub list/cards, and attach personal **status**, **notes**, and **hub visibility** per entry.
-  - **success:** Hub UI shows live catalog-backed fields (not link-only stubs); entries cannot reference free-text races; `hub_visibility` follows **active → archived → deleted** with hard delete **only from archived** (see [`entity-status-and-audit.md`](entity-status-and-audit.md) and [`../brief-runify-icu/diagrams.md`](../brief-runify-icu/diagrams.md)).
+  - **success:** Hub UI shows live catalog-backed fields (not link-only stubs); entries cannot reference free-text races; an unpublished or cancelled race stays on its owner's hub with a badge; entries move **active ⇄ archived** and are physically deleted **only from archived** (see [`entity-status-and-audit.md`](entity-status-and-audit.md) and [`../brief-runify-icu/diagrams.md`](../brief-runify-icu/diagrams.md)).
 
 - **CAP-4**
   - **intent:** The system enforces **RBAC** for **runner**, **race_admin**, and **platform_super_admin** on every mutating operation.
@@ -51,12 +51,24 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **success:** At least one suggestion traverses **submitted → in_review → accepted** (catalog row created/updated) or **rejected** with `workflow_status` recorded per [`entity-status-and-audit.md`](entity-status-and-audit.md).
 
 - **CAP-7**
-  - **intent:** When catalog data changes on a **category row** saved on a runner’s schedule, the schedule reflects the change immediately (live join) and **only runners who saved that row** receive **in-app** notification of the change.
+  - **intent:** When catalog data changes on a **category row** or its **event edition** saved on a runner’s active schedule, the schedule reflects the change immediately (live join) and **only runners with an active save** receive **in-app** notification of the change.
   - **success:** Domain API emits a **scoped** event (see [`events-notifications.md`](events-notifications.md)); notification module ingests and delivers to per-user inbox; **no** app-wide “catalog updated” broadcast; catalog/schedule code does not own templates, inbox, or delivery logic.
 
 - **CAP-8**
   - **intent:** **Platform super-admins** manage accounts, role assignment, and platform configuration through the **ops** namespace.
-  - **success:** Super-admin can assign roles and change platform settings; catalog editorial remains the responsibility of **race_admin** under **race**, not ops.
+  - **success:** Super-admin can assign roles and change platform settings; catalog editorial remains the responsibility of **race_admin** under **race**, not ops; the last remaining super-admin cannot be demoted.
+
+- **CAP-9**
+  - **intent:** The catalog covers **multisport** races as well as running, so one hub holds a runner's triathlon and marathon season.
+  - **success:** A race admin publishes a sprint triathlon whose category row lists ordered swim, bike and run legs with distances; the public catalog filters by sport and shows the legs.
+
+- **CAP-10**
+  - **intent:** Runners see their saved races in the calendar app they already use.
+  - **success:** A private ICS URL lists the runner's active, dated entries, reflects live catalog data, and stops working as soon as the runner revokes or regenerates it.
+
+- **CAP-11**
+  - **intent:** The hub reads as a **season**, not a list: what is next, what clashes, what closes soon, what it costs.
+  - **success:** The hub shows a countdown to the next race, entries grouped by month, an A/B/C priority per entry, a warning when two active races are on overlapping or near dates, upcoming registration deadlines, and an entry-fee total per currency.
 
 ## Constraints
 
@@ -73,7 +85,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 - Activity **integrations** (Strava, Garmin, Coros) and OAuth-as-login.
 - **Public runner profile**, **groups**, and **share cards**.
 - **Official registration or payments** on runify.
-- **Email** as a required v1 notification channel (in-app first; email **MAY** follow without changing the event contract).
+- **Email change notices** (in-app first; email **MAY** follow without changing the event contract). Auth email is in scope.
 - Treating **developer DB seeding** as the primary catalog editorial workflow.
 - **Catalog bulk import** (CSV/JSON, mass load) — v2+; v1 proves value via **one-by-one** in-app curation.
 
@@ -83,8 +95,11 @@ A runner adds at least one **catalog category row** to their private schedule, r
 
 ## Assumptions
 
-- In-app notification is the **default** v1 channel; email provider and templates are deferred.
+- In-app is the only v1 channel for **change notices**; **auth email** is separate and required (CAP-2).
+- **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions under PO delegation (2026-12-18); PO confirms.
+- UI copy is English; fees default to IDR; default timezone is Asia/Jakarta.
 
 ## Open Questions
 
-- **Suggestion form** field list and runner-facing copy during async review — **`bmad-ux`**; workflow states already fixed in [`entity-status-and-audit.md`](entity-status-and-audit.md).
+- Production SMTP provider and sender domain (any SMTP works; needed before deploy, not before build).
+- UI language: English, Indonesian, or both.

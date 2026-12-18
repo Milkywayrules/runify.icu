@@ -23,7 +23,7 @@ When a row uses soft-delete:
 | `deleted_at` | Set when soft-deleted |
 | `deleted_by` | Actor who soft-deleted |
 
-**MUST NOT** omit audit columns on new entities. Notification-app-owned tables follow the same convention inside the notification schema namespace.
+**MUST NOT** omit audit columns on new entities. Tables owned by better-auth (`session`, `account`, `verification`) keep the library's shape; append-only tables (`event_outbox`) carry `created_at` only. Notification-app-owned tables follow the same convention inside the notification schema namespace.
 
 System or migration actors **MAY** use a documented sentinel id for bootstrap rows (see [`ops-bootstrap.md`](ops-bootstrap.md)).
 
@@ -41,13 +41,23 @@ System or migration actors **MAY** use a documented sentinel id for bootstrap ro
 
 Applies to: **event edition**, **category row** (both carry the dimension where product requires independent publish — if edition-level publish gates all rows, document in implementation but **MUST NOT** merge with workflow or hub enums).
 
+Public visibility needs **both** the edition and the row `published`. Unpublishing never removes a runner's saved entry: the owner still sees live data plus a "no longer listed" badge.
+
+### `event_status` — event edition
+
+| Value | Meaning |
+| --- | --- |
+| `scheduled` | Going ahead as listed (default) |
+| `postponed` | Date no longer valid; new date may follow |
+| `cancelled` | Will not happen; stays visible, badged, and cannot be newly saved |
+
 ### `workflow_status` — race suggestion
 
 | Value | Meaning |
 | --- | --- |
 | `submitted` | Runner filed; awaiting admin |
 | `in_review` | Admin actively verifying |
-| `accepted` | Approved; catalog publish path executed or scheduled |
+| `accepted` | Approved; linked to the catalog edition it became (draft or existing) |
 | `rejected` | Declined; not added to catalog |
 
 Transitions are admin-driven after `submitted` except runner create → `submitted`.
@@ -57,10 +67,9 @@ Transitions are admin-driven after `submitted` except runner create → `submitt
 | Value | Meaning | Allowed transitions |
 | --- | --- | --- |
 | `active` | On default My races hub | → `archived` |
-| `archived` | Off default hub; restorable | → `active`, → `deleted` |
-| `deleted` | Hard removed from hub | Terminal |
+| `archived` | Off default hub; restorable | → `active`, or physical delete |
 
-**MUST NOT** transition `active` → `deleted` directly. Hard delete **only** from `archived`.
+Delete is a **physical row delete**, not a stored value, and **MUST** be refused unless the entry is `archived`. A runner has at most one entry per category row.
 
 ### Not v1
 
@@ -70,7 +79,8 @@ Transitions are admin-driven after `submitted` except runner create → `submitt
 
 Separate from catalog masterdata and from `hub_visibility`:
 
-- **`runner_status`** — personal planning label (values **TBD** in UX; store as controlled enum or short string per UX spec).
+- **`runner_status`** — `planned` (default), `registered`, `completed`, `dnf`, `skipped`.
+- **`priority`** — optional `A`, `B`, `C` (goal race, important, training race).
 - **`notes`** — free text for the runner only.
 
 Catalog field changes **do not** copy into notes; hub displays **live join** to catalog columns.

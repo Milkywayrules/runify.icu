@@ -7,13 +7,12 @@ paradigm: modular monolith (extractable services)
 scope: runify.icu v1 monorepo — catalog, schedule, auth, notifications
 status: final
 created: "2026-10-03"
-updated: "2026-10-03T02:40+07:00"
+updated: "2026-12-18"
 binds:
   - brief-runify-icu
 sources:
   - brief-runify-icu/brief-runify-icu.md
   - brief-runify-icu/addendum.md
-  - archive/pre-bmad/stack-proposal.md
 companions:
   - architecture-runify-icu/namespaces.md
 ---
@@ -44,7 +43,7 @@ flowchart TB
 
 - **Binds:** `apps/web`, `apps/server`, all API consumers
 - **Prevents:** App Router default, tRPC, untyped fetch against internal API
-- **Rule:** Routes under `apps/web/src/pages/` only. Single exported Elysia `App` type; web uses `@elysiajs/eden` Treaty. **MUST NOT** add `@trpc/*`. Shared request/response shapes in `packages/validation` (Zod only).
+- **Rule:** Routes under `apps/web/src/pages/` only. Each Elysia service exports one `App` type; web uses one `@elysiajs/eden` Treaty client per service. **MUST NOT** add `@trpc/*`. Shared request/response shapes in `packages/validation` (Zod only).
 
 ### AD-2 — Feature module boundaries (server + web)
 
@@ -56,7 +55,7 @@ flowchart TB
 
 - **Binds:** `apps/notifications`, catalog/schedule modules in `apps/server`
 - **Prevents:** Inbox/templates/delivery embedded in catalog CRUD; silent coupling that blocks extraction
-- **Rule:** Catalog/schedule **MUST** emit **scoped domain events** (e.g. catalog row changed → affected user ids) via `packages/events` (or equivalent); **MUST NOT** send notifications inline beyond a thin publisher adapter. `apps/notifications` owns ingest, templates, per-user inbox, read state, and channel dispatch. Web inbox UI **MAY** call notification HTTP/API directly.
+- **Rule:** Catalog/schedule **MUST** emit **scoped domain events** (e.g. catalog row changed → affected user ids) via the outbox in `packages/events` (AD-11); **MUST NOT** send notifications inline beyond a thin publisher adapter. `apps/notifications` owns ingest, templates, per-user inbox, read state, and channel dispatch. Web inbox UI **MAY** call notification HTTP/API directly.
 
 ### AD-4 — Data ownership
 
@@ -66,7 +65,7 @@ flowchart TB
 
 ### AD-5 — Audit and multi-status columns
 
-- **Binds:** all persistent entities in `packages/db`
+- **Binds:** all domain entities in `packages/db` (better-auth core tables keep the library's shape)
 - **Prevents:** Inconsistent timestamps/actors; overloaded single `status` enum
 - **Rule:** Every table **MUST** include `created_at`, `updated_at`, `created_by`, `updated_by`. Soft-delete **MUST** use `deleted_at` / `deleted_by` when applicable. Use **orthogonal status columns** per concern (`publish_status`, `workflow_status`, `hub_visibility`, …) — names fixed in spec kernel.
 
@@ -74,7 +73,7 @@ flowchart TB
 
 - **Binds:** `modules/auth`, all protected routes
 - **Prevents:** Ad-hoc role checks; Strava/Garmin as login
-- **Rule:** **better-auth** for email/password + magic link. Roles: **runner**, **race_admin**, **platform_super_admin** (exact keys in spec). Public catalog read **MUST NOT** require session; mutating schedule/admin **MUST**.
+- **Rule:** **better-auth** for email/password (verified email required) + magic link, mailed through `packages/mailer`. Roles: **runner**, **race_admin**, **platform_super_admin** (exact keys in spec). Public catalog read **MUST NOT** require session; mutating schedule/admin **MUST**.
 
 ### AD-7 — Runtime and deploy targets [ADOPTED]
 
@@ -100,35 +99,33 @@ flowchart TB
 - **Prevents:** Architecture rules existing only in docs; Biome vs ESLint duplicate lint
 - **Rule:** **Biome** **MUST** be the primary formatter and TS/JS linter. **dependency-cruiser** **MUST** enforce namespace import rules from `namespaces.md`. Turborepo **MUST** orchestrate both; Turborepo alone **MUST NOT** be treated as boundary enforcement. After BTS scaffold, reconcile away redundant ESLint overlap (keep ESLint only if required by a dependency; no second full lint stack).
 
+### AD-11 — Transactional outbox for domain events [ADOPTED]
+
+- **Binds:** `apps/server`, `packages/events`, `apps/notifications`
+- **Prevents:** Lost or phantom notices when a process dies between the DB write and the HTTP call; catalog edits failing because notifications are down
+- **Rule:** The domain change and its `event_outbox` row **MUST** commit together. A dispatcher posts pending rows with a bearer secret and retries. Consumers **MUST** be idempotent on `eventId` + user.
+
+### AD-12 — One public origin, session introspection [ADOPTED]
+
+- **Binds:** `apps/web`, `apps/server`, `apps/notifications`
+- **Prevents:** Cross-site cookies and CORS; notifications reading auth tables
+- **Rule:** The browser talks only to the web origin; Next rewrites `/api/*` to the server and `/notify/*` to notifications, and **MUST NOT** expose `/internal/*`. Notifications resolves sessions by forwarding the cookie to the server.
+
 ## Consistency Conventions
 
 | Concern | Convention |
 | --- | --- |
 | Naming | kebab-case routes; snake_case DB columns; PascalCase Zod schema exports |
-| IDs | UUID v7 or ULID — pick one in spec; never int serials for public ids |
+| IDs | UUID v7 in Postgres `uuid`; never int serials for public ids |
 | Dates | `timestamptz` in DB; **dayjs** in app code |
 | Errors | Zod-validated API errors; shape defined once in `packages/validation` |
 | Logging | **pino** on server/notification apps; no raw `console.log` in prod paths |
-| Events | Past tense names `catalog.category_row.updated`; payload includes `affectedUserIds[]` for fan-out |
+| Events | Past tense names `catalog.category_row.updated`; envelope includes `affectedUserIds[]` for fan-out |
 | Lint / format | **Biome** (primary); **dependency-cruiser** (namespace boundaries); `turbo run lint` runs both post-scaffold |
 
 ## Stack
 
-| Name | Version |
-| --- | --- |
-| Better-T-Stack scaffold | 3.44.2 (checked 2026-10-03) |
-| Bun | repo default |
-| Next.js | Pages Router (from BTS) |
-| Elysia | from BTS |
-| Eden Treaty | `@elysiajs/eden` |
-| Drizzle + PostgreSQL | from BTS |
-| Mantine | v7 |
-| better-auth | from BTS |
-| Turborepo | from BTS |
-| Biome | add at scaffold / first enabler if not in BTS |
-| dependency-cruiser | add with namespace config (AD-10) |
-
-Scaffold flags: `--api none`, `--frontend next`, `--backend elysia`, `--runtime bun`, `--database postgres`, `--orm drizzle`, `--auth better-auth`, `--addons turborepo` (see archived stack-proposal).
+Owned by [`../spec-runify-icu/stack.md`](../spec-runify-icu/stack.md). Not repeated here.
 
 ## Structural Seed
 
@@ -160,12 +157,14 @@ apps/
         api.ts
   notifications/src/
 packages/
-  db/src/
-  validation/src/
-  events/src/
+  config/                  # shared tsconfig
+  db/src/                  # domain + auth schema, migrations
+  validation/src/          # Zod contracts
+  events/src/              # event contracts, outbox
+  mailer/src/              # SMTP auth email
 ```
 
-Post-scaffold: remove/stop using `apps/web/src/app/`; wire Eden; Mantine shell; Tailwind **only** under future `features/share-cards/**` (deferred).
+`apps/notifications` owns its own `notify` schema and migrations inside the app.
 
 ```mermaid
 flowchart LR
@@ -195,10 +194,8 @@ flowchart LR
 
 ## Deferred
 
-- Strava/Garmin integrations and `modules/integrations` implementation (AD-8).
-- Share cards + Tailwind-heavy export paths.
+- Strava/Garmin integrations (AD-8).
+- Share cards, and Tailwind with them.
 - Public profile, groups, social graph.
-- Promoting `apps/notifications` to external repo (design for it via AD-3/AD-4).
-- Email channel templates and provider (in-app first).
-- Exact notification event payload fields and DB schema names (`bmad-spec`).
-- dependency-cruiser rule file paths and `forbidden`/`allowed` presets (enabler ticket after BTS scaffold).
+- Promoting `apps/notifications` to its own repo (AD-3, AD-4, AD-11, AD-12 keep it possible).
+- Email as a channel for change notices.

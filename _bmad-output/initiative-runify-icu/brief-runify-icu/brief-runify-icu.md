@@ -8,8 +8,8 @@ updated: "2026-10-03T02:00+07:00"
 inputs:
   - forge-runify-icu/forge-runify-icu.md
   - forge-runify-icu/.memlog.md
-stack_reference: architecture-runify-icu/architecture-runify-icu.md (+ archive/pre-bmad/stack-proposal.md for scaffold commands until spec)
-supersedes_provisional: retired (see archive/pre-bmad/)
+stack_reference: spec-runify-icu/stack.md
+amended: "2026-12-18"
 ---
 
 # runify.icu — product brief
@@ -20,7 +20,7 @@ supersedes_provisional: retired (see archive/pre-bmad/)
 
 v1 is deliberately narrow: **login**, **RBAC** (runner, race admin, platform super-admin), **catalog masterdata**, **private my-races hub**, **per-user notifications** when catalog data changes on races they saved, and a **suggest → review → publish** path for hidden gems. It does **not** chase integrations, public profiles, groups, or share cards in the first release — those stay on the roadmap after the catalog + calendar wedge proves value.
 
-Tech stack remains **agreed and locked** in [archive/pre-bmad/stack-proposal.md](../archive/pre-bmad/stack-proposal.md) until **`bmad-architecture`**; this brief defines **product** boundaries only.
+This brief defines **product** boundaries only; the stack is in [`stack.md`](../spec-runify-icu/stack.md).
 
 ## The problem
 
@@ -116,15 +116,11 @@ If v1 succeeds, runify.icu becomes the **system of record for a runner’s race 
 | Roles | Runner, race admin, platform super-admin |
 | Schedule hub visibility | **active** → **archived** → **deleted**; hard delete only from **archived** |
 
-## Open questions (for spec / UX)
+## Amendments (2026-12-18)
 
-- **Required fields** per catalog edition and category row; notification **event payload** (which field changes trigger a notice).
-- Notification **package/app path** in monorepo, internal API/event contract, and promotion path to standalone repo (record in **`bmad-architecture`**).
-- **Suggestion form** fields, admin review states, runner-visible suggestion status.
-- **Initial catalog** editorial bar and launch geography (count TBD).
-- **First super-admin bootstrap** (seed/env) without violating “in-app editorial” for catalog content.
-- Catalog edition/category **publish** states (draft vs published) for admin — separate from runner hub visibility above.
+The original open questions are settled in the [spec](../spec-runify-icu/spec-runify-icu.md), which wins where wording differs. Scope changes since approval:
 
----
-
-**Next BMad steps:** `bmad-architecture` (record locked stack formally) → `bmad-spec` (kernel absorbs MUST/MUST NOT + glossary) → `bmad-ticket`.
+- Auth email (magic link, verification, reset) is confirmed in v1.
+- "Deleted" is a physical delete from the archive, not a stored status.
+- Edits to the event itself, not only its category rows, alert savers.
+- Added under PO delegation, awaiting confirmation: multisport races, private calendar feed, season view with A/B/C priority.

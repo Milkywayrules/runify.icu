@@ -5,6 +5,8 @@ spec: spec-runify-icu.md
 status: derived
 ---
 
+Every new account gets `runner`. Other roles are granted in ops or by bootstrap.
+
 Role keys (stored and checked in code): **`runner`**, **`race_admin`**, **`platform_super_admin`**. One user **MAY** hold multiple roles. Permissions below are **additive** — a user with `race_admin` and `runner` gets both sets.
 
 ## Session vs anonymous
@@ -20,7 +22,8 @@ Role keys (stored and checked in code): **`runner`**, **`race_admin`**, **`platf
 
 | Resource | Read | Create | Update | Delete / archive |
 | --- | --- | --- | --- | --- |
-| Own schedule entries | Own | Own (catalog row ref) | Own (`status`, `notes`, `hub_visibility`) | Own per hub rules |
+| Own schedule entries | Own | Own (published, not cancelled row) | Own (`runner_status`, `priority`, `notes`, `hub_visibility`) | Own, archived only |
+| Own calendar feed URL | Own | **Yes** | Regenerate | Revoke |
 | Own suggestions | Own | **Yes** | **No** after submit (admin workflow) | **No** in v1 unless spec later adds withdraw |
 | Catalog (published) | **Yes** | **No** | **No** | **No** |
 | Inbox (notification app) | Own | — | Read state own | — |
@@ -49,5 +52,6 @@ Super-admin work **MUST** live under **`ops/*`** (**AD-9**). **MUST NOT** confla
 ## Enforcement
 
 - **MUST** centralize role checks in `account/rbac` (or better-auth plugin + shared guards) and apply on every mutating Elysia route.
+- **MUST** refuse removing the last `platform_super_admin`.
 - **MUST NOT** rely on UI-only hiding for authorization.
 - Public catalog routes **MUST NOT** require session (**AD-6**).

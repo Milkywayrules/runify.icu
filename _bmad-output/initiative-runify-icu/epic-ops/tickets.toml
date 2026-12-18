@@ -1,0 +1,23 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Bootstrap and role API"
+description = "Idempotent bootstrap, user list, role assignment, platform settings."
+verify = "The role matrix is covered by API tests."
+covers = ["CAP-4", "CAP-8"]
+after = ["1.3"]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Ops workspace"
+description = "User search, role toggles, settings."
+verify = "A super-admin grants race_admin in the UI."
+covers = ["CAP-8"]
+after = [1, "1.4"]
+hitl = false
+risk = "low"

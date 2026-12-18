@@ -1,0 +1,45 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Workspace skeleton"
+description = "Turborepo with Bun, shared tsconfig, Biome, dependency-cruiser and real CI."
+verify = "lint, check-types, test and build pass from the root."
+covers = []
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Domain schema and contracts"
+description = "Drizzle domain schema with audit columns, migrations, and shared Zod contracts."
+verify = "Migrations apply to an empty database; contract tests pass."
+covers = ["CAP-3", "CAP-5"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Sign-in with delivered email"
+description = "better-auth with verified email/password, magic link, reset, default runner role, SMTP mailer."
+verify = "An unverified password login is refused; links from delivered mail sign the user in."
+covers = ["CAP-2"]
+after = [2]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Web shell on Pages Router"
+description = "Mantine shell, single-origin rewrites, Eden clients, sign-in pages."
+verify = "A signed-in user sees role-aware navigation."
+covers = ["CAP-2"]
+after = [3]
+hitl = false
+risk = "medium"

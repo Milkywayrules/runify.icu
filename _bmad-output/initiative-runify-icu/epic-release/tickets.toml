@@ -1,0 +1,34 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Review v1 locally"
+description = "Walk the tracer path and confirm or reject CAP-9, CAP-10, CAP-11."
+verify = "The PO records confirmations in the spec memlog."
+covers = []
+after = ["5.3", "6.2", "3.3"]
+hitl = true
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Choose SMTP and domain"
+description = "Pick a provider, verify the sender domain, set secrets in Coolify."
+verify = "A magic link reaches a real inbox."
+covers = []
+after = [1]
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Deploy to Coolify"
+description = "Run the three images and Postgres with migrations, bootstrap and backups."
+verify = "The tracer path passes on the public URL."
+covers = []
+after = [2]
+hitl = true
+risk = "medium"

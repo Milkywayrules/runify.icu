@@ -4,7 +4,7 @@ Detail for **spec**, **architecture**, and **UX** without bloating the brief.
 
 ## Scope drift (historical)
 
-Early chat provisionals listed integrations + public profile as P1. **Forge + this brief** narrowed v1; archived copies live under [`../archive/pre-bmad/`](../archive/pre-bmad/) for stack reference only — **do not** treat archived product bullets as v1.
+Early chat provisionals listed integrations + public profile as P1. **Forge + this brief** narrowed v1; the early copies are deleted (git history only).
 
 ## Rejected or deferred (from forge)
 
@@ -55,7 +55,7 @@ Do **not** overload one `status` column. Typical dimensions (enable per entity i
 | --- | --- | --- |
 | **publish_status** | catalog edition, category row | draft, published, unpublished |
 | **workflow_status** | race suggestion | submitted, in_review, accepted, rejected |
-| **hub_visibility** | runner schedule entry | active, archived, deleted |
+| **hub_visibility** | runner schedule entry | active, archived (delete removes the row) |
 | **payment_status** | — | **not v1** (no checkout on runify) |
 
 Future entities **MAY** add more dimensions (e.g. step_status) without collapsing into one enum.

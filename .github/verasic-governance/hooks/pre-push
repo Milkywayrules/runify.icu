@@ -35,8 +35,8 @@ fi
 
 while read -r local_ref local_sha remote_ref remote_sha; do
   [[ -z "${local_ref:-}" ]] && continue
-  # refs/heads/main -> main
-  target="${local_ref#refs/heads/}"
+  # compare the destination: `git push origin feat/x:main` must be blocked too
+  target="${remote_ref#refs/heads/}"
   if [[ "$target" == "$default_branch" ]]; then
     echo "verasic-github-governance: direct push to '$default_branch' blocked — open a PR instead" >&2
     echo "verasic-github-governance: break-glass: VERASIC_GOVERNANCE_BYPASS=1 git push ..." >&2

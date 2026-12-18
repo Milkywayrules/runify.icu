@@ -1,0 +1,23 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Suggestion API"
+description = "Submit, queue, review, accept into a draft or existing edition, reject."
+verify = "API tests cover transitions and ownership."
+covers = ["CAP-6"]
+after = ["2.1"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Suggestion screens"
+description = "Runner form and history; admin review queue."
+verify = "A browser test takes one suggestion to published."
+covers = ["CAP-6"]
+after = [1, "1.4"]
+hitl = false
+risk = "low"

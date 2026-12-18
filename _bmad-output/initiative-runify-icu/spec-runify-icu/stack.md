@@ -5,63 +5,25 @@ spec: spec-runify-icu.md
 status: derived
 ---
 
-Load-bearing stack choices for implementers. Architecture spine **AD-1–AD-10** and [`../architecture-runify-icu/architecture-runify-icu.md`](../architecture-runify-icu/architecture-runify-icu.md) govern structure; scaffold commands remain in [`../archive/pre-bmad/stack-proposal.md`](../archive/pre-bmad/stack-proposal.md) until absorbed by tickets.
+Versions checked 2026-12-18; `package.json` and `bun.lock` are the truth afterwards. Structure is governed by the architecture spine (AD-1–AD-12).
 
-## Monorepo
-
-| Item | Choice |
+| Area | Choice |
 | --- | --- |
-| Scaffold | Better-T-Stack **3.44.2** + Turborepo |
-| Package manager | **Bun** repo-wide |
-| Layout | Every app/package uses **`src/`** |
+| Monorepo | Turborepo, **Bun** repo-wide, every app and package uses `src/` |
+| Web | **Next.js 16 Pages Router** (`apps/web/src/pages/`), React 19; prod runs on **Node** |
+| API | **Elysia** on Bun, one exported `App` type per service, **Eden Treaty** clients |
+| Validation | **Zod 4 only**, shared in `packages/validation`; types from `z.infer`, `interface` only where Zod does not fit |
+| Data | **PostgreSQL 16+**, **drizzle-orm 0.45** (stable line, not the 1.0 release candidate) |
+| Auth | **better-auth**: email/password with verification, magic link |
+| Auth email | SMTP through `packages/mailer`; without `SMTP_URL` in development, mail is written to `.data/mail/` |
+| Public ids | **UUID v7** in Postgres `uuid` |
+| UI | **Mantine 9**, TanStack Query for server state |
+| Dates, logs | **dayjs**, **pino** |
+| Lint | **Biome** (format + lint), **dependency-cruiser** (boundaries), both under `turbo run lint` |
+| Deploy | Coolify Docker: web (Node), server and notifications (Bun), Postgres; Cloudflare proxied DNS; R2 when blobs arrive |
 
-**Scaffold flags (required):** `--api none`, `--frontend next`, `--backend elysia`, `--runtime bun`, `--database postgres`, `--orm drizzle`, `--auth better-auth`, `--addons turborepo`, `--payments none`.
+**MUST NOT** add tRPC, App Router, Prisma, another validator, ESLint, or a second CSS framework. Tailwind enters only with share cards (post-v1).
 
-**Post-scaffold MUST:** remove/stop using `apps/web/src/app/`; use **`apps/web/src/pages/`** only.
+## Scaffold lineage
 
-## Apps
-
-| App | Runtime (prod) | Role |
-| --- | --- | --- |
-| `apps/web` | **Node** `next build` / `next start` | Pages Router UI, Eden + inbox client |
-| `apps/server` | **Bun** Elysia | Domain API (`race`, `account`, `ops`) |
-| `apps/notifications` | **Bun** Elysia | Notification ingest, inbox, delivery |
-
-## API and types
-
-- **Elysia** single exported `App` type; web uses **`@elysiajs/eden`** Treaty only — **MUST NOT** add `@trpc/*`.
-- **`packages/validation`**: **Zod only** for shared request/response shapes.
-- Errors: one validated API error shape in validation package.
-
-## Data and auth
-
-- **Drizzle** + **PostgreSQL** (Coolify).
-- **better-auth**: email/password + magic link.
-- Public ids: **UUID v7** (time-ordered, Postgres `uuid` type, Drizzle-friendly). Generate in app via a v7-capable library at insert time.
-
-## UI and styling
-
-- **Mantine v7** for application UI.
-- **Tailwind** scoped **only** to deferred paths such as `features/share-cards/**` — not v1 product surface.
-
-## Cross-cutting libraries
-
-- **dayjs** for app-layer dates; **`timestamptz`** in DB.
-- **pino** on server and notification apps — no raw `console.log` on prod paths.
-
-## Tooling and CI
-
-- **Biome**: primary format + TS/JS lint.
-- **dependency-cruiser**: namespace rules from [`../architecture-runify-icu/namespaces.md`](../architecture-runify-icu/namespaces.md).
-- **`turbo run lint`**: **MUST** run Biome + depcruise once apps exist; CI job name **`ci`**.
-- **MUST NOT** maintain two full lint stacks; narrow ESLint only if a dependency requires it (**AD-10**).
-
-## Infra (v1)
-
-- Deploy: **Coolify** Docker — web (Node), api + notifications (Bun), Postgres.
-- Public DNS: **Cloudflare** proxied.
-- Blobs: **Cloudflare R2** when needed (share-cards later).
-
-## Module map (summary)
-
-See architecture **Structural Seed** and namespaces companion — `race/{catalog,schedule,suggestions}`, `account/{auth,rbac}`, `ops/platform`, `features/inbox` → notifications app.
+Better-T-Stack 3.49.7 supplied the workspace skeleton. Dropped on purpose: App Router pages, its shadcn/Tailwind `packages/ui`, the varlock env layer, and drizzle 1.0-rc.

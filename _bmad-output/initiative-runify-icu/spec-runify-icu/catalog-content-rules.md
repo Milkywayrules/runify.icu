@@ -47,6 +47,38 @@ Publish gate checks **only** title + ≥1 link. **Content rules** gate what can 
 
 Exact numeric limits and enums **MAY** be tightened in UX/`bmad-ux`; v1 **MUST** enforce at least URL + non-empty title rules on publish.
 
+## Field list (v1)
+
+Limits live in `packages/validation`; this table fixes the set.
+
+| Event edition | Rule |
+| --- | --- |
+| `title` | required, trimmed, 3–160 |
+| `slug` | derived from title, unique, stable after first publish |
+| `sport` | `running`, `trail_running`, `triathlon`, `duathlon`, `aquathlon`, `cycling`, `swimming` |
+| `start_date`, `end_date` | calendar dates, optional; missing renders as "Date TBA"; end ≥ start |
+| `timezone` | IANA name, default `Asia/Jakarta` |
+| `venue`, `city`, `province`, `country` | optional strings; country defaults to `ID` |
+| `organizer_name`, `description` | optional; description plain text ≤ 10 000 |
+| `registration_opens_on`, `registration_closes_on` | optional dates; close ≥ open |
+| `event_status`, `publish_status`, `links` | see entity-status and links model |
+
+| Category row | Rule |
+| --- | --- |
+| `name` | required, 1–80 (e.g. "Half Marathon", "Sprint") |
+| `distance_meters` | optional positive integer; derived from legs when legs exist |
+| `legs` | optional ordered list of `{discipline: swim\|bike\|run, distanceMeters}` (CAP-9) |
+| `fee_min`, `fee_max`, `currency` | whole currency units; max ≥ min; currency defaults to `IDR` |
+| `start_time`, `cutoff_minutes`, `description`, `links`, `publish_status` | optional except status |
+
+| Race suggestion | Rule |
+| --- | --- |
+| `event_name`, `link` | required |
+| `sport`, `city`, `date_text`, `note` | optional |
+| `review_note`, `edition_id` | set by admin; visible to the suggesting runner |
+
+Links accept `https` and `http` only.
+
 ## Launch catalog size
 
 **Not a software requirement.** There is **no** mandated number of curated races at launch, start, or any milestone — editorial choice only. Engineering **MUST NOT** block ship on catalog count.
