@@ -20,6 +20,7 @@ Chat = intake. **BMad = system of record.** See [ARTIFACT-LIFECYCLE.md](./ARTIFA
 | [`brief-runify-icu/diagrams.md`](./brief-runify-icu/diagrams.md) | Mermaid companions (BMad-maintained) |
 | [`architecture-runify-icu/architecture-runify-icu.md`](./architecture-runify-icu/architecture-runify-icu.md) | Architecture spine (`status: final`) |
 | [`architecture-runify-icu/namespaces.md`](./architecture-runify-icu/namespaces.md) | Namespace A + Biome / depcruise lint |
+| [`spec-runify-icu/spec-runify-icu.md`](./spec-runify-icu/spec-runify-icu.md) | Product spec kernel (`CAP-1`–`CAP-8`) + companions |
 
 ### Archive (stack hold only — not product SoT)
 
@@ -34,8 +35,7 @@ Chat = intake. **BMad = system of record.** See [ARTIFACT-LIFECYCLE.md](./ARTIFA
 
 ### Recommended next step
 
-1. **`bmad-spec`** — kernel from brief + architecture spine (`AD-*`)
-2. **`bmad-ticket`** — enablers: BTS scaffold, Pages migration, Eden, notification app shell
-4. **`bmad-ticket`** → **`bmad-build`**
+1. **`bmad-ticket`** — enablers: BTS scaffold, Pages migration, Eden, notification app shell, depcruise rules
+2. **`bmad-build`** — per ticket
 
 Stack is agreed; do not re-litigate unless you explicitly reopen it.
