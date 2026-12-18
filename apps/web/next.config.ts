@@ -18,7 +18,10 @@ const config: NextConfig = {
     {
       source: "/:path*",
       headers: [
-        { key: "X-Content-Type-Options", value: "nosniff" },
+        // `next dev` serves one of its own scripts as JSON, which nosniff would block.
+        ...(process.env.NODE_ENV === "production"
+          ? [{ key: "X-Content-Type-Options", value: "nosniff" }]
+          : []),
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ],
