@@ -9,11 +9,16 @@ import { setRoles } from "../modules/account/rbac";
 
 const ORIGIN = "http://localhost:3100";
 
+// better-auth keeps module-level state that outlives one harness, so every test file in a run
+// shares one pool; it closes when the process exits.
+let shared: ReturnType<typeof createDb> | undefined;
+
 /** Real app on the test database. `scripts/test.ts` creates, migrates and drops that database. */
 export function createHarness() {
   const url = process.env.TEST_DATABASE_URL;
   if (!url) throw new Error("Run through `bun run test` so TEST_DATABASE_URL is set");
-  const db = createDb(url, { max: 5 });
+  shared ??= createDb(url, { max: 5 });
+  const db = shared;
   const mailer = memoryMailer();
   const env = loadEnv({
     NODE_ENV: "test",
@@ -77,6 +82,6 @@ export function createHarness() {
     );
   }
 
-  return { ...deps, app, call, signIn, reset, close: () => db.close() };
+  return { ...deps, app, call, signIn, reset, close: async () => {} };
 }
 export type Harness = ReturnType<typeof createHarness>;

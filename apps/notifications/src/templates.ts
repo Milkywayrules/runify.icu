@@ -1,4 +1,4 @@
-import type { DomainEvent, FieldChange } from "@runify/events";
+import { type DomainEvent, EVENT_STATUS_FIELD, type FieldChange } from "@runify/events";
 
 export interface Rendered {
   title: string;
@@ -7,42 +7,34 @@ export interface Rendered {
 }
 
 const UNSET = "not set";
-const CODE_STYLE_FIELD = /^[a-z]/;
-
-const label = (field: string) => {
-  const text = field
-    .replace(/([A-Z])/g, " $1")
-    .replace(/[_-]/g, " ")
-    .trim()
-    .toLowerCase();
-  return text.charAt(0).toUpperCase() + text.slice(1);
-};
+/** Savers always have the race on their hub; its public page may be gone. */
+const HUB = "/my-races";
 
 const describe = (c: FieldChange) =>
-  `${CODE_STYLE_FIELD.test(c.field) ? label(c.field) : c.field}: ${c.before ?? UNSET} → ${c.after ?? UNSET}`;
+  c.field === "Description"
+    ? "Description updated"
+    : `${c.field}: ${c.before ?? UNSET} → ${c.after ?? UNSET}`;
 
 const isCancelled = (changes: FieldChange[]) =>
-  changes.some((c) => c.field.toLowerCase() === "status" && c.after?.toLowerCase() === "cancelled");
+  changes.some((c) => c.field === EVENT_STATUS_FIELD && c.after === "Cancelled");
 
 /** Pure: the same event always renders the same message. */
 export function render(event: DomainEvent): Rendered {
   switch (event.type) {
     case "catalog.event_edition.updated": {
-      const { editionTitle, editionSlug, changes } = event.payload;
+      const { editionTitle, changes } = event.payload;
       return {
         title: isCancelled(changes) ? `${editionTitle} is cancelled` : `${editionTitle} changed`,
         lines: changes.map(describe),
-        href: `/races/${editionSlug}`,
+        href: HUB,
       };
     }
     case "catalog.category_row.updated": {
-      const { editionTitle, editionSlug, rowName, changes } = event.payload;
+      const { editionTitle, rowName, changes } = event.payload;
       return {
-        title: isCancelled(changes)
-          ? `${editionTitle} ${rowName} is cancelled`
-          : `${editionTitle} ${rowName} changed`,
+        title: `${editionTitle} ${rowName} changed`,
         lines: changes.map(describe),
-        href: `/races/${editionSlug}`,
+        href: HUB,
       };
     }
     case "race.suggestion.reviewed": {

@@ -59,4 +59,7 @@ export type DomainEvent = z.infer<typeof DomainEvent>;
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 export type NewDomainEvent = DistributiveOmit<DomainEvent, "eventId" | "version" | "occurredAt">;
 
+/** Label the publisher uses and the consumer looks for to headline a cancellation. */
+export const EVENT_STATUS_FIELD = "Event status";
+
 export const INGEST_PATH = "/internal/events";

@@ -1,0 +1,77 @@
+import { type ScheduleEntry, type SeasonSummary, TIGHT_GAP_DAYS } from "@runify/validation";
+import { addDays, daysBetween } from "../../../lib/dates";
+
+export const DEADLINE_WINDOW_DAYS = 30;
+const PAID = new Set(["planned", "registered", "completed", "dnf"]);
+
+const titleOf = (e: ScheduleEntry) => `${e.edition.title} – ${e.row.name}`;
+const lastDayOf = (e: ScheduleEntry) => e.edition.endDate ?? e.edition.startDate ?? "";
+
+/** The season hub's numbers. Pure: pass `today` as a calendar date in Asia/Jakarta. */
+export function computeSeasonSummary(all: ScheduleEntry[], today: string): SeasonSummary {
+  const active = all.filter((e) => e.hubVisibility === "active");
+
+  const upcoming = active
+    .filter(
+      (e) =>
+        e.edition.startDate !== null &&
+        e.edition.startDate >= today &&
+        e.runnerStatus !== "skipped" &&
+        e.edition.eventStatus === "scheduled",
+    )
+    .sort((a, b) => (a.edition.startDate ?? "").localeCompare(b.edition.startDate ?? ""));
+  const first = upcoming[0];
+  const next = first?.edition.startDate
+    ? {
+        entryId: first.id,
+        title: titleOf(first),
+        date: first.edition.startDate,
+        daysUntil: daysBetween(today, first.edition.startDate),
+      }
+    : null;
+
+  // Sorted by start, so after the adjacent pair only overlaps can still clash.
+  const clashes: SeasonSummary["clashes"] = [];
+  upcoming.forEach((a, i) => {
+    for (let j = i + 1; j < upcoming.length; j++) {
+      const b = upcoming[j] as ScheduleEntry;
+      const gapDays = daysBetween(lastDayOf(a), b.edition.startDate ?? "");
+      if (gapDays <= 0) clashes.push({ entryIds: [a.id, b.id], kind: "overlap", gapDays: 0 });
+      else {
+        if (j === i + 1 && gapDays < TIGHT_GAP_DAYS)
+          clashes.push({ entryIds: [a.id, b.id], kind: "tight", gapDays });
+        break;
+      }
+    }
+  });
+
+  const horizon = addDays(today, DEADLINE_WINDOW_DAYS);
+  const deadlines = active
+    .filter(
+      (e) =>
+        e.runnerStatus === "planned" &&
+        e.edition.eventStatus !== "cancelled" &&
+        e.edition.registrationClosesOn !== null &&
+        e.edition.registrationClosesOn >= today &&
+        e.edition.registrationClosesOn <= horizon,
+    )
+    .map((e) => ({
+      entryId: e.id,
+      title: titleOf(e),
+      closesOn: e.edition.registrationClosesOn ?? "",
+      daysUntil: daysBetween(today, e.edition.registrationClosesOn ?? ""),
+    }))
+    .sort((a, b) => a.closesOn.localeCompare(b.closesOn));
+
+  const totals = new Map<string, number>();
+  for (const e of active) {
+    const price = e.row.feeMin ?? e.row.feeMax;
+    if (price !== null && PAID.has(e.runnerStatus))
+      totals.set(e.row.currency, (totals.get(e.row.currency) ?? 0) + price);
+  }
+  const fees = [...totals]
+    .map(([currency, total]) => ({ currency, total }))
+    .sort((a, b) => a.currency.localeCompare(b.currency));
+
+  return { next, clashes, deadlines, fees };
+}

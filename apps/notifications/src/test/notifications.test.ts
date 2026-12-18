@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
-import { type DomainEvent, INGEST_PATH } from "@runify/events";
+import { type DomainEvent, EVENT_STATUS_FIELD, INGEST_PATH } from "@runify/events";
 import { sql } from "drizzle-orm";
 import pino from "pino";
 import { v7 as uuidv7 } from "uuid";
@@ -84,7 +84,7 @@ describe("ingest", () => {
     expect(mine.body.items[0]).toMatchObject({
       title: "Bromo Marathon changed",
       lines: ["Start date: 2027-04-18 → 2027-05-02"],
-      href: "/races/bromo-marathon",
+      href: "/my-races",
       readAt: null,
     });
     expect((await list(b)).body.total).toBe(1);
@@ -152,14 +152,17 @@ describe("templates", () => {
           editionTitle: "Race X",
           editionSlug: "race-x",
           changes: [
-            { field: "Status", before: "open", after: "cancelled" },
+            { field: EVENT_STATUS_FIELD, before: "Scheduled", after: "Cancelled" },
             { field: "Venue", before: null, after: "Park" },
           ],
         },
       } as Partial<DomainEvent>),
     );
     expect(cancelled.title).toBe("Race X is cancelled");
-    expect(cancelled.lines).toEqual(["Status: open → cancelled", "Venue: not set → Park"]);
+    expect(cancelled.lines).toEqual([
+      "Event status: Scheduled → Cancelled",
+      "Venue: not set → Park",
+    ]);
 
     const review = (outcome: "accepted" | "rejected", editionSlug: string | null) =>
       render({
