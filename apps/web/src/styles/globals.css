@@ -1,0 +1,14 @@
+body {
+  background: light-dark(#f7f8f5, var(--mantine-color-dark-8));
+}
+h1,
+h2,
+h3 {
+  /* Archivo's width axis: wide display type, like a race bib. */
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

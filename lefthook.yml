@@ -6,6 +6,9 @@ pre-commit:
   commands:
     governance-pre-commit:
       run: bash .github/verasic-governance/hooks/pre-commit
+    biome:
+      glob: "{apps,packages,scripts}/**/*.{ts,tsx,json,css}"
+      run: bunx biome check --no-errors-on-unmatched {staged_files}
 
 pre-push:
   commands:

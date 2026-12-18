@@ -35,3 +35,9 @@ _bmad/render/
 # skills CLI extra install targets (canonical: .agents/skills/)
 /agent/
 /.claude/
+
+# Local dev mail and test output
+.data/
+/test-results/
+.env.local
+next-env.d.ts

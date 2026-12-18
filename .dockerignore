@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.turbo
+.git
+.data
+.env
+.env.local
+.github-agent.local
+.agents
+.cursor
+_bmad
+_bmad-output
+knowledge-base-of-king-the-user
+test-results

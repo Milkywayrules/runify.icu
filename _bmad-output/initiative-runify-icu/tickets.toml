@@ -18,7 +18,7 @@ id = 3
 slug = "epic-schedule"
 title = "A runner sees the whole season in one place"
 covers = ["CAP-3", "CAP-10", "CAP-11"]
-after = [{ epic = 2, needs = "published rows to save" }]
+after = [{ epic = 1, needs = "sign-in and the web shell" }, { epic = 2, needs = "published rows to save" }]
 
 [[epic]]
 id = 4
@@ -32,18 +32,18 @@ id = 5
 slug = "epic-notifications"
 title = "Runners hear about changes to their races, and only theirs"
 covers = ["CAP-7"]
-after = [{ epic = 2, needs = "catalog writes to publish from" }, { epic = 3, needs = "savers to address" }]
+after = [{ epic = 1, needs = "sign-in and the web shell" }, { epic = 2, needs = "catalog writes to publish from" }, { epic = 3, needs = "savers to address" }]
 
 [[epic]]
 id = 6
 slug = "epic-suggestions"
 title = "Runners surface races the catalog misses"
 covers = ["CAP-6"]
-after = [{ epic = 2, needs = "editions to turn suggestions into" }]
+after = [{ epic = 1, needs = "sign-in and the web shell" }, { epic = 2, needs = "editions to turn suggestions into" }]
 
 [[epic]]
 id = 7
 slug = "epic-release"
 title = "runify.icu is live for the PO"
 covers = []
-after = [{ epic = 5, needs = "the full tracer path" }, { epic = 6, needs = "the suggestion path" }]
+after = [{ epic = 3, needs = "the season hub and feed" }, { epic = 5, needs = "the full tracer path" }, { epic = 6, needs = "the suggestion path" }]

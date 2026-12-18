@@ -1,0 +1,43 @@
+{
+  "name": "@runify/web",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@elysiajs/eden": "^1.4.9",
+    "@fontsource-variable/archivo": "^5.2.0",
+    "@mantine/core": "^9.9.1",
+    "@mantine/dates": "^9.9.1",
+    "@mantine/form": "^9.9.1",
+    "@mantine/hooks": "^9.9.1",
+    "@mantine/modals": "^9.9.1",
+    "@mantine/notifications": "^9.9.1",
+    "@runify/validation": "workspace:*",
+    "@tabler/icons-react": "^3.35.0",
+    "@tanstack/react-query": "^5.90.0",
+    "better-auth": "catalog:",
+    "dayjs": "catalog:",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@runify/config": "workspace:*",
+    "@runify/notifications": "workspace:*",
+    "@runify/server": "workspace:*",
+    "@types/node": "^24.0.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "^19.3.0",
+    "elysia": "catalog:",
+    "postcss": "^8.5.6",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
+    "typescript": "catalog:"
+  }
+}

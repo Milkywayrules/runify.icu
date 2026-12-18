@@ -1,51 +1,43 @@
 # runify.icu
 
-Runner journey platform (Strava/Garmin, race calendar, groups, public profiles, **share cards**). Web-only, no coaching or official signup in v1.
+A season planner for people who enter a lot of races. Find races in a curated catalog (running, trail, triathlon, duathlon), save the exact category you entered, and see live details, date clashes, registration deadlines and changes in one private hub.
 
-**Harness:** [BMad Method](https://docs.bmad-method.org/) + Verasic GitHub governance. **BMad-first rule:** `.cursor/rules/runify-bmad-first.mdc` (say **no bmad** to opt out).
+v1 has no Strava/Garmin sync, public profiles, groups, share cards or checkout. See the [spec](./_bmad-output/initiative-runify-icu/spec-runify-icu/spec-runify-icu.md).
 
-## Product docs
+## Run it locally
 
-**Provisional** (chat capture — delete after BMad replaces them): see [ARTIFACT-LIFECYCLE.md](./_bmad-output/initiative-runify-icu/ARTIFACT-LIFECYCLE.md).
-
-Next: **`bmad-forge-idea`** or **`bmad-brainstorming`** → **`bmad-product-brief`** → **`bmad-spec`** → **`bmad-ticket`**.
-
-## Installed harness
-
-| Piece | Location |
-| --- | --- |
-| BMad skills + `_bmad/` runtime | `.agents/skills/bmad-*`, `_bmad/` |
-| Verasic harness (**cursor** profile) | `.cursor/skills/verasic-*` (incl. **fusion**), `lefthook.yml`, `.github/workflows/ci.yml` |
-| Agent GitHub auth template | `.github-agent.local.example` → copy to `.github-agent.local` |
-
-## Quick start in Cursor
-
-1. **`bmad status`** — BMad install should be **current**.
-2. **`bash .cursor/skills/verasic-github-governance/scripts/doctor.sh`** — governance **PASS**.
-3. Set `GH_TOKEN` in `.github-agent.local`, then **`bash .cursor/skills/verasic-github-cli-init/scripts/check-gh.sh`**.
-4. **`bmad-spec`** using the product brief, then **`bmad-ticket`** → **`bmad-build`**.
-
-See [AGENTS.md](./AGENTS.md) for full agent rules.
-
-## Maintenance
+Needs [Bun](https://bun.sh) 1.3+ and Docker.
 
 ```bash
-# BMad (skills.sh → .agents/skills/)
-npx skills update -p -y
-
-# Verasic (cursor profile → .cursor/skills/; pin bundle after release)
-npx skills add Milkywayrules/verasic-skills@v0.2.6 \
-  --skill verasic-init --skill verasic-github-governance \
-  --skill verasic-github-governance-init --skill verasic-github-cli-init \
-  --skill verasic-git-commits-convention --skill verasic-git-commits-audit \
-  --skill verasic-fusion -y
-# if skills CLI lands under .agents/skills/, move verasic-* to .cursor/skills/
-VERASIC_INIT_BUNDLE_TAG=v0.2.6 bash .cursor/skills/verasic-init/scripts/init.sh --yes --profile cursor
-
-uv run .agents/skills/bmad/scripts/setup.py \
-  --project-root "$(pwd)" \
-  --skill "$(pwd)/.agents/skills/bmad" \
-  --root "$(pwd)/.agents/skills"
+bun install
+cp .env.example .env
+bun run db:up          # Postgres on 127.0.0.1:54329
+bun run db:migrate
+bun run db:seed:dev    # sample races and three accounts
+bun run dev            # http://localhost:3100
 ```
 
-Prerequisites: Node/npm (Skills CLI), [uv](https://docs.astral.sh/uv/) (BMad Python scripts).
+Without `SMTP_URL`, auth emails are written to `.data/mail/` as JSON; open the newest file for the link.
+
+## Checks
+
+| Command | What it does |
+| --- | --- |
+| `bun run lint` | Biome and namespace boundaries |
+| `bun run check-types` | TypeScript in every workspace |
+| `bun run test` | API tests on a throwaway database |
+| `bun run test:e2e` | Browser walk through the main path |
+| `bun run build` | Production build of the web app |
+
+## Layout
+
+| Path | What lives there |
+| --- | --- |
+| `apps/web` | Next.js Pages Router, Mantine. The only public origin |
+| `apps/server` | Elysia API: `race`, `account`, `ops` |
+| `apps/notifications` | Elysia inbox service with its own `notify` schema |
+| `packages/validation` | Zod contracts shared by all three |
+| `packages/db`, `events`, `mailer` | Schema and migrations, event outbox, auth email |
+| `_bmad-output/initiative-runify-icu` | Spec, architecture, tickets |
+
+Agents and contributors: start with [AGENTS.md](./AGENTS.md). Deploy: [docs/deploy.md](./docs/deploy.md).
