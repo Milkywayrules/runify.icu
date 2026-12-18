@@ -5,9 +5,14 @@ const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: join(import.meta.dirname, "../.."),
   transpilePackages: ["@runify/validation"],
+  // One copy of Mantine on the server: externals would mix its CJS and ESM builds and split its context.
+  bundlePagesRouterDependencies: true,
   experimental: {
     optimizePackageImports: ["@mantine/core", "@mantine/hooks", "@tabler/icons-react"],
+    agentUpgrade: false,
   },
+  // The root AGENTS.md is the only agent instruction file here.
+  agentRules: false,
   poweredByHeader: false,
   headers: async () => [
     {
