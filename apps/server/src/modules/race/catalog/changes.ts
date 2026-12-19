@@ -67,6 +67,11 @@ const editionSpecs: Spec<EditionRecord>[] = [
   plain("Race pack collection from", (r) => r.racePackStartsOn),
   plain("Race pack collection until", (r) => r.racePackEndsOn),
   plain("Race pack venue", (r) => r.racePackVenue),
+  {
+    label: "Someone else can collect the race pack",
+    raw: (r) => r.racePackProxy,
+    show: (r) => (r.racePackProxy === null ? null : r.racePackProxy === "allowed" ? "Yes" : "No"),
+  },
   { label: "Race pack details", raw: (r) => r.racePackInfo, show: () => null, summary: "updated" },
   named(EVENT_STATUS_FIELD, (r) => r.eventStatus),
   {

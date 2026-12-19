@@ -4,6 +4,7 @@ import {
   type EventStatus,
   editionProblems,
   type RaceLink,
+  type RacePackProxy,
   type Sport,
 } from "@runify/validation";
 import type { z } from "zod";
@@ -26,6 +27,7 @@ export interface EditionValues {
   racePackStartsOn: string | null;
   racePackEndsOn: string | null;
   racePackVenue: string;
+  racePackProxy: RacePackProxy | null;
   racePackInfo: string;
   eventStatus: EventStatus;
   links: RaceLink[];
@@ -50,6 +52,7 @@ export const emptyEdition: EditionValues = {
   racePackStartsOn: null,
   racePackEndsOn: null,
   racePackVenue: "",
+  racePackProxy: null,
   racePackInfo: "",
   eventStatus: "scheduled",
   links: [],
@@ -72,6 +75,7 @@ export const editionToValues = (e: Edition): EditionValues => ({
   racePackStartsOn: e.racePackStartsOn,
   racePackEndsOn: e.racePackEndsOn,
   racePackVenue: e.racePackVenue ?? "",
+  racePackProxy: e.racePackProxy,
   racePackInfo: e.racePackInfo ?? "",
   eventStatus: e.eventStatus,
   links: e.links,
@@ -96,6 +100,7 @@ export const editionPayload = (v: EditionValues): EditionPayload => ({
   racePackStartsOn: v.racePackStartsOn || null,
   racePackEndsOn: v.racePackEndsOn || null,
   racePackVenue: text(v.racePackVenue),
+  racePackProxy: v.racePackProxy,
   racePackInfo: text(v.racePackInfo),
   eventStatus: v.eventStatus,
   links: v.links.map((link) => ({ ...link, label: link.label.trim(), url: link.url.trim() })),

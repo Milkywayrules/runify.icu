@@ -94,7 +94,9 @@ export function RaceDetail({ race, canonical }: DetailProps) {
   const days = race.startDate ? daysUntil(race.startDate) : null;
   const countdown =
     days !== null && days >= 0 && race.eventStatus === "scheduled" ? daysLabel(days) : null;
-  const hasRacePack = Boolean(race.racePackStartsOn || race.racePackVenue || race.racePackInfo);
+  const hasRacePack = Boolean(
+    race.racePackStartsOn || race.racePackVenue || race.racePackProxy || race.racePackInfo,
+  );
   const hasWindow = race.registrationOpensOn && race.registrationClosesOn;
   return (
     <Stack gap="lg" maw={820} mx="auto">
@@ -166,6 +168,13 @@ export function RaceDetail({ race, canonical }: DetailProps) {
             <Text>{formatDates(race.racePackStartsOn, race.racePackEndsOn)}</Text>
           )}
           {race.racePackVenue && <Text>{race.racePackVenue}</Text>}
+          {race.racePackProxy && (
+            <Text fw={600}>
+              {race.racePackProxy === "allowed"
+                ? "Someone else can collect it for you"
+                : "You must collect it yourself"}
+            </Text>
+          )}
           {race.racePackInfo && (
             <Text size="sm" style={{ whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
               {race.racePackInfo}

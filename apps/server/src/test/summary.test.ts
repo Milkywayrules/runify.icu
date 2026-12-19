@@ -58,6 +58,7 @@ function entry(
       racePackStartsOn: null,
       racePackEndsOn: null,
       racePackVenue: null,
+      racePackProxy: null,
       eventStatus: over.event ?? "scheduled",
       links: [],
       publishStatus: "published",

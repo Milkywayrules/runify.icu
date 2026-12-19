@@ -4,6 +4,7 @@ import {
   type Leg,
   PRIORITIES,
   PUBLISH_STATUSES,
+  RACE_PACK_PROXIES,
   type RaceLink,
   RUNNER_STATUSES,
   SPORTS,
@@ -26,6 +27,7 @@ import { audit, id, softDelete, timestamptz } from "./columns";
 export const sport = pgEnum("sport", SPORTS);
 export const publishStatus = pgEnum("publish_status", PUBLISH_STATUSES);
 export const eventStatus = pgEnum("event_status", EVENT_STATUSES);
+export const racePackProxy = pgEnum("race_pack_proxy", RACE_PACK_PROXIES);
 export const workflowStatus = pgEnum("workflow_status", WORKFLOW_STATUSES);
 export const hubVisibility = pgEnum("hub_visibility", HUB_VISIBILITIES);
 export const runnerStatus = pgEnum("runner_status", RUNNER_STATUSES);
@@ -52,6 +54,7 @@ export const eventEdition = pgTable(
     racePackStartsOn: date("race_pack_starts_on"),
     racePackEndsOn: date("race_pack_ends_on"),
     racePackVenue: text("race_pack_venue"),
+    racePackProxy: racePackProxy("race_pack_proxy"),
     racePackInfo: text("race_pack_info"),
     links: jsonb("links").$type<RaceLink[]>().notNull().default([]),
     eventStatus: eventStatus("event_status").notNull().default("scheduled"),

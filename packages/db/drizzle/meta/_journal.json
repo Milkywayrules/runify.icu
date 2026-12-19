@@ -15,6 +15,13 @@
       "when": 1797663095341,
       "tag": "0001_cynical_mauler",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797664689900,
+      "tag": "0002_daily_lady_deathstrike",
+      "breakpoints": true
     }
   ]
 }

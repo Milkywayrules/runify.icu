@@ -24,6 +24,7 @@ export const toEdition = (e: EditionRecord): Edition => ({
   racePackStartsOn: e.racePackStartsOn,
   racePackEndsOn: e.racePackEndsOn,
   racePackVenue: e.racePackVenue,
+  racePackProxy: e.racePackProxy,
   racePackInfo: e.racePackInfo,
   eventStatus: e.eventStatus,
   links: e.links,

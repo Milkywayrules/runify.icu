@@ -21,6 +21,11 @@ export const EVENT_STATUSES = ["scheduled", "postponed", "cancelled"] as const;
 export const EventStatus = z.enum(EVENT_STATUSES);
 export type EventStatus = z.infer<typeof EventStatus>;
 
+/** Can someone else collect the race pack? Null means the organizer has not said. */
+export const RACE_PACK_PROXIES = ["allowed", "not_allowed"] as const;
+export const RacePackProxy = z.enum(RACE_PACK_PROXIES);
+export type RacePackProxy = z.infer<typeof RacePackProxy>;
+
 export const Leg = z.object({
   discipline: z.enum(DISCIPLINES),
   distanceMeters: z.number().int().positive().max(1_000_000),
@@ -47,6 +52,7 @@ export const EditionFields = z.object({
   racePackStartsOn: CalendarDate.nullable(),
   racePackEndsOn: CalendarDate.nullable(),
   racePackVenue: optionalText(160),
+  racePackProxy: RacePackProxy.nullable(),
   racePackInfo: optionalText(2_000),
   eventStatus: EventStatus,
   links: Links,

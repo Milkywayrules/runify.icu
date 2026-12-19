@@ -13,6 +13,11 @@ const statusOptions = EVENT_STATUSES.map((value) => ({
   label: EVENT_STATUS_LABELS[value],
 }));
 
+const proxyOptions = [
+  { value: "allowed", label: "Yes" },
+  { value: "not_allowed", label: "No" },
+];
+
 interface Props {
   form: UseFormReturnType<EditionValues>;
   /** The short version asks only what is needed to start a draft. */
@@ -112,9 +117,16 @@ export function EditionInputs({ form, full }: Props) {
               maxLength={160}
               {...form.getInputProps("racePackVenue")}
             />
+            <Select
+              label="Can someone else collect it?"
+              placeholder="Not stated"
+              clearable
+              data={proxyOptions}
+              {...form.getInputProps("racePackProxy")}
+            />
             <Textarea
               label="Collection details"
-              description="Opening hours and what to bring"
+              description="Opening hours, what to bring, and what a helper needs"
               autosize
               minRows={2}
               maxRows={8}

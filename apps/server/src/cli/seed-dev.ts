@@ -59,7 +59,9 @@ const SAMPLES: Sample[] = [
       racePackStartsOn: "2027-10-21",
       racePackEndsOn: "2027-10-23",
       racePackVenue: "Hall A, Lapangan Contoh",
-      racePackInfo: "Open 10:00 to 20:00 each day.\nBring your ID and the registration email.",
+      racePackProxy: "allowed",
+      racePackInfo:
+        "Open 10:00 to 20:00 each day.\nBring your ID and the registration email. A helper also needs a signed letter and a copy of your ID.",
       links: [link("lintang-kota"), signup("lintang-kota")],
     },
     rows: [
@@ -102,6 +104,7 @@ const SAMPLES: Sample[] = [
       racePackStartsOn: "2027-06-04",
       racePackEndsOn: "2027-06-05",
       racePackVenue: "Pantai Contoh registration tent",
+      racePackProxy: "not_allowed",
       racePackInfo: "Briefing at 16:00 on 5 June.\nBring your bike for check-in.",
       links: [link("karang-biru")],
     },

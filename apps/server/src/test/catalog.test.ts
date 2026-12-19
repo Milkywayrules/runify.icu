@@ -444,6 +444,7 @@ describe("race pack and benefits", () => {
         racePackStartsOn: "2099-04-30",
         racePackEndsOn: "2099-05-01",
         racePackVenue: "  Hall A ",
+        racePackProxy: "allowed",
         racePackInfo: "Open 10:00 to 18:00\nBring your ID",
       },
       [{ name: "10K", benefits: ["Race jersey", " Finisher medal "] }],
@@ -453,12 +454,14 @@ describe("race pack and benefits", () => {
       racePackStartsOn: "2099-04-30",
       racePackEndsOn: "2099-05-01",
       racePackVenue: "Hall A",
+      racePackProxy: "allowed",
       racePackInfo: "Open 10:00 to 18:00\nBring your ID",
     });
     expect(detail.body.rows[0]?.benefits).toEqual(["Race jersey", "Finisher medal"]);
 
     const bare = await publishedEdition(h, admin.cookie, { title: "Bare Run" });
     expect(bare.racePackStartsOn).toBeNull();
+    expect(bare.racePackProxy).toBeNull();
     expect(bare.rows[0]?.benefits).toEqual([]);
   });
 
@@ -521,6 +524,7 @@ describe("race pack and benefits", () => {
         racePackStartsOn: "2099-04-30",
         racePackEndsOn: "2099-05-01",
         racePackVenue: "Hall A",
+        racePackProxy: "not_allowed",
         racePackInfo: "Bring ID",
       },
     });
@@ -534,6 +538,7 @@ describe("race pack and benefits", () => {
       { field: "Race pack collection from", before: null, after: "2099-04-30" },
       { field: "Race pack collection until", before: null, after: "2099-05-01" },
       { field: "Race pack venue", before: null, after: "Hall A" },
+      { field: "Someone else can collect the race pack", before: null, after: "No" },
       { field: "Race pack details", before: null, after: "updated" },
     ]);
     expect(changesOf(row)).toEqual([
