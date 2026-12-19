@@ -1,5 +1,6 @@
 import {
   Badge,
+  Box,
   Button,
   Center,
   Group,
@@ -12,16 +13,22 @@ import {
   Title,
 } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { PUBLISH_STATUSES, type PublishStatus } from "@runify/validation";
+import { type EditionListItem, PUBLISH_STATUSES, type PublishStatus } from "@runify/validation";
 import { useQuery } from "@tanstack/react-query";
+import dayjs from "dayjs";
 import Link from "next/link";
 import { useState } from "react";
 import { RaceBadges } from "@/components/race-badges";
-import { RaceDate } from "@/components/race-date";
+import { RaceBanner } from "@/components/race-banner";
 import { EmptyState, ErrorState } from "@/components/states";
 import { api, unwrap } from "@/lib/api";
 import { formatDates, formatPlace, PUBLISH_LABELS } from "@/lib/format";
-import { adminEditionsKey } from "./keys";
+import { adminEditionListKey } from "./keys";
+
+const when = (race: EditionListItem) =>
+  race.expectedMonth && !race.startDate
+    ? `Around ${dayjs(`${race.expectedMonth}-01`).format("MMMM YYYY")}`
+    : formatDates(race.startDate, race.endDate);
 
 const PAGE_SIZE = 20;
 const ALL = "all";
@@ -37,7 +44,7 @@ export function EditionListPage() {
   const [q] = useDebouncedValue(search.trim(), 300);
 
   const list = useQuery({
-    queryKey: [...adminEditionsKey, "list", q, status, page],
+    queryKey: [...adminEditionListKey, q, status, page],
     queryFn: () =>
       unwrap(
         api.race.admin.editions.get({
@@ -61,9 +68,14 @@ export function EditionListPage() {
         <Title order={1} size="h2">
           Manage races
         </Title>
-        <Button component={Link} href="/admin/races/new">
-          Add race
-        </Button>
+        <Group gap="xs">
+          <Button component={Link} href="/admin/races/import" variant="default">
+            Import from a file
+          </Button>
+          <Button component={Link} href="/admin/races/new">
+            Add race
+          </Button>
+        </Group>
       </Group>
       <Group align="flex-end" gap="sm">
         <TextInput
@@ -122,11 +134,16 @@ export function EditionListPage() {
               py="sm"
               style={{ borderTop: "1px solid var(--mantine-color-default-border)" }}
             >
-              <RaceDate
-                startDate={edition.startDate}
-                endDate={edition.endDate}
-                eventStatus={edition.eventStatus}
-              />
+              <Box w={64} style={{ flexShrink: 0 }}>
+                <RaceBanner
+                  name={edition.title}
+                  sport={edition.sport}
+                  banner={edition.banner}
+                  picture={edition.picture}
+                  size="square"
+                  decorative
+                />
+              </Box>
               <Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
                 <Text
                   component={Link}
@@ -138,9 +155,7 @@ export function EditionListPage() {
                   {edition.title}
                 </Text>
                 <Text size="sm" c="dimmed">
-                  {[formatDates(edition.startDate, edition.endDate), formatPlace(edition)]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  {[when(edition), formatPlace(edition)].filter(Boolean).join(" · ")}
                 </Text>
                 <Group gap={6}>
                   <Badge
@@ -153,8 +168,8 @@ export function EditionListPage() {
                   <RaceBadges sport={edition.sport} eventStatus={edition.eventStatus} />
                   <Text size="sm" c="dimmed">
                     {edition.rowNames.length === 1
-                      ? "1 category"
-                      : `${edition.rowNames.length} categories`}
+                      ? "1 distance"
+                      : `${edition.rowNames.length} distances`}
                   </Text>
                 </Group>
               </Stack>

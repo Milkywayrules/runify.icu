@@ -31,6 +31,8 @@ export interface CategoryValues {
   description: string;
   benefits: string[];
   links: RaceLink[];
+  racePackStartsOn: string | null;
+  racePackEndsOn: string | null;
 }
 export type CategoryPayload = z.input<typeof CreateCategoryRow>;
 
@@ -62,6 +64,8 @@ export const emptyCategory = (): CategoryValues => ({
   description: "",
   benefits: [],
   links: [],
+  racePackStartsOn: null,
+  racePackEndsOn: null,
 });
 
 export const categoryToValues = (row: CategoryRow, sport: Sport): CategoryValues => ({
@@ -81,6 +85,8 @@ export const categoryToValues = (row: CategoryRow, sport: Sport): CategoryValues
   description: row.description ?? "",
   benefits: row.benefits,
   links: row.links,
+  racePackStartsOn: row.racePackStartsOn,
+  racePackEndsOn: row.racePackEndsOn,
 });
 
 const amount = (value: number | string) => (value === "" ? null : Number(value));
@@ -125,6 +131,8 @@ export function categoryPayload(
     description: v.description.trim() || null,
     benefits: v.benefits.map((benefit) => benefit.trim()).filter(Boolean),
     links: v.links.map((link) => ({ ...link, label: link.label.trim(), url: link.url.trim() })),
+    racePackStartsOn: v.racePackStartsOn || null,
+    racePackEndsOn: v.racePackEndsOn || null,
   };
   return { payload, errors };
 }
@@ -135,6 +143,8 @@ export function validateCategory(v: CategoryValues, sport: Sport): Record<string
   const problems = categoryRowProblems({
     feeMin: payload.feeMin ?? null,
     feeMax: payload.feeMax ?? null,
+    racePackStartsOn: payload.racePackStartsOn,
+    racePackEndsOn: payload.racePackEndsOn,
   });
   const found = parsed.success ? {} : renameFields(fieldErrors(parsed.error), CATEGORY_FIELD_NAMES);
   for (const key of Object.keys(found))

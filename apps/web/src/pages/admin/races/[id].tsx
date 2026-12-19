@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { RequireRole } from "@/features/account";
 import { EditionEditPage } from "@/features/race/admin";
+import { NoticeManager, StillCorrectButton } from "@/features/race/trust";
 
 export default function Page() {
   return (
@@ -9,7 +10,14 @@ export default function Page() {
       <Head>
         <title>Edit race · runify.icu</title>
       </Head>
-      <EditionEditPage />
+      <EditionEditPage
+        upkeep={(edition) => (
+          <>
+            {edition.publishStatus === "published" && <StillCorrectButton edition={edition} />}
+            <NoticeManager edition={edition} />
+          </>
+        )}
+      />
     </RequireRole>
   );
 }

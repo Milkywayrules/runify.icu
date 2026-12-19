@@ -10,7 +10,7 @@ const BADGE_COLOR: Record<PublishStatus, string> = {
 };
 
 interface Props {
-  noun: "race" | "category";
+  noun: "race" | "distance";
   status: PublishStatus;
   pending: boolean;
   /** The API's reason the last attempt was refused. */
