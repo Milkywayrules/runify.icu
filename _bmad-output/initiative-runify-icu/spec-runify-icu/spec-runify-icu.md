@@ -71,8 +71,8 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **success:** The hub shows a countdown to the next race, entries grouped by month, an A/B/C priority per entry, a warning when two active races are on overlapping or near dates, upcoming registration deadlines, and an entry-fee total per currency.
 
 - **CAP-12**
-  - **intent:** Runners know where and when to collect their race pack and what the entry fee includes.
-  - **success:** A race admin enters collection dates, venue and details per edition and benefits per category; the public race page shows them; a change alerts everyone with an active save.
+  - **intent:** Runners know where and when to collect their race pack, whether someone else can collect it, and what the entry fee includes.
+  - **success:** A race admin enters collection dates, venue, "can someone else collect it" (yes, no, not stated) and details per edition and benefits per category; the public race page shows them; a change alerts everyone with an active save.
 
 - **CAP-13**
   - **intent:** Runners are reminded as race day approaches, in a tone that fits the moment.

@@ -12,31 +12,18 @@ One word, one meaning, for the PO, the code and the agents. When a word here and
 ## 1. The map
 
 ```mermaid
-mindmap
-  root((runify.icu))
-    Catalog
-      Race
-      Category
-      Legs
-      Race pack
-      Benefits
-      Links
-    Season
-      Entry
-      Race status
-      Priority
-      Notes
-      Clash
-      Calendar feed
-    Inbox
-      Change alert
-      Reminder
-      Suggestion reply
-    Suggestions
-    People
-      Runner
-      Race admin
-      Super admin
+flowchart LR
+  R[runify.icu] --> C[Catalog]
+  R --> S[Season]
+  R --> I[Inbox]
+  R --> G[Suggestions]
+  R --> P[People]
+  C --> C1[Race, category, legs]
+  C --> C2[Race pack, benefits, links]
+  S --> S1[Entry, race status, priority, notes]
+  S --> S2[Clash, calendar feed]
+  I --> I1[Change alert, reminder, suggestion reply]
+  P --> P1[Runner, race admin, super admin]
 ```
 
 ## 2. Product words
