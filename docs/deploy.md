@@ -6,7 +6,7 @@
 
 | Variable | Value |
 | --- | --- |
-| `PUBLIC_URL` | `https://runify.icu` |
+| `PUBLIC_URL` | The address people open, for example `https://runify.dioilham.com` |
 | `POSTGRES_PASSWORD` | URL-safe random value |
 | `BETTER_AUTH_SECRET`, `INTERNAL_EVENTS_SECRET` | `openssl rand -base64 32`, one each |
 | `SMTP_URL` | `smtps://user:password@host:465` from any provider |
@@ -14,6 +14,17 @@
 | `BOOTSTRAP_SUPER_ADMIN_EMAIL` | Your address |
 
 The services refuse to start in production without `SMTP_URL` or with the development secrets.
+
+## Email
+
+Any SMTP provider works. With [Resend](https://resend.com/docs/send-with-smtp), whose free plan allows 100 emails a day and 3,000 a month (checked 2026-12-19):
+
+1. Add a sending domain, for example `mail.dioilham.com`. A subdomain keeps the main domain's own mail records untouched.
+2. Copy the DNS records it shows into the `dioilham.com` DNS and wait for "verified".
+3. Create an API key that may only send.
+4. Set `SMTP_URL=smtps://resend:API_KEY@smtp.resend.com:465` and `MAIL_FROM=runify.icu <no-reply@mail.dioilham.com>` in Coolify.
+
+To try real delivery from a laptop, put the same two values in `.env`. Without `SMTP_URL`, development writes mail to `.data/mail`.
 
 ## What happens on deploy
 
