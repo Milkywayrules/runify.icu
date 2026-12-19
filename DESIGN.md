@@ -1,0 +1,97 @@
+---
+name: runify
+description: A simple, familiar running app. Race banners bring the colour, everything around them stays quiet.
+colors:
+  course: '#1449d6'
+  page: '#f5f7fa'
+  surface: '#ffffff'
+  ink: '#18202a'
+  muted: '#566172'
+  line: '#dde2e9'
+  ask: '#fff0cf'
+  ask-ink: '#3d2a00'
+  now: '#ffb938'
+  stamp: '#c01f2e'
+  cal-pack-1: '#ffd78f'
+  cal-pack-2: '#f7b3a1'
+  cal-pack-3: '#d9c7f5'
+  cal-registration: '#bfe6cd'
+  page-dark: '#0f1319'
+  surface-dark: '#181e27'
+  ink-dark: '#d5dbe5'
+  course-dark: '#759aff'
+typography:
+  race-name: { fontFamily: Figtree, fontSize: 26px, fontWeight: 700, lineHeight: 1.12 }
+  section: { fontFamily: Figtree, fontSize: 20px, fontWeight: 700, lineHeight: 1.2 }
+  number: { fontFamily: Figtree, fontSize: 40px, fontWeight: 800, lineHeight: 1 }
+  body: { fontFamily: Figtree, fontSize: 16px, fontWeight: 400, lineHeight: 1.42 }
+  small: { fontFamily: Figtree, fontSize: 15px, fontWeight: 400, lineHeight: 1.42 }
+  banner: { fontFamily: Outfit, fontWeight: 800, lineHeight: 1.05 }
+rounded: { control: 10px, card: 14px, full: 9999px }
+spacing: { gutter: 16px, card: 15px, gap: 10px, section: 26px, touch: 44px }
+components:
+  card: { background: '{colors.surface}', rounded: '{rounded.card}', padding: '{spacing.card}' }
+  button-primary: { background: '{colors.course}', color: '{colors.surface}', rounded: '{rounded.control}' }
+  ask-card: { background: '{colors.ask}', color: '{colors.ask-ink}', rounded: '{rounded.card}' }
+  stamp: { color: '{colors.stamp}', size: 236px }
+---
+
+# Design
+
+How runify looks. How it behaves is in [EXPERIENCE.md](EXPERIENCE.md). The picture of both is the [approved prototype](_bmad-output/initiative-runify-icu/design-explorations/2026-12-19-combined.html) (PO, 2026-12-19). These documents win where they differ from it.
+
+The v1 screens in `apps/web` still have the older look. They change with the redesign in the [roadmap](_bmad-output/initiative-runify-icu/roadmap.md). New screens follow this document.
+
+## Brand & Style
+
+Simple and familiar, like an app the runner already knows. One thing on each screen carries the energy: the race banner. The second memorable thing is earned: the stamp on a finished race.
+
+## Colors
+
+- `{colors.course}` is for actions, the current selection and progress. Nothing decorative.
+- `{colors.ask}` is for a question or a warning that needs the runner. One per screen.
+- `{colors.now}` marks today's step on a timeline.
+- `{colors.stamp}` is stamp ink and nothing else.
+- Cancelled and destructive use Mantine red, always with a word.
+- Calendar bars: race day in `{colors.course}`, registration in `{colors.cal-registration}`, race pack in the three `cal-pack` colours, one per distance. Every bar has a text label.
+- Dark values are carried over from v1. The prototype is light only, so dark MUST be checked on screen when it is built.
+
+## Typography
+
+Figtree for the app. Outfit only inside banners and stamps. Both are served from our own app, not from a font CDN. Nothing a runner must read is under 13px; body is 16px so iOS does not zoom into fields. Times and counts use tabular numbers.
+
+## Layout & Spacing
+
+Phone first, 390px, and no sideways page scroll at 320px. Content sits on a `{spacing.gutter}` gutter. Only these scroll sideways: shortcuts, race cards on Home, and calendar months. Every touch target is at least `{spacing.touch}` in both directions.
+
+## Elevation & Depth
+
+Flat. A card is a white surface on the grey page, with no shadow and no card inside a card. Only a floating button has a shadow.
+
+## Shapes
+
+`{rounded.card}` for cards and banners, `{rounded.control}` for buttons and fields. The banner at the top of a race page runs edge to edge with square corners.
+
+## Components
+
+| Component | Look |
+| --- | --- |
+| Banner | 16:9 drawing made from the race name: flat sky, one scene, a sun that never touches the name. Eight colour sets, five scenes (road, city, hills, coast, track). Slim and square sizes; square has no text |
+| Race card | Banner, name, date and place, days to train, progress bar, preparation list |
+| Fact tile | Small label, one strong fact. Four on Home, two per row |
+| Shortcuts | Plain text tabs with a line under the current one |
+| Section | Title left, layout buttons right when the section offers a choice |
+| Timeline | One line, a dot per step, smaller dots for sub-points. Filled is done, yellow is now, open is coming |
+| Pack days | Under a race pack sub-point, one block per day, filled on the days that distance can collect |
+| Calendar | Month grid, bars stacked so overlapping dates can all be read |
+| Year line | January to December, filled dots for finished races, open dots for coming ones |
+| Stamp | Round ink stamp wider than the banner is high, turned about 10 degrees, pressed across a faded banner. Race name, time, distance, date |
+| Flag | Our own small SVG, with the country name as its label. Never an emoji |
+
+## Do's and Don'ts
+
+- Do let the banner be the only loud thing on a screen.
+- Do repeat the finish time as plain text near the stamp.
+- Don't put a stamp on a race that is not finished, or use it as a badge or a button.
+- Don't use capitals for labels, small labels above headings, emoji or decorative icons.
+- Don't move anything on its own. Motion answers a press, stays under 400ms, and is off with reduced motion.

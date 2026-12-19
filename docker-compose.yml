@@ -1,0 +1,67 @@
+# Production shape for Coolify. Only `web` gets a public domain; the rest stay on the private network.
+name: runify
+x-service-env: &service-env
+  PUBLIC_URL: ${PUBLIC_URL:?}
+  DATABASE_URL: postgres://runify:${POSTGRES_PASSWORD:?}@postgres:5432/runify
+  SERVER_PORT: "3101"
+  SERVER_INTERNAL_URL: http://server:3101
+  NOTIFICATIONS_PORT: "3102"
+  NOTIFICATIONS_INTERNAL_URL: http://notifications:3102
+  INTERNAL_EVENTS_SECRET: ${INTERNAL_EVENTS_SECRET:?}
+x-server-env: &server-env
+  <<: *service-env
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+  SMTP_URL: ${SMTP_URL:?}
+  MAIL_FROM: ${MAIL_FROM:?}
+  BOOTSTRAP_SUPER_ADMIN_EMAIL: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: runify
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: runify
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runify"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { APP: server } }
+    environment: *server-env
+    command: ["sh", "-c", "bun packages/db/src/migrate.ts && bun apps/server/src/cli/bootstrap-admin.ts"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  migrate-notifications:
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { APP: notifications } }
+    environment: *service-env
+    command: ["bun", "apps/notifications/src/migrate.ts"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  server:
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { APP: server } }
+    restart: unless-stopped
+    environment: *server-env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  notifications:
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { APP: notifications } }
+    restart: unless-stopped
+    environment: *service-env
+    depends_on: { migrate-notifications: { condition: service_completed_successfully } }
+
+  web:
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:?}
+      SERVER_INTERNAL_URL: http://server:3101
+      NOTIFICATIONS_INTERNAL_URL: http://notifications:3102
+    expose: ["3100"]
+    depends_on: [server, notifications]
+
+volumes:
+  pg:

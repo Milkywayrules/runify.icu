@@ -1,0 +1,33 @@
+{
+  "name": "@runify/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts"
+  },
+  "dependencies": {
+    "@runify/db": "workspace:*",
+    "@runify/events": "workspace:*",
+    "@runify/mailer": "workspace:*",
+    "@runify/validation": "workspace:*",
+    "better-auth": "catalog:",
+    "dayjs": "catalog:",
+    "drizzle-orm": "catalog:",
+    "elysia": "catalog:",
+    "pino": "catalog:",
+    "uuid": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@runify/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

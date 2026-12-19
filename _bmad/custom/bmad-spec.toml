@@ -1,6 +1,6 @@
 [workflow]
 persistent_facts = [
-  "Before writing or changing a spec, read {project-root}/_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md for v1 product locks and {project-root}/_bmad-output/initiative-runify-icu/archive/pre-bmad/stack-proposal.md for stack. Use MUST / MUST NOT in the spec; do not re-decide tRPC, App Router, Prisma, or login-vs-integration.",
-  " file:{project-root}/_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md",
-  " file:{project-root}/_bmad-output/initiative-runify-icu/archive/pre-bmad/stack-proposal.md",
+  "The approved brief fences v1 scope. Use MUST / MUST NOT; do not re-decide tRPC, App Router, Prisma, or login-vs-integration.",
+  "file:{project-root}/_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md",
+  "file:{project-root}/_bmad-output/initiative-runify-icu/spec-runify-icu/stack.md",
 ]

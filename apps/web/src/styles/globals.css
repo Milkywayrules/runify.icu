@@ -1,0 +1,52 @@
+:root {
+  --display: "Sofia Sans Condensed Variable", "Sofia Sans Variable", system-ui, sans-serif;
+}
+/* Spelled out per scheme: light-dark() is compiled to a descendant selector, which :root never matches. */
+:root[data-mantine-color-scheme="light"] {
+  --ground: #f3f5f8;
+  --surface: #fff;
+  --line: var(--mantine-color-course-7);
+  --hairline: #d7dde6;
+  --mantine-color-dimmed: #566174;
+  --mantine-color-text: #10151d;
+}
+:root[data-mantine-color-scheme="dark"] {
+  --ground: var(--mantine-color-dark-8);
+  --surface: var(--mantine-color-dark-6);
+  --line: var(--mantine-color-course-4);
+  --hairline: var(--mantine-color-dark-4);
+  --mantine-color-dimmed: #9aa5b7;
+}
+body {
+  background: var(--ground);
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+::selection {
+  background: var(--mantine-color-course-7);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 2px;
+}
+/* Fingers: 44 px targets, and 16 px inputs so iOS does not zoom in. */
+@media (max-width: 62em) and (pointer: coarse), (max-width: 48em) {
+  .mantine-Button-root,
+  .mantine-ActionIcon-root,
+  .mantine-Burger-root {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  body input:not([type="checkbox"], [type="radio"]),
+  body textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}

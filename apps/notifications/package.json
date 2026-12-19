@@ -1,0 +1,32 @@
+{
+  "name": "@runify/notifications",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@runify/events": "workspace:*",
+    "@runify/validation": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "elysia": "catalog:",
+    "pino": "catalog:",
+    "postgres": "catalog:",
+    "uuid": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@runify/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "drizzle-kit": "catalog:"
+  }
+}

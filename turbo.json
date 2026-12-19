@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": ["*"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "check-types": { "dependsOn": ["^check-types"] },
+    "//#lint:biome": {},
+    "//#lint:boundaries": {},
+    "dev": { "cache": false, "persistent": true }
+  }
+}

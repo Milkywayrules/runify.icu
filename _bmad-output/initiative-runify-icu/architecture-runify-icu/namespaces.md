@@ -6,7 +6,7 @@ status: final
 updated: "2026-10-03"
 ---
 
-Logical **namespaces** for the modular monorepo. Physical folders match namespace roots. Import rules are **enforced** by **dependency-cruiser** (see AD-9); format and day-to-day lint use **Biome**.
+Logical **namespaces** for the modular monorepo. Physical folders match namespace roots. Import rules are **enforced** by **dependency-cruiser** (see AD-10); format and day-to-day lint use **Biome**.
 
 ## Namespace map
 
@@ -54,11 +54,9 @@ flowchart LR
 | **dependency-cruiser** | Namespace / layer rules (`depcruise --validate`); config at repo root after scaffold |
 | **Turborepo** | Orchestrates `lint` = Biome + depcruise (+ typecheck); **does not** replace boundary rules |
 
-**Post-scaffold:** reconcile with Better-T-Stack defaults — **MUST NOT** run two full linters; if BTS ships ESLint, remove or narrow it to avoid overlapping Biome rules. Boundary truth lives in **dependency-cruiser**.
-
 ## CI / local
 
 - `turbo run lint` **MUST** include Biome and dependency-cruiser once apps exist.
 - Lefthook **MAY** run Biome on staged TS; full depcruise on pre-push or CI only (speed).
 
-Detail paths and rule IDs: **`bmad-spec`** enabler ticket + `.dependency-cruiser.js` (or `.cjs`) in repo root.
+Rules live in `.dependency-cruiser.cjs` at the repo root.

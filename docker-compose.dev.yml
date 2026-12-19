@@ -1,0 +1,17 @@
+# Local dependencies only. Apps run on the host with `bun run dev`.
+name: runify-dev
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: runify
+      POSTGRES_PASSWORD: runify
+      POSTGRES_DB: runify
+    ports: ["127.0.0.1:54329:5432"]
+    volumes: ["runify-dev-pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runify"]
+      interval: 2s
+      retries: 20
+volumes:
+  runify-dev-pg:

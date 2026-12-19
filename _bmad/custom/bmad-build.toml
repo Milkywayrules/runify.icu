@@ -1,6 +1,7 @@
 [workflow]
 persistent_facts = [
-  "Before implementing, read {project-root}/_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md for product MUST/MUST NOT and {project-root}/_bmad-output/initiative-runify-icu/archive/pre-bmad/stack-proposal.md for stack. MUST use: Pages Router (pages/), Elysia + Eden Treaty, Zod-only validation, Drizzle, Mantine (Tailwind only in share-card paths), Bun (API), Node for Next prod.",
-  " file:{project-root}/_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md",
-  " file:{project-root}/_bmad-output/initiative-runify-icu/archive/pre-bmad/stack-proposal.md",
+  "The spec kernel and its companions are the build contract; the architecture spine (AD-*) sets boundaries. MUST use Pages Router, Elysia + Eden Treaty, Zod only, Drizzle, Mantine, Bun (services) and Node (Next prod).",
+  "file:{project-root}/_bmad-output/initiative-runify-icu/spec-runify-icu/spec-runify-icu.md",
+  "file:{project-root}/_bmad-output/initiative-runify-icu/spec-runify-icu/stack.md",
+  "file:{project-root}/_bmad-output/initiative-runify-icu/architecture-runify-icu/namespaces.md",
 ]

@@ -1,0 +1,82 @@
+.search {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+.filters {
+  display: none;
+}
+.filters[data-open] {
+  display: flex;
+}
+.month {
+  position: sticky;
+  top: 64px;
+  z-index: 2;
+  margin: 0;
+  padding: 10px 0 8px;
+  background: var(--ground);
+  border-bottom: 4px solid var(--line);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 2px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.title {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--mantine-color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+/* The whole row is the target; the title stays the link's name. */
+.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.distances {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+@media (hover: hover) {
+  .item:hover .title {
+    color: var(--line);
+  }
+}
+@media (min-width: 48em) {
+  .toggle {
+    display: none;
+  }
+  .search {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    display: flex;
+  }
+  .item {
+    grid-template-columns: 56px 1fr 260px;
+    gap: 2px 24px;
+  }
+  .aside {
+    text-align: right;
+  }
+}
+@media (max-width: 47.99em) {
+  .aside {
+    grid-column: 2;
+  }
+}

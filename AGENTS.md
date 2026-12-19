@@ -9,7 +9,7 @@ User may say **no bmad** / **skip bmad** to opt out for that message.
 
 **No heavy assumptions:** confirm with the user before locking behavior that affects product, roles, or data model — all agent tiers (cheap or frontier). Prefer one question over guessing.
 
-Provisional docs in `_bmad-output/initiative-runify-icu/` are **not** the long-term source of truth — see `ARTIFACT-LIFECYCLE.md`. Delete them when BMad artifacts replace them.
+Which document wins, and when to delete one: `_bmad-output/initiative-runify-icu/ARTIFACT-LIFECYCLE.md`.
 
 ## BMad (primary delivery loop)
 
@@ -35,22 +35,27 @@ Relative symlink: `knowledge-base-of-king-the-user/` → `../_personal-space`. I
 
 Use for company stack, portfolio, and preferences — not for BMad wiring (skills and `_bmad/` live here).
 
-## Canonical product + stack (read before code)
+## Read before code
 
-**Product (BMad):** [`_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md`](_bmad-output/initiative-runify-icu/brief-runify-icu/brief-runify-icu.md) — v1 MUST/MUST NOT; initiative index [`initiative-runify-icu.md`](_bmad-output/initiative-runify-icu/initiative-runify-icu.md).
+1. [Spec kernel](_bmad-output/initiative-runify-icu/spec-runify-icu/spec-runify-icu.md) and its companions: the build contract.
+2. [Architecture spine](_bmad-output/initiative-runify-icu/architecture-runify-icu/architecture-runify-icu.md) (`AD-*`) and [namespaces](_bmad-output/initiative-runify-icu/architecture-runify-icu/namespaces.md).
+3. [Shared language](_bmad-output/initiative-runify-icu/spec-runify-icu/glossary.md): use these terms with the PO and in UI copy.
+4. [Ticket tree](_bmad-output/initiative-runify-icu/tickets.toml): what is built and what is next.
 
-**Architecture:** [`_bmad-output/initiative-runify-icu/architecture-runify-icu/architecture-runify-icu.md`](_bmad-output/initiative-runify-icu/architecture-runify-icu/architecture-runify-icu.md) — module boundaries, `AD-*`, notification app.
+When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, one testable criterion per bullet. Do not rely on chat history.
 
-**Stack scaffold detail:** [`archive/pre-bmad/stack-proposal.md`](_bmad-output/initiative-runify-icu/archive/pre-bmad/stack-proposal.md) until absorbed into spec — do not re-litigate in chat.
+**v1 fence:** no integrations, public profile, groups, share cards, checkout. **Web only.**
 
-When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, one testable criterion per bullet. Do not rely on chat history or archived provisional product bullets.
+## How the code is shaped
 
-<!-- bmad:context -->
-<!-- Verified 2026-10-03 — product brief is BMad SoT; stack archive until architecture/spec. Managed by bmad-project-context after spec lock. -->
-
-## runify.icu
-
-Runner journey web app (v1 wedge in product brief). **v1:** public catalog, login to save, private schedule, catalog-change alerts via a **bounded notification module in the monorepo** (extractable to its own deploy later), suggest→publish; **not** integrations, public profile, groups, share cards. **Data:** full audit fields; multiple status dimensions per entity where needed. **Web only.** Stack: Better-T-Stack, Pages Router, Elysia + Eden Treaty (not tRPC), Zod-only, Drizzle, Mantine + scoped Tailwind, R2, Cloudflare proxy, Coolify.
+- **One public origin.** The browser only talks to `apps/web`; `src/proxy.ts` forwards `/api/*` to `apps/server` and `/notify/api/*` to `apps/notifications`. No CORS, no cross-site cookies.
+- **Contracts first.** Change `packages/validation` (Zod) before a route or a form. Response shapes live there too; return ISO strings, never `Date`.
+- **Roles are enforced only by the `allow` macro** in `modules/account/rbac/guard.ts`. `allow: []` means signed in. UI gates are convenience.
+- **Errors:** throw `AppError`; never build an error body by hand.
+- **Domain events:** call `recordEvent(tx, …)` with the transaction that made the change. Never call notifications from a handler.
+- **Cross-namespace calls** go through a submodule's `index.ts`, `api.ts` or `public.ts`. `bun run lint` fails otherwise.
+- **Schema change:** edit `packages/db/src/schema`, run `bun run db:generate`, commit the migration. Domain tables spread `audit`.
+- **Web calls** use `unwrap(api…)` with TanStack Query; `RequestError.fields` maps onto Mantine form errors.
 
 ## Policy
 
@@ -61,15 +66,20 @@ Runner journey web app (v1 wedge in product brief). **v1:** public catalog, logi
 
 ## Where things are
 
-- **Brief + initiative index:** `_bmad-output/initiative-runify-icu/brief-runify-icu/`, `initiative-runify-icu.md`
-- BMad tickets and specs: same folder as work progresses
-- Installed skills: BMad under `.agents/skills/` (`bmad-*`); Verasic under `.cursor/skills/` (`verasic-*`, **cursor** profile)
+- **Planning:** `_bmad-output/initiative-runify-icu/` (index: `initiative-runify-icu.md`)
+- **Code:** `apps/`, `packages/`; map in [README](README.md)
+- **Design system:** [DESIGN.md](DESIGN.md) (how it looks), [EXPERIENCE.md](EXPERIENCE.md) (how it behaves)
+- **Deploy:** [docs/deploy.md](docs/deploy.md)
+- **Versions, tags, releases:** [docs/release.md](docs/release.md); add user-visible changes to `Unreleased` in [CHANGELOG.md](CHANGELOG.md)
+- Installed skills: BMad under `.agents/skills/` (`bmad-*`); Verasic under `.cursor/skills/` (`verasic-*`, **cursor** profile). Claude Code reads both through links in `.claude/`; see `CLAUDE.md`
 
 ## Running and verifying
 
 - BMad runtime: **`uv`** + `_bmad/scripts/*`; after clone run **`bmad setup`** if `_bmad/` is stale.
 - GitHub agent mutations: load env via `.cursor/skills/verasic-github-cli-init/scripts/load-gh-env.sh`, verify with `check-gh.sh` (not bare `gh auth status`).
-- App commands land after Better-T-Stack scaffold (see `archive/pre-bmad/stack-proposal.md`); CI job name **`ci`** until real lint/test wired.
+- Setup and dev: [README](README.md). Before calling work done: `bun run lint`, `bun run check-types`, `bun run test`, and `bun run test:e2e` for UI changes.
+- Tests run on a throwaway database created by `scripts/test.ts`; use the harness in `apps/server/src/test/harness.ts`.
+- Required CI check name: **`ci`**.
 
 ## Conventions that differ from defaults
 
@@ -79,7 +89,10 @@ Runner journey web app (v1 wedge in product brief). **v1:** public catalog, logi
 ## Known pitfalls
 
 - **`active_initiative`** is personal (`_bmad/custom/config.user.toml`, gitignored).
-- Better-T-Stack `frontend: next` may scaffold App Router by default — project requires **`pages/`**; reconcile on first scaffold (see stack proposal).
+- Eden parses ISO strings into `Date` by default; the clients in `apps/web/src/lib/api.ts` turn that off. Do not create others.
+- `.env` is for the apps. The GitHub token stays in `.github-agent.local`.
+- Commit messages: the hook strips attribution trailers; see `verasic-git-commits-convention`.
+
 <!-- /bmad:context -->
 
 <!-- verasic-governance:start -->

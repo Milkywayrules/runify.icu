@@ -1,0 +1,34 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Schedule API"
+description = "Save, update, archive, restore, delete, season summary."
+verify = "API tests cover ownership, transitions and unpublished rows."
+covers = ["CAP-3", "CAP-11"]
+after = ["2.1"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Season hub"
+description = "Countdown, months, priorities, clash warnings, deadlines, fee total."
+verify = "A browser test saves, edits, archives and deletes an entry."
+covers = ["CAP-3", "CAP-11"]
+after = [1, "1.4"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Private calendar feed"
+description = "Revocable ICS URL over active, dated entries."
+verify = "A revoked URL returns 404; output parses as iCalendar."
+covers = ["CAP-10"]
+after = [1]
+hitl = false
+risk = "medium"
