@@ -74,12 +74,20 @@ export function createHarness() {
     return { id: found.id, cookie };
   }
 
-  /** Empties every domain table. Call in beforeEach. */
+  /**
+   * Empties every domain table except the append-only audit trail. Call in beforeEach.
+   * Deletes instead of truncating: a truncate rewrites every table file, about a second per test.
+   */
   async function reset() {
     mailer.sent.length = 0;
-    await db.execute(
-      sql`truncate "user", event_edition, event_outbox, platform_setting, verification cascade`,
-    );
+    await db.transaction(async (tx) => {
+      await tx.execute(sql`set local session_replication_role = replica`);
+      await tx.execute(sql`set local synchronous_commit = off`);
+      const tables = await tx.execute<{ name: string }>(sql`
+        select quote_ident(tablename) as name from pg_tables
+        where schemaname = 'public' and tablename <> 'audit_trail'`);
+      await tx.execute(sql.raw(tables.map((t) => `delete from ${t.name}`).join("; ")));
+    });
   }
 
   return { ...deps, app, call, signIn, reset, close: async () => {} };
