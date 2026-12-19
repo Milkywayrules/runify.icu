@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>runify.icu: five refined designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e9ed;color:#18202a;font:400 17px/1.5 "Sofia Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+.intro{padding:52px 24px 26px;max-width:1240px;margin:auto}.intro h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin-bottom:14px}.intro p{max-width:66ch}
+nav.pick{position:sticky;top:0;z-index:50;background:#18202a;overflow-x:auto;white-space:nowrap;padding:0 18px}nav.pick a{display:inline-block;color:#fff;text-decoration:none;padding:13px 10px;font-weight:600}nav.pick a:hover,nav.pick a:focus-visible{background:#fff;color:#18202a;outline:0}
+.world{padding:50px 0 36px;border-bottom:1px solid #c0c7d0;scroll-margin-top:48px}
+.about{max-width:1240px;margin:0 auto 22px;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}.about h2{font-size:30px;line-height:1.1;font-weight:800;grid-column:1/-1}
+.row{display:flex;gap:30px;overflow-x:auto;padding:4px 24px 20px;max-width:1560px;margin:auto;scroll-snap-type:x proximity}figure{margin:0;flex:0 0 360px;scroll-snap-align:center}figcaption{font-weight:600;margin-bottom:8px}
+.vote{max-width:1240px;margin:auto;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap}.vote button,.done button{font:600 16px "Sofia Sans",sans-serif;min-height:44px;padding:0 18px;border:2px solid #18202a;background:none;color:inherit;cursor:pointer;border-radius:6px}.vote button[aria-pressed=true]{background:#18202a;color:#fff}
+.done{max-width:1240px;margin:auto;padding:44px 24px 80px}.done textarea{width:100%;min-height:240px;font:400 16px/1.5 "Sofia Sans",sans-serif;padding:14px;margin:14px 0;border:2px solid #18202a;border-radius:6px}
+@media(max-width:700px){.about{grid-template-columns:1fr}.row{gap:16px;padding-inline:15px}}
+
+/* shared calm app */
+.ph{--bg:#f5f6f8;--s:#fff;--t:#18202a;--m:#586374;--l:#dfe3e9;--a:#1449d6;--at:#fff;--w:#b83f00;--ws:#fff0e6;--r:12px;width:360px;height:740px;border:8px solid #18202a;border-radius:34px;overflow:hidden;position:relative;background:var(--bg);color:var(--t);font:400 16px/1.4 "Sofia Sans",sans-serif;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;min-height:52px;font-weight:800;font-size:20px}.bar svg{width:22px;height:22px}
+.body{flex:1;overflow:hidden auto;padding:4px 16px 24px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--l);background:var(--s);font-size:13px;font-weight:600;text-align:center;color:var(--m)}.tabs span{padding:15px 0 14px}.tabs .on{color:var(--a);box-shadow:inset 0 2px var(--a)}
+.ph h3{font-size:27px;line-height:1.1;font-weight:800;margin:6px 0 12px}.ph h4{font-size:17px;line-height:1.2;font-weight:700;margin:22px 0 8px}
+.mu{color:var(--m);font-size:15px}.wa{color:var(--w);font-weight:700}
+.pills{display:flex;gap:8px;overflow:hidden;margin:0 -16px 14px 0}.pills span{border:1px solid var(--l);background:var(--s);border-radius:99px;padding:9px 14px;font-size:15px;font-weight:600;white-space:nowrap}.pills .on{background:var(--t);color:var(--bg);border-color:var(--t)}
+.btn{display:block;width:100%;background:var(--a);color:var(--at);border:0;border-radius:var(--r);font-family:inherit;font-weight:700;font-size:17px;line-height:1;min-height:50px;text-align:center;padding:17px;margin-top:14px}
+.foot{padding:10px 16px 12px;background:var(--s);border-top:1px solid var(--l)}.foot .btn{margin:0}
+.mo{font-weight:700;font-size:17px;padding:16px 0 6px}
+.it{display:grid;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--l)}.it b,.nm{display:block;font-weight:700;font-size:17px;line-height:1.2}
+.it .e{text-align:right;font-size:15px}
+.dt{text-align:center;line-height:1.05}.dt b{font-size:25px;font-weight:800}.dt span{display:block;font-size:14px;color:var(--m);font-weight:600}
+.off .nm,.off .dt b{text-decoration:line-through;color:var(--m)}
+.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.ic svg{width:24px;height:24px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--l)}.kv>:last-child{text-align:right;font-weight:600}
+.kv.now{background:var(--ws);margin:0 -10px;padding:10px;border-radius:8px;border:0}
+.note{background:var(--ws);border-radius:var(--r);padding:12px 14px;margin:14px 0}.note b{display:block}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lk span{border:1px solid var(--l);background:var(--s);border-radius:var(--r);padding:13px;font-weight:600;text-align:center}
+.a{color:var(--a);font-weight:700}
+.card{background:var(--s);border-radius:var(--r);border:1px solid var(--l);padding:14px;margin-bottom:12px}
+.pic{display:block;width:100%;border-radius:var(--r)}
+.stamp{display:block;background:linear-gradient(#fff 0 0) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat,radial-gradient(farthest-side,#fff 94%,#0000) 0 0/6px 6px round;padding:6px;filter:drop-shadow(0 0 .6px #0007);position:relative}.stamp svg{display:block;width:100%}
+.mark{position:absolute;right:-8px;top:-8px;width:50px;height:50px;border:2px solid #a5162c;border-radius:50%;color:#a5162c;display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1;transform:rotate(-14deg);background:#ffffffe0}
+.track{height:8px;border-radius:9px;background:var(--l);margin-top:8px;overflow:hidden}.track i{display:block;height:100%;background:var(--a);border-radius:9px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px 0}.cal span{height:40px;display:grid;place-items:center;font-size:16px;position:relative}.cal .h{height:26px;font-size:13px;color:var(--m);font-weight:600}.cal .rd{background:var(--a);color:var(--at);border-radius:50%;width:40px;margin:auto;font-weight:800}.cal .pk{background:#ffe1a8;color:#3c2600}.cal .pk.f{border-radius:20px 0 0 20px}.cal .pk.z{border-radius:0 20px 20px 0}
+.key{display:flex;gap:14px;font-size:14px;margin:10px 0 14px;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
+.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--l)}.tl>li{position:relative;padding-bottom:18px}.tl>li:before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--a);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--a)}.tl .g{font-size:15px;color:var(--m)}.tl .g:before{background:var(--l);box-shadow:none;width:10px;height:10px;left:-24px}
+
+.intro ul{margin-top:12px;max-width:70ch}.intro li{padding:2px 0}
+.ph{--a:#1449d6}.ph button{font-family:inherit;color:inherit;cursor:pointer}
+.tabs svg{display:block;width:22px;height:22px;margin:0 auto 2px}.tabs span{padding:9px 0 8px}
+.hero{margin:0 -16px;position:relative}.hero svg{display:block;width:100%}.full .body{padding-top:0;padding-bottom:96px}
+.rb{position:absolute;top:14px;min-width:44px;height:44px;padding:0 12px;border-radius:99px;background:#fff;color:#18202a;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 1px 5px #0003}.rb svg{width:22px!important;height:22px}
+.fab{position:absolute;right:16px;bottom:18px;min-height:56px;padding:0 22px;border:0;border-radius:99px;background:var(--a);color:#fff!important;font-weight:700;font-size:17px;box-shadow:0 4px 14px #0004;z-index:5}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{border:1px solid var(--l);background:var(--s);border-radius:10px;min-height:44px;padding:0 12px;font-weight:600;font-size:15px;flex:1}.seg button[aria-pressed=true]{background:var(--t);color:#fff;border-color:var(--t)}
+.seg.two button{min-height:46px}
+[hidden]{display:none!important}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ban{border-radius:12px;overflow:hidden;display:block;width:100%}
+.card h4{margin:0 0 6px}.card .kv:last-child{border:0;padding-bottom:2px}.card{padding:15px}
+.cs{position:relative}.cs .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cs .strip::-webkit-scrollbar{display:none}.cs .mth{flex:0 0 100%;scroll-snap-align:start}
+.cs .mh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:19px;height:44px}.cs .mh button{width:44px;height:44px;border:0;background:none;font-size:24px}.cs .mh button:disabled{opacity:.2}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--l);padding:3px 0 5px;min-height:49px;grid-auto-rows:min-content;row-gap:2px}.wk>span{font-size:15px;text-align:center;font-weight:500;padding:2px 0;grid-row:1}.wk .r{background:var(--a);color:#fff;border-radius:99px;font-weight:800;width:28px;justify-self:center}
+.wk i{font-style:normal;font-size:12.5px;font-weight:700;line-height:18px;height:18px;padding:0 5px;white-space:nowrap;overflow:hidden;border-radius:0}.wk .st{border-radius:5px 0 0 5px}.wk .en{border-radius:0 5px 5px 0}.wk .st.en{border-radius:5px}
+.pack{background:#ffd78f;color:#402900}.pack.alt{background:#f7b3a1;color:#4a1204}.reg{background:#bfe6cd;color:#0c3f22}.race{background:#1449d6;color:#fff}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;font-weight:600;color:var(--m);padding-bottom:4px}
+.no-pack .pack,.no-reg .reg,.no-race .race{display:none}
+.chips{display:flex;gap:7px;margin:10px 0 14px}.chips button{border:1px solid var(--l);border-radius:99px;min-height:44px;padding:0 12px;font-weight:600;font-size:14px;background:none;opacity:.5}.chips button[aria-pressed=true]{opacity:1}.chips button.reg[aria-pressed=true]{background:#bfe6cd}.chips button.pack[aria-pressed=true]{background:#ffd78f}.chips button.race[aria-pressed=true]{background:#1449d6;color:#fff}
+.chips .reg,.chips .pack,.chips .race{display:block!important}.chips button[aria-pressed=false]{background:none;color:inherit}
+.fl{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--l)}.fl:last-child{border:0}.fl .th{width:44px;height:52px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800;background:#dce6ff;color:#12348f}.fl .no{background:none;border:2px dashed #a8b2c1;color:var(--m);font-size:22px}
+.ck{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0}.ck:before{content:"✓";font-weight:800;color:#157347}
+.map{width:100%;display:block;border-radius:10px}
+.tile{border-radius:16px;padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;background:var(--s)}.tile svg{width:28px;height:28px}.tile b{display:block;font-size:17px;line-height:1.15}.tile span{font-size:15px}
+</style></head><body>
+<header class="intro"><h1>Five designs, built from your review</h1><p>Each one now has four screens, with a real home page. You can press the view buttons, show or hide the calendar, and swipe the months.</p><ul><li><b>Kept:</b> photos, timeline of important dates, calendar, days-to-train bar, one card per section, stamp only as a reward for a finished race.</li><li><b>Changed:</b> no tab bar on the race page, one floating button instead, and race pack as a clear card.</li><li><b>Not real yet:</b> races, files and numbers are made up. Drawn banners stand in for the organizer's own.</li></ul></header>
+<nav class="pick" id="nav" aria-label="Designs"></nav><main id="main"></main>
+<section class="done"><h2>Your review</h2><p>Your votes collect here. Add your own words, then paste it into the chat.</p><textarea id="out" aria-label="Review to copy"></textarea><button id="copy">Copy review</button></section>
+<script>
+const R=[
+{t:'Gerhana Kota Half Marathon',c:'Semarang',d:'2027-02-21',l:'21K',s:'run',f:'400K',v:31,off:1},
+{t:'Fajar Danau 10K',c:'Malang',d:'2027-04-18',l:'5K, 10K',s:'run',f:'250K',v:86,me:'Paid'},
+{t:'Karang Biru Triathlon',c:'Anyer',d:'2027-06-06',l:'Sprint',s:'tri',f:'900K',v:42,me:'Paid'},
+{t:'Dua Roda Duathlon',c:'Bandung',d:'2027-08-08',l:'30K',s:'tri',f:'550K',v:19,me:'Planned'},
+{t:'Senja Lereng Trail',c:'Sleman',d:'2027-08-15',l:'11K, 21K',s:'trail',f:'600K',v:57,me:'Planned'},
+{t:'Lintang Kota Marathon',c:'Jakarta',d:'2027-10-24',l:'10K, 21K, 42K',s:'run',f:'250K',v:214,me:'Planned'},
+{t:'Ombak Pagi Open Water',c:'Lombok',d:null,l:'3K',s:'swim',f:null,v:12}];
+const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),D='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+R.forEach(r=>{if(r.d){const x=new Date(r.d);r.day=x.getUTCDate();r.m=M[x.getUTCMonth()];r.w=D[x.getUTCDay()];r.in=(x-Date.parse('2026-12-19'))/864e5}else{r.day='?';r.m='Nov';r.w=''}});
+const X=R[5],mine=R.filter(r=>r.me),map=(a,f)=>a.map(f).join('');
+const when=r=>r.d?`${r.w} ${r.day} ${r.m}`:'November, date soon';
+const fee=r=>r.off?'<span class="wa">Cancelled</span>':r.f?`From Rp${r.f}`:'Fee soon';
+const left=r=>r.off?'Cancelled':r.in?`${r.in} days to train`:'Date soon';
+const C={run:['#ffd9a0','#e8703a'],trail:['#bfe3cb','#2c7a58'],tri:['#bfe2f7','#1f6fb0'],swim:['#f5d2df','#8a3f6d']};
+const G={run:'<path d="M3 20L9 5h6l6 15M12 8v3M12 14v3" />',trail:'<path d="M2 20L9 7l4 7 3-5 6 11z"/>',tri:'<circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M6 15l4-8h4l4 8"/>',swim:'<path d="M2 10q2.500-3 5 0t5 0 5 0 5 0M2 16q2.500-3 5 0t5 0 5 0 5 0"/>'};
+const svg=(p,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ic=r=>`<span class="ic" style="background:${C[r.s][0]};color:${C[r.s][1]=='#e8703a'?'#8c3208':C[r.s][1]}">${svg(G[r.s])}</span>`;
+const art={run:'<path d="M70 120L93 58h14l23 62z" fill="#2b3442"/><path d="M100 64v12M100 84v14M100 106v14" stroke="#fff" stroke-width="4"/><circle cx="150" cy="30" r="13" fill="#fff"/>',trail:'<path d="M0 120L60 38l36 46 30-32 74 68z" fill="#184a38"/><path d="M60 38L47 56l13 5 14-5z" fill="#fff"/>',tri:'<g fill="none" stroke="#fff" stroke-width="6"><circle cx="76" cy="62" r="20"/><circle cx="128" cy="62" r="20"/><path d="M76 62l18-28h20l14 28"/></g><path d="M0 102q25-14 50 0t50 0 50 0 50 0v18H0z" fill="#0e4370"/>',swim:'<path d="M0 72q25-16 50 0t50 0 50 0 50 0v48H0z" fill="#4a7fb5"/><path d="M0 96q25-16 50 0t50 0 50 0 50 0v24H0z" fill="#27486f"/>'};
+const pic=(r,h=120)=>`<svg class="pic" viewBox="0 ${(120-h)/2} 200 ${h}" aria-hidden="true"><rect width="200" height="120" fill="${C[r.s][0]}"/><rect y="78" width="200" height="42" fill="${C[r.s][1]}"/>${art[r.s]}</svg>`;
+const stamp=(r,w,m='')=>`<span class="stamp" style="width:${w}px">${pic(r).replace('class="pic"','')}${m}</span>`;
+const phone=(th,title,body,tab,foot='')=>`<div class="ph" style="${th}"><div class="bar"><span>${title}</span>${svg('<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>')}</div><div class="body">${body}</div>${foot?`<div class="foot">${foot}</div>`:''}<div class="tabs">${map(['Races','Calendar','My season','Inbox'],(x)=>`<span class="${x==tab?'on':''}">${x}</span>`)}</div></div>`;
+const pills='<div class="pills"><span class="on">All 2027</span><span>Sport</span><span>City</span><span>Distance</span></div>';
+const months=f=>{let p='';return map(R,r=>{const h=r.m!=p?`<p class="mo">${r.m} 2027</p>`:'';p=r.m;return h+f(r)})};
+const add='<button class="btn">Add to my season</button>';
+// race page pieces
+const P={
+note:'<div class="note"><b>Start moved to 04:30</b>Notice from runify, 2 days ago</div>',
+phase:`<h4>Registration</h4><div class="kv"><span>Early bird<br><span class="mu">1 to 31 March</span></span><span>Rp550K</span></div><div class="kv"><span>Community<br><span class="mu">1 April to 31 May</span></span><span>Rp600K</span></div><div class="kv"><span>General sale<br><span class="mu">1 June to 30 September</span></span><span>Rp650K</span></div>`,
+cats:'<h4>Distances</h4><div class="kv"><span>Marathon<br><span class="mu">Start 04:30, cut-off 7 h</span></span><span>from Rp550K</span></div><div class="kv"><span>Half marathon<br><span class="mu">Start 05:30, cut-off 3 h 30</span></span><span>from Rp400K</span></div><div class="kv"><span>10K<br><span class="mu">Start 06:00</span></span><span>from Rp250K</span></div>',
+pack:'<h4>Race pack</h4><p>21 to 23 October, Hall A. <span class="a">Open map</span></p><p class="mu">Someone else can collect it. They need a signed letter, a copy of your ID and the registration email.</p>',
+links:`<h4>Links</h4><div class="lk">${map(['Official site','Register','FAQ','Instagram'],x=>`<span>${x}</span>`)}</div>`,
+chk:'<p class="mu" style="margin-top:18px">Checked against the official site 4 days ago. Last change 2 days ago.</p>'};
+const place='Lapangan Contoh, Jakarta. <span class="a">Open map</span>';
+const saved=r=>`${r.v} runners added this`;
+const cal=(lead,n,rd,pk)=>`<div class="cal">${map(D,d=>`<span class="h">${d}</span>`)}${'<span></span>'.repeat(lead)}${Array.from({length:n},(_,i)=>i+1).map(d=>`<span class="${rd.includes(d)?'rd':pk.some(p=>d>=p[0]&&d<=p[1])?'pk '+(pk.some(p=>p[0]==d)?'f ':'')+(pk.some(p=>p[1]==d)?'z':''):''}">${d}</span>`).join('')}</div>`;
+const key='<div class="key"><span><i style="background:var(--a)"></i>Race day</span><span><i style="background:#ffc35c"></i>Race pack</span></div>';
+const clash='<div class="note"><b>Two races only 7 days apart</b>Dua Roda Duathlon and Senja Lereng Trail</div>';
+const nextBox=`<p class="mu">Next race</p><h3 style="margin-top:2px">${mine[0].t}</h3>`;
+
+const I={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',race:'<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',sea:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',inb:'<path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/>',file:'<path d="M3 6h7l2 3h9v11H3z"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M12 21s7-7 7-12a7 7 0 00-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'};
+const tabs=on=>`<div class="tabs">${map([['Home','home'],['Races','race'],['My season','sea'],['Inbox','inb']],x=>`<span class="${x[0]==on?'on':''}">${svg(I[x[1]])}${x[0]}</span>`)}</div>`;
+const app=(th,title,body,on)=>`<div class="ph" style="${th}"><div class="bar"><span>${title}</span></div><div class="body">${body}</div>${tabs(on)}</div>`;
+const full=(th,body,fab)=>`<div class="ph full" style="${th}"><div class="body">${body}</div><button class="fab">${fab}</button></div>`;
+const pal=[['#5b5f78','#2c2f45','#fff'],['#f9c846','#d1495b','#3b1020'],['#0aa5b8','#074b66','#fff'],['#f26b3a','#7a1f3d','#fff'],['#2f9e63','#123d2b','#fff'],['#2148d8','#0d1f66','#fff'],['#7ed0ea','#2b5fa8','#0b2748']];
+const ban=(r,h=150,cls='ban')=>{const i=R.indexOf(r),[a,b,t]=pal[i],w=r.t.split(' '),c=Math.ceil(w.length/2);return `<svg class="${cls}" viewBox="0 0 320 ${h}" role="img" aria-label="Banner of ${r.t}"><rect width="320" height="${h}" fill="${a}"/>${r.s=='trail'?`<path d="M90 ${h}L210 ${h*.25}l50 ${h*.35} 30-${h*.2} 60 ${h*.6}z" fill="${b}"/>`:r.s=='run'?`<path d="M150 ${h}Q190 ${h*.5} 330 ${h*.3}V${h}z" fill="${b}"/><path d="M215 ${h}Q250 ${h*.65} 330 ${h*.52}" stroke="#fff" stroke-width="4" stroke-dasharray="14 12" fill="none"/>`:`<path d="M0 ${h*.78}q40-22 80 0t80 0 80 0 80 0V${h}H0z" fill="${b}"/><circle cx="262" cy="${h*.4}" r="${h*.22}" fill="none" stroke="#fff" stroke-width="7"/>`}<text x="16" y="${h*.3}" font-size="30" font-weight="800" fill="${t}" font-family="Outfit">${w.slice(0,c).join(' ')}</text><text x="16" y="${h*.3+31}" font-size="30" font-weight="800" fill="${t}" font-family="Outfit">${w.slice(c).join(' ')}</text></svg>`};
+const bar=(r,i=1)=>`<div class="track"><i style="width:${[0,62,44,30,28,12][R.indexOf(r)]}%"></i></div>`;
+// calendar with overlapping ranges
+const iso=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+function strip(ev,from,to,start){const ms=[];for(let k=from;k<=to;k++)ms.push([2026+Math.floor(k/12),k%12]);
+return `<div class="cs" data-start="${start-from}"><div class="strip">${ms.map(([y,m],mi)=>{const n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=new Date(Date.UTC(y,m,1)).getUTCDay();let o='';
+for(let s=1-lead;s<=n;s+=7){const a=Math.max(1,s),z=Math.min(n,s+6),A=iso(y,m,a),Z=iso(y,m,z),lanes=[];let cells='',bars='';
+for(let d=a;d<=z;d++)cells+=`<span style="grid-column:${d-s+1}" class="${ev.some(e=>e.k=='race'&&e.a==iso(y,m,d))?'r':''}">${d}</span>`;
+ev.filter(e=>e.a<=Z&&e.b>=A).forEach(e=>{const f=e.a<A?A:e.a,t=e.b>Z?Z:e.b;let l=0;while(lanes[l]&&lanes[l].some(q=>!(q[1]<f||q[0]>t)))l++;(lanes[l]??=[]).push([f,t]);const c=+f.slice(8)-s+1,q=+t.slice(8)-s+2;bars+=`<i class="${e.k} ${e.x||''} ${e.a==f?'st':''} ${e.b==t?'en':''}" style="grid-column:${c}/${q};grid-row:${l+2}">${e.n}</i>`});
+o+=`<div class="wk">${cells}${bars}</div>`}
+return `<div class="mth"><div class="mh"><button aria-label="Month before" data-go="-1" ${mi?'':'disabled'}>‹</button>${M[m]} ${y}<button aria-label="Month after" data-go="1" ${mi<ms.length-1?'':'disabled'}>›</button></div><div class="dow">${map(D,d=>`<span>${d[0]}</span>`)}</div>${o}</div>`}).join('')}</div></div>`}
+const chips=`<div class="chips"><button class="race" data-k="race" aria-pressed="true">Race day</button><button class="pack" data-k="pack" aria-pressed="true">Race pack</button><button class="reg" data-k="reg" aria-pressed="true">Registration</button></div>`;
+const dn=(r,n)=>new Date(Date.parse(r.d)+n*864e5).toISOString().slice(0,10),sh=r=>r.t.split(' ')[0];
+const evAll=R.filter(r=>r.d&&!r.off).flatMap(r=>[{k:'race',a:r.d,b:r.d,n:sh(r)},{k:'pack',a:dn(r,-2),b:dn(r,-1),n:sh(r)}]);
+const evX=[{k:'race',a:X.d,b:X.d,n:'Race'},{k:'pack',a:'2027-10-19',b:'2027-10-22',n:'10K pack'},{k:'pack',x:'alt',a:'2027-10-21',b:'2027-10-23',n:'21K, 42K pack'},{k:'reg',a:'2027-03-01',b:'2027-03-31',n:'Early bird'},{k:'reg',a:'2027-04-01',b:'2027-05-31',n:'Community'},{k:'reg',a:'2027-06-01',b:'2027-09-30',n:'General sale'}];
+const evMe=mine.flatMap(r=>[{k:'race',a:r.d,b:r.d,n:sh(r)},{k:'pack',a:dn(r,-2),b:dn(r,-1),n:sh(r)}]).concat([{k:'pack',x:'alt',a:'2027-08-07',b:'2027-08-10',n:'Senja early'},{k:'reg',a:'2027-07-20',b:'2027-08-10',n:'Lintang sale'}]);
+const calX=()=>chips+strip(evX,14,21,21),calMe=()=>chips+strip(evMe,15,21,19),calAll=()=>strip(evAll,12,23,19);
+// races, with working views
+const vList=()=>map(R,r=>`<div class="it ${r.off?'off':''}" style="grid-template-columns:76px 1fr auto">${ban(r,200).replace('class="ban"','class="ban" style="height:52px;width:76px;border-radius:8px" preserveAspectRatio="xMidYMid slice"')}<div><span class="nm">${r.t}</span><span class="mu">${r.c}, ${r.l}</span></div><span class="e"><b style="font-size:15px">${r.day} ${r.m}</b>${r.off?'<span class="wa">Off</span>':`<span class="mu">♡ ${r.v}</span>`}</span></div>`);
+const vGrid=()=>`<div class="g2">${map(R,r=>`<div class="${r.off?'off':''}">${ban(r,200)}<span class="nm" style="margin-top:7px;font-size:16px">${r.t}</span><span class="mu">${when(r)}<br>${r.off?'Cancelled':r.c}</span></div>`)}</div>`;
+const vPhoto=()=>map(R,r=>`<div class="${r.off?'off':''}" style="margin-bottom:22px">${ban(r)}<div style="display:flex;justify-content:space-between;gap:10px;margin-top:9px"><span class="nm" style="font-size:19px">${r.t}</span><span class="mu" style="white-space:nowrap">♡ ${r.v}</span></div><span class="mu">${when(r)}, ${r.c}. ${r.l}</span><br>${fee(r)}${r.in&&!r.off?`, ${r.in} days to train`:''}</div>`);
+const races=(v,c)=>`<div class="rv"><h3>Races</h3>${pills}<div class="seg">${map(['List','Grid','Photo'],x=>`<button data-v="${x}" aria-pressed="${x==v}">${x}</button>`)}<button data-c aria-pressed="${!!c}">Calendar</button></div><div data-cal ${c?'':'hidden'}>${calAll()}</div>${[['List',vList],['Grid',vGrid],['Photo',vPhoto]].map(([n,f])=>`<div data-p="${n}" ${n==v?'':'hidden'}>${f()}</div>`).join('')}</div>`;
+// race page pieces
+const hero=`<div class="hero">${ban(X,190,'').replace('y="57"','y="92"').replace('y="88"','y="123"')}<span class="rb" style="left:14px" aria-label="Back">${svg(I.back)}</span><span class="rb" style="right:14px">♡ ${X.v}</span></div>`;
+const head=`<h3 style="margin-top:16px">${X.t}</h3><p>Sunday 24 October 2027</p><p class="mu">Lapangan Contoh, Jakarta</p>`;
+const mapi=`<svg class="map" viewBox="0 0 320 120" role="img" aria-label="Map of the venue"><rect width="320" height="120" fill="#e3ebe2"/><path d="M0 84L130 60 320 96M92 0L118 120M232 0L214 120" fill="none" stroke="#fff" stroke-width="11"/><path d="M130 10h74v40h-70z" fill="#b9d8ba"/><path d="M168 66s15-16 15-28a15 15 0 00-30 0c0 12 15 28 15 28z" fill="#c8321f"/><circle cx="168" cy="38" r="5" fill="#fff"/></svg>`;
+const C1=(t,b)=>`<section class="card"><h4>${t}</h4>${b}</section>`;
+const kv=(a,b)=>`<div class="kv"><span class="mu">${a}</span><span>${b}</span></div>`;
+const pack=C1('Race pack',kv('10K','19 to 22 Oct')+kv('21K and 42K','21 to 23 Oct')+kv('Open','10:00 to 20:00')+kv('Where','Hall A, <span class="a">map</span>')+kv('Someone else can collect','Yes')+`<p style="font-weight:700;margin-top:8px">They need to bring</p><div class="ck">Signed letter</div><div class="ck">Copy of your ID</div><div class="ck">Registration email</div>`);
+const phase=C1('Registration',`<div class="kv"><span>Early bird<br><span class="mu">1 to 31 March</span></span><span>Rp550K</span></div><div class="kv"><span>Community<br><span class="mu">April and May</span></span><span>Rp600K</span></div><div class="kv"><span>General sale<br><span class="mu">June to September</span></span><span>Rp650K</span></div>`);
+const dist=C1('Distances',`<div class="kv"><span>Marathon<br><span class="mu">04:30, cut-off 7 h</span></span><span>Rp550K</span></div><div class="kv"><span>Half marathon<br><span class="mu">05:30, cut-off 3.5 h</span></span><span>Rp400K</span></div><div class="kv"><span>10K<br><span class="mu">06:00</span></span><span>Rp250K</span></div>`);
+const where=C1('Where',mapi+'<p style="margin-top:8px">Lapangan Contoh. <span class="a">Open in Google Maps</span></p>');
+const linksC=C1('Links',P.links.replace('<h4>Links</h4>',''))+'<p class="mu">Checked 15 December. Changed 17 December.</p>';
+const dates=C1('Important dates',`<ol class="tl" style="--bg:#fff">${map([['1 March','Early bird opens'],['1 April','Community sale opens'],['1 June','General sale opens'],['30 September','Registration closes'],['19 to 23 October','Race pack'],['24 October','Race day']],x=>`<li style="padding-bottom:12px"><b>${x[0]}</b><br>${x[1]}</li>`)}</ol>`);
+const days=`<div style="margin:14px 0"><b style="font-size:34px;line-height:1;font-weight:800">${X.in} days</b> to train${bar(X)}</div>`;
+const gal=`<div class="g2" style="grid-template-columns:repeat(3,1fr);margin:12px 0">${[4,1,2].map(i=>ban(R[i],320).replace(/<text.*<\/text>/,'')).join('')}</div>`;
+const file=(n,s,t)=>`<div class="fl"><span class="th ${t?'':'no'}">${t||'+'}</span><div><span class="nm">${n}</span><span class="mu">${s}</span></div><span class="a">${t?'Open':'Add'}</span></div>`;
+const files=C1('My files',file('ID card','Deleted 7 days after the race','JPG')+file('Payment invoice','Rp550K','PDF')+file('Registration email','Bib collection code inside','PNG')+file('Signed letter','Needed if a friend collects your pack','')+file('Medical form','Asked by the organizer',''))+'<p class="mu">Only you can open these files.</p>';
+const nextTodo=`<div class="note"><b>Add your ID card for Karang Biru</b>The organizer asks for it at race pack collection</div>`;
+const N=mine[0];
+const W=[];const F={fi:'font-family:Figtree,sans-serif;',sc:"font-family:'Schibsted Grotesk',sans-serif;",ins:"font-family:'Instrument Sans',sans-serif;",ou:'font-family:Outfit,sans-serif;',so:''};
+{const t=F.fi+'--bg:#f6f7f9;';W.push(['Calm home','Home shows one race, one thing to do, and nothing else. All the busy things live in Races.','Best when you want runify to feel slow and personal. Photos carry the look.',
+app(t,'Hi Raka',`${ban(N,170)}<h3 style="margin:14px 0 2px">${N.t}</h3><p>${when(N)}, ${N.c}</p><div style="margin:12px 0 20px"><b style="font-size:40px;line-height:1;font-weight:800">${N.in} days</b> to train${bar(N)}</div>${nextTodo}<h4>After that</h4>${map(mine.slice(1,3),r=>`<div class="kv"><span>${r.t}</span><span>${r.day} ${r.m}</span></div>`)}`,'Home'),
+app(t,'runify',races('Photo'),'Races'),
+full(t,hero+head+days+P.note+dates+pack+phase+dist+where+gal+linksC,'+ Add to my season'),
+app(t,'My season',`${ban(N,120)}<div style="display:flex;justify-content:space-between;margin:10px 0 2px"><span class="nm" style="font-size:20px">${N.t}</span><b>${N.in} days</b></div>${bar(N)}${map(mine.slice(1),r=>`<div style="padding:14px 0 0"><div style="display:flex;justify-content:space-between;gap:10px"><span class="nm">${r.t}</span><b>${r.in} days</b></div><span class="mu">${when(r)}, ${r.me}</span>${bar(r)}</div>`)}${clash}<h4>Finished in 2026</h4><div style="display:flex;gap:16px">${stamp(R[4],96,'<span class="mark">2:08</span>')}${stamp(R[1],96,'<span class="mark">54:10</span>')}</div>`,'My season')])}
+{const t=F.ou+'--bg:#eef1f6;';const tile=(i,a,b,c,w='')=>`<div class="tile" style="background:${c};${w}">${svg(I[i])}<div><b>${a}</b><span>${b}</span></div></div>`;W.push(['Menu home','Home is a small grid menu. Every tile already tells you something, so you often don\'t need to open it.','Best for "one app for everything running". Easy to add a new module later: it is just one more tile.',
+app(t,'Hi Raka',`<div class="tile" style="background:#1449d6;color:#fff;min-height:132px;margin-bottom:10px"><span>Next race, ${when(N)}</span><div><b style="font-size:38px">${N.in} days</b><span style="font-size:17px">${N.t}</span></div></div><div class="g2">${tile('race','Find races','6 open for 2027','#ffe0b0')}${tile('sea','Calendar','2 races clash in August','#ffd0c2')}${tile('file','My files','2 still missing','#d5e3ff')}${tile('inb','Inbox','1 new change','#cdebd8')}${tile('pin','Suggest a race','Know one we miss?','#fff')}${tile('home','Finished','2 stamps in 2026','#f3d9e6')}</div>`,'Home'),
+app(t,'runify',races('Grid'),'Races'),
+full(t,`${hero}${head}<div class="g2" style="margin:14px 0">${map([['To train',X.in+' days'],['Entry from','Rp250K'],['Opens','1 March'],['Race pack','19 to 23 Oct']],x=>`<div class="tile" style="min-height:74px"><span class="mu">${x[0]}</span><b>${x[1]}</b></div>`)}</div>${P.note}${pack}${phase}${dist}${dates}${where}${linksC}`,'+ Add to my season'),
+app(t,'My season',`<div class="rv"><div class="seg"><button data-c aria-pressed="true">Calendar</button></div><div data-cal>${calMe()}</div></div><div class="g2" style="margin-top:12px">${map(mine,r=>`<div class="tile" style="min-height:120px"><b style="font-size:23px">${r.in} days</b><div><b style="font-size:16px">${r.t}</b><span class="mu">${when(r)}, ${r.me}</span></div></div>`)}</div>`,'My season')])}
+{const t=F.sc+'--bg:#fafbfd;';const li=(d,a,b,w='')=>`<li><span class="a">${d}</span><span class="nm">${a}</span><span class="mu ${w}">${b}</span></li>`;W.push(['Timeline home','Home is one line of what comes next across all your races: registration, payment, race pack, race day.','Best at "what do I do next?". The same line appears on the race page and in your season.',
+app(t,'Coming up',`<ol class="tl">${li('Today','Nothing to do','Enjoy your run')}${li('1 March','Lintang Kota: early bird opens','Rp550K. We remind you the day before.')}${li('10 April','Fajar Danau: add your invoice','You need it at race pack collection')}${li('16 to 17 April','Fajar Danau: race pack','Balai Contoh, Malang')}<li><span class="a">18 April</span><div style="margin:6px 0">${ban(N,120)}</div><span class="nm">${N.t}</span><span class="mu">${N.in} days to train</span></li>${li('4 to 5 June','Karang Biru: race pack','Bring your bike for check-in')}${li('6 June','Karang Biru Triathlon','169 days to train')}</ol>`,'Home'),
+app(t,'runify',races('List'),'Races'),
+full(t,`${hero}${head}${days}${P.note}<h4>From sign-up to finish</h4><ol class="tl"><li><b>1 March</b><br>Early bird, Rp550K</li><li><b>1 April</b><br>Community sale, Rp600K</li><li><b>1 June to 30 September</b><br>General sale, Rp650K</li><li><b>19 to 23 October</b>${pack.replace('class="card"','class="card" style="margin-top:8px"')}</li><li><b>24 October, race day</b>${dist.replace('class="card"','class="card" style="margin-top:8px"')}</li></ol>${where}${linksC}`,'+ Add to my season'),
+app(t,'My season',`<ol class="tl">${mine.map((r,i)=>{const g=r.in-(i?mine[i-1].in:0);return `<li class="g ${g<14?'wa':''}">${i?g+' days between':g+' days to train'}</li><li><div style="display:grid;grid-template-columns:1fr 92px;gap:10px"><div><span class="a">${when(r)}</span><span class="nm">${r.t}</span><span class="mu">${r.c}, ${r.me}</span></div>${ban(r,200)}</div></li>`}).join('')}</ol>`,'My season')])}
+{const t=F.ins+'--bg:#fff;';const wd=[['Mon',14],['Tue',15],['Wed',16],['Thu',17],['Fri',18],['Sat',19],['Sun',20]];W.push(['Calendar home','Home is this week, kept quiet. The month calendar is one swipe away and shows overlapping dates as separate bars.','Best at clashes. The 10K and 42K race packs overlap here and you can still read both.',
+app(t,'This week',`<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:18px">${map(wd,x=>`<div><span class="mu" style="font-size:13px">${x[0]}</span><br><b style="display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;${x[1]==19?'background:#1449d6;color:#fff':''}">${x[1]}</b></div>`)}</div><h3 style="margin-bottom:2px">A free weekend</h3><p class="mu">No race, no race pack, no deadline.</p><h4>Next on your calendar</h4>${map([['1 Mar','Lintang Kota early bird opens','reg'],['16 Apr','Fajar Danau race pack','pack'],['18 Apr','Fajar Danau 10K','race']],x=>`<div class="it" style="grid-template-columns:8px 58px 1fr"><span class="${x[2]}" style="height:34px;border-radius:9px"></span><b>${x[0]}</b><span>${x[1]}</span></div>`)}<div style="margin-top:20px">${ban(N,120)}<div style="display:flex;justify-content:space-between;margin-top:8px"><span class="nm">${N.t}</span><b>${N.in} days</b></div>${bar(N)}</div>`,'Home'),
+app(t,'runify',races('List',1),'Races'),
+full(t,`${hero}${head}<p><b>${X.in} days</b> to train. <span class="mu">${saved(X)}.</span></p>${P.note}${calX()}<div style="height:14px"></div>${pack}${phase}${dist}${where}${linksC}`,'+ Add to my season'),
+app(t,'My season',`${calMe()}${clash}${map(mine,r=>`<div class="it" style="grid-template-columns:44px 1fr auto"><div class="dt"><b>${r.day}</b><span>${r.m}</span></div><div><span class="nm">${r.t}</span><span class="mu">${r.c}, ${r.me}</span></div><span class="e">${r.in} days</span></div>`)}`,'My season')])}
+{const t=F.so+'--bg:#f3f5f8;';const pr=[5,3,1,0,3];const fold=r=>{const k=pr[mine.indexOf(r)];return `<div class="card" style="display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center">${ban(r,220)}<div><span class="nm">${r.t}</span><span class="mu">${when(r)}, ${r.in} days</span><div class="track"><i style="width:${k*20}%;background:#157347"></i></div><span style="font-size:15px">${k==5?'All 5 things ready':`${k} of 5 things ready`}</span></div></div>`};W.push(['Race folder','Every race you join is a folder: dates, race pack and your own files in one place, from sign-up to race day.','This is your new idea, the personal file place, at the centre of the app. The race page has two sides: Race and My stuff.',
+app(t,'My races',`${nextTodo}${map(mine,fold)}`,'Home'),
+app(t,'runify',races('Grid'),'Races'),
+full(t,`${hero}${head}<div class="rv" style="margin-top:14px"><div class="seg two"><button data-v="Race" aria-pressed="false">Race</button><button data-v="Mine" aria-pressed="true">My stuff</button></div><div data-p="Mine">${C1('Ready for race day',`<b style="font-size:30px">3 of 5</b> things ready<div class="track" style="margin:6px 0 2px"><i style="width:60%;background:#157347"></i></div>`)}${files}${C1('My plan',kv('Goal time','4:30:00')+kv('Bib number','Not yet')+kv('Hotel','Hotel Contoh, 23 Oct')+kv('Who collects my pack','Me')+kv('Spent so far','Rp1,350K'))}</div><div data-p="Race" hidden>${P.note}${dates}${pack}${phase}${dist}${where}${linksC}</div></div>`,'+ Add a file'),
+app(t,'My season',`<div class="rv"><div class="seg"><button data-c aria-pressed="false">Show calendar</button></div><div data-cal hidden>${calMe()}</div></div>${map(mine,r=>`<div class="card"><div style="display:flex;justify-content:space-between"><span class="nm">${r.t}</span><b>${r.in} days</b></div><span class="mu">${when(r)}, ${r.me}, files ${pr[mine.indexOf(r)]} of 5</span>${bar(r)}</div>`)}${clash}<h4>Finished</h4>${stamp(R[4],110,'<span class="mark">2:08</span>')}`,'My season')])}
+const main=document.getElementById('main'),nav=document.getElementById('nav'),votes={};
+W.forEach(([n,idea,risk,a,b,c,d],i)=>{nav.insertAdjacentHTML('beforeend',`<a href="#w${i}">${i+1}. ${n}</a>`);
+main.insertAdjacentHTML('beforeend',`<section class="world" id="w${i}"><div class="about"><h2>${i+1}. ${n}</h2><p>${idea}</p><p>${risk}</p></div><div class="row">${[['Home',a],['Races',b],['One race',c],['My season',d]].map(x=>`<figure><figcaption>${x[0]}</figcaption>${x[1]}</figure>`).join('')}</div><div class="vote" data-n="${i+1}. ${n}">${['Love it','Use parts of it','Drop it'].map(v=>`<button aria-pressed="false">${v}</button>`).join('')}</div></section>`)});
+const out=document.getElementById('out'),say=()=>out.value=W.map((w,i)=>`${i+1}. ${w[0]}: ${votes[`${i+1}. ${w[0]}`]||'no vote yet'}`).join('\n')+'\nMy notes: ';say();
+main.addEventListener('click',e=>{const b=e.target.closest('.vote button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));votes[b.parentNode.dataset.n]=b.textContent;say()});
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(out.value);e.target.textContent='Copied'}catch{out.select();e.target.textContent='Selected, press Ctrl+C'}};
+
+document.querySelectorAll('.cs').forEach(c=>{const s=c.querySelector('.strip'),set=()=>{if(s.clientWidth&&!c.done){c.done=1;s.scrollLeft=c.dataset.start*s.clientWidth}};set();c.set=set});
+document.addEventListener('click',e=>{const b=e.target.closest('.ph button');if(!b)return;const on=b.getAttribute('aria-pressed')=='true';
+if(b.dataset.go){const s=b.closest('.strip');s.scrollBy({left:b.dataset.go*s.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+else if(b.dataset.k){b.setAttribute('aria-pressed',!on);b.closest('.body').querySelectorAll('.cs').forEach(c=>c.classList.toggle('no-'+b.dataset.k,on))}
+else if('c' in b.dataset){b.setAttribute('aria-pressed',!on);const c=b.closest('.rv').querySelector('[data-cal]');c.hidden=on;c.querySelectorAll('.cs').forEach(x=>x.set())}
+else if(b.dataset.v){const v=b.closest('.rv');v.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));v.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!=b.dataset.v);v.querySelectorAll('.cs').forEach(x=>x.set())}});
+</script></body></html>
