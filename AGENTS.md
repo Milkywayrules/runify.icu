@@ -69,6 +69,7 @@ When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, on
 - **Planning:** `_bmad-output/initiative-runify-icu/` (index: `initiative-runify-icu.md`)
 - **Code:** `apps/`, `packages/`; map in [README](README.md)
 - **Deploy:** [docs/deploy.md](docs/deploy.md)
+- **Versions, tags, releases:** [docs/release.md](docs/release.md); add user-visible changes to `Unreleased` in [CHANGELOG.md](CHANGELOG.md)
 - Installed skills: BMad under `.agents/skills/` (`bmad-*`); Verasic under `.cursor/skills/` (`verasic-*`, **cursor** profile). Claude Code reads both through links in `.claude/`; see `CLAUDE.md`
 
 ## Running and verifying
