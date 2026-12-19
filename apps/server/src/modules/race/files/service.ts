@@ -9,7 +9,7 @@ import {
 } from "@runify/validation";
 import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
 import { AppError, notFound } from "../../../lib/errors";
-import { assertFromRaceDay } from "../../../lib/race-day";
+import { assertFromRaceDay, assertNotOver } from "../../../lib/race-day";
 import { checkFile, cleanName } from "./check";
 import { fileUrl, queueCleanup, toEntryFile } from "./public";
 import { type FileDeps, storeFile } from "./store";
@@ -31,14 +31,19 @@ const isSingle = (kind: FileKind) => FILE_LIMITS[kind] === 1;
 /** Throws unless the entry is the caller's and takes one more file of this kind. Locks the entry. */
 async function assertRoom(tx: Executor, userId: string, { entryId, kind }: Upload) {
   const [entry] = await tx
-    .select({ startDate: eventEdition.startDate })
+    .select({
+      startDate: eventEdition.startDate,
+      endDate: eventEdition.endDate,
+      eventStatus: eventEdition.eventStatus,
+    })
     .from(scheduleEntry)
     .innerJoin(categoryRow, eq(categoryRow.id, scheduleEntry.categoryRowId))
     .innerJoin(eventEdition, eq(eventEdition.id, categoryRow.editionId))
     .where(and(eq(scheduleEntry.id, entryId), eq(scheduleEntry.userId, userId)))
     .for("update", { of: scheduleEntry });
   if (!entry) throw notFound("Schedule entry");
-  if (kind !== "paper") assertFromRaceDay(entry.startDate);
+  if (kind === "paper") assertNotOver(entry);
+  else assertFromRaceDay(entry.startDate);
   if (isSingle(kind)) return;
   const count = await tx.$count(
     entryFile,

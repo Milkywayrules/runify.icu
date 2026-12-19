@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
-import { storageCleanup } from "@runify/db";
+import { eventEdition, storageCleanup } from "@runify/db";
 import { auditTrail } from "@runify/db/history";
 import type { Storage } from "@runify/storage";
 import {
@@ -190,6 +190,20 @@ describe("what is accepted", () => {
     expect((await upload(runner.cookie, entry.id, "paper")).status).toBe(200);
     for (const kind of ["certificate", "medal", "photo"])
       expect((await upload(runner.cookie, entry.id, kind)).status).toBe(409);
+  });
+
+  test("no new papers once the race is over, unless it was called off", async () => {
+    const { runner, race, entry } = await scene();
+    const move = (change: object) =>
+      h.db.update(eventEdition).set(change).where(eq(eventEdition.id, race.id));
+    const status = async () => (await upload(runner.cookie, entry.id, "paper")).status;
+    expect(await status()).toBe(200);
+    await move({ startDate: addDays(today, -1) });
+    expect(await status()).toBe(409);
+    await move({ endDate: today });
+    expect(await status()).toBe(200);
+    await move({ endDate: null, eventStatus: "cancelled" });
+    expect(await status()).toBe(200);
   });
 
   test("an archived entry still takes files", async () => {
