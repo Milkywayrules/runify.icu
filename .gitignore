@@ -34,7 +34,10 @@ _bmad/render/
 
 # skills CLI extra install targets (canonical: .agents/skills/)
 /agent/
-/.claude/
+
+# Claude Code personal files (settings.json, skills and agents links are shared)
+/.claude/settings.local.json
+/.claude/worktrees/
 
 # Local dev mail and test output
 .data/
