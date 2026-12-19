@@ -35,8 +35,8 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **success:** An unauthenticated client lists and opens detail only for rows with `publish_status = published`; draft and unpublished rows are absent from public routes and APIs.
 
 - **CAP-2**
-  - **intent:** Users can sign in and maintain a session using **email/password** or **magic link** (login auth only).
-  - **success:** Protected routes reject anonymous callers; a password account gets no session until its email is verified; magic-link, verification and reset emails are actually delivered over SMTP; OAuth activity providers are not login methods in v1.
+  - **intent:** Users can sign in and maintain a session using **email/password**, **magic link** or, where the server is set up for it, **Google** (login auth only).
+  - **success:** Protected routes reject anonymous callers; a password account gets no session until its email is verified; magic-link, verification and reset emails are actually delivered over SMTP; Google shows only when both of its settings are present, joins an existing account only when both sides confirmed the address, and none of its tokens are stored; activity providers are not login methods.
 
 - **CAP-3**
   - **intent:** Logged-in runners add **catalog category rows** to a **private** schedule, see **live** catalog field values on hub list/cards, and attach personal **status**, **notes**, and **hub visibility** per entry.
@@ -124,7 +124,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 
 - **CAP-24**
   - **intent:** A runner keeps the papers of a race with the race, only as long as needed.
-  - **success:** The owner of an entry, and nobody else, adds, opens and deletes up to 10 files (PDF, JPEG, PNG, WebP, 10 MB each); the day after the race one message asks for what is still empty and what to do with the files; "keep" stops the questions; without an answer a reminder comes on day 7 and the files are deleted on day 30, with the date named in both messages.
+  - **success:** The owner of an entry, and nobody else, adds, opens and deletes up to 10 files (PDF, JPEG, PNG, WebP, 10 MB each); the day after the race one message asks for what is still empty and what to do with the files; "keep" stops the questions; without an answer a reminder comes on day 7 and the files are deleted on day 30, with the date named in both messages. From the day after the race no papers can be added. The papers stand first in My stuff while the race is ahead and while the question waits for an answer, and last after that.
 
 - **CAP-25**
   - **intent:** A finished race keeps its memories for good.
@@ -153,7 +153,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 
 ## Non-goals
 
-- Activity **integrations** (Strava, Garmin, Coros) and OAuth-as-login.
+- Activity **integrations** (Strava, Garmin, Coros), also as a way to sign in.
 - **Public runner profile**, **groups**, and **share cards**.
 - **Official registration or payments** on runify.
 - **Email change notices** (in-app first; email **MAY** follow without changing the event contract). Auth email is in scope.

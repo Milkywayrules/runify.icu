@@ -1,47 +1,46 @@
 ---
 title: runify.icu: what comes after v1
 type: roadmap
-status: v2.0 agreed and in progress
-updated: 2026-12-19
+status: v2.0 built; the rest is a proposal for the PO
+updated: 2026-12-20
 ---
 
 # What comes after v1
 
-"Before" is the rank in the previous proposal.
+| Release | What it is for | Rows |
+| --- | --- | --- |
+| **v2.0** | Built, in `v2.0.0-rc.1` | Race catalog, new look, alerts, papers, memories, Google sign-in (see [CHANGELOG](../../CHANGELOG.md)) |
+| **v2.1** proposed | Ready for real people | 1 to 3 |
+| **v2.2** proposed | Race week | 4 to 7 |
+| **v3.0** proposed | Race books | 8 to 12 |
+| Later | Good ideas without a date | 13 to 20 |
 
-| Release | Rows |
-| --- | --- |
-| **v2.0** (agreed, in progress) | 1 to 11, 13, 15 and the finish time from 14 |
-| Later | 12, the rest of 14, 16 to 20 |
+## Features after v2.0
 
-## Features
+"Before" is the rank in the list of 2026-12-19, where rows 1 to 11, 13 and 15 have since been built.
 
 | Now | Before | Feature | What it means | Why here |
 | --- | --- | --- | --- | --- |
-| 1 | 1 | Audit trail, recording only | Who changed what on a race, old and new value, append-only; the screen comes later | History cannot be rebuilt, and an AI agent will soon edit many races |
-| 2 | 2 | Fill the catalog fast | An AI agent or a file makes draft races with a source link; the PO reviews and publishes | An empty catalog helps nobody |
-| 3 | 3 | Easier race form | Steps you can jump between, saved as you type, draft any time; country list, city suggestions, map link, checklist for a race pack helper | The PO fills this form most |
-| 4 | 4 | New design with a home page | Home with personal highlights; My races is the one page for saved races; race page with sticky shortcuts, a header that returns on scroll up, and a layout choice on sections that need it | Everything below needs its place |
-| 5 | 5 | Race banner and photos | A banner generated from the race name when there is no picture; an admin can pick scene and colours or upload one; small gallery with the source noted | The chosen look depends on it; generated banners need no photo rights |
-| 6 | 6 | Registration phases | Early bird, community, general sale: name, dates, price and quota per phase, per distance; race pack dates per distance, shown as sub-points on the timeline | Alerts need the right dates first |
-| 7 | 7 | Calendar and expected month | All races, My races and each race; race day, race pack per distance and registration as separate bars; "around August" for undated races | Shows clashes, race pack days included |
-| 8 | 8 | Registration alerts | The day before opening, opening day, before closing, per phase | Common in the apps studied |
-| 9 | 9 | Last checked, and report a mistake | "Still correct" button, usable any time, sets the checked time runners see; a "needs checking" list for admins; runners can flag a wrong detail | Trust |
-| 10 | 10 | Notices | Short dated note on a race, sent to everyone who saved it | Important news in one place |
-| 11 | 11 | Days to train, and number of saves | Days left on every race, saved or not; a plain count | Small work, useful when choosing |
-| 12 | 12 | My race admin | Paid, cost, bib, hotel, transport, gear, who collects the pack; private and optional | Replaces notes and Sheets |
-| 13 | 13 | My files | Private files per race: invoice, registration email, forms. Two days after the race runify asks: delete or keep; it reminds on day 7 and deletes on day 30 without an answer. Both messages state the delete date. No ID cards | Strong value; private files still need careful storage |
-| 14 | 14 | Results and PBs | Finish time, note, link to Strava or Garmin; a large stamp with the time across the race picture | Reason to come back |
-| 15 | new | Race memories | Kept for good on a finished race: certificate, medal, up to 10 photos, a short story, links to the official results and photo album; then a medal wall | Reason to stay for years; shares private storage with My files |
-| 16 | 15 | Proper international races | Country filter, country shown, reminders in the race's own time zone | Stored already, not used everywhere |
-| 17 | 16 | Race rules card | Cut-offs, required gear; every field optional | Useful, more data to enter |
-| 18 | 17 | Race week checklist | One list for the last seven days | Partly covered by reminders |
-| 19 | 18 | Alerts by email | Same alerts outside the app | PO: not needed soon |
-| 20 | 19 | Organizer accounts | An organizer edits only their own races | Needs users first |
-
-Only row 15 is new in this round; the rows below it moved down one. Private notes per saved race are already in v1.
-
-Merged: public change history (was 8) becomes part of the audit trail below. Out: bib resale, organizer trust badges.
+| 1 | new | Privacy policy and terms | Two public pages, linked from Home, sign-in and sign-up | Google wants them before it shows our name; Indonesian law asks for them |
+| 2 | new | My account | Download everything, delete the account with all files, change the name | A right under UU PDP, and what people expect before they upload private papers |
+| 3 | new | Backups, error and uptime alerts | One restore tested | Papers and photos of real people will live here |
+| 4 | 18 | Race week card on Home | One large card takes over Home when a saved race is near. It changes by the clock: race pack days, the day before, race morning, after the finish. Papers, place, hours and start time in reach | The PO's idea; needs only facts we already hold. Contains the earlier race week checklist |
+| 5 | new | Show at the desk | Full-screen papers that open without signal and keep the screen on. Saved on the phone only when asked, wiped at sign-out | Halls have poor signal; race pack day is when papers matter |
+| 6 | new | Who may collect my pack | Per race: nobody else, or a friend with a letter; a ready surat kuasa to fill in | Rules differ per race, and a missing paper means no bib |
+| 7 | new | Choose your Home cards | Show, hide and order the small cards. The top card stays ours | The PO's idea. Few people change a default, so the race week card comes first |
+| 8 | new | Race book | runify drafts a short book from what is kept: cover, medal and time, certificate, photos, story. Page styles to pick, photos to swap. Opens, turns and closes like a book | The PO's idea and the strongest reason to come back |
+| 9 | new | The shelf | All books side by side by year; the medal wall becomes part of it | Grows with every race |
+| 10 | new | Share a page | A picture for Stories or a post, made on the phone itself, so private files stay private | Brings new runners. Needs a decision: share cards were ruled out for v1 |
+| 11 | new | Free page | Drag, turn and resize pictures, add text and stickers | Fun, the most work; after templates prove themselves |
+| 12 | new | Book as a video, or printed | A short film of the pages turning; a PDF ready for a print shop | After sharing pictures proves useful |
+| 13 | 12 | My race admin | Cost, bib number, hotel, transport, gear | Replaces notes and Sheets |
+| 14 | 14 | Personal bests | Best time per distance, and the same race over the years | The finish time exists now |
+| 15 | new | Year book | One book made from a whole year | Needs books and a year of data |
+| 16 | 16 | Proper international races | Country filter, reminders in the race's own time zone | Stored already, not used everywhere |
+| 17 | 17 | Race rules card | Cut-offs, required gear | More data to enter |
+| 18 | 19 | Alerts by email or phone | The same alerts outside the app | PO: not needed soon |
+| 19 | 20 | Organizer accounts | An organizer edits only their own races | Needs users first |
+| 20 | new | Weather for race day | Forecast from BMKG, three days ahead | Nice on the race week card |
 
 ## Platform work
 
@@ -62,6 +61,24 @@ Files and photos live in a private Cloudflare R2 bucket; runners reach them only
 
 Same race across years: an edition gets an optional link to a race series. The admin picks "same race as"; runify only suggests by name and never links alone.
 
+## What the research said (2026-12-20)
+
+Numbers and quotes below were read by research agents; links lead to the source.
+
+**Home cards.** Nobody gives a free layout on Home. [Garmin](https://www.notebookcheck.net/Garmin-Connect-app-home-screen-refresh-now-available-for-all-users.830682.0.html) keeps a few large cards and a capped set of small ones. In an older study of Word, [fewer than 5 % of people](https://archive.uie.com/brainsparks/2011/09/14/do-users-change-their-settings/) changed any setting. [United](https://united.mediaroom.com/2019-01-24-The-No-1-Airline-App-Just-Got-Better-United-Airlines-Introduces-Upgraded-App) changes its Home by the clock from 48 hours before a flight.
+
+**Race pack rules.** They differ: [Maybank Marathon](https://sbn.maybank.co.id/en/maybank-marathon/tnc) allows nobody else to collect; the [Jakarta International Marathon](https://investortrust.id/lifestyle/30914/ditutup-besok-ini-syarat-pengambilan-race-pack-jakim-2024) of 2024 took a signed letter.
+
+**Books.** People praise speed and complain about paywalls and lost work. The large photo book apps start with an automatic draft. No measured proof was found that drafts make more people finish. Apps for race keepsakes are new and have no ratings yet.
+
+**Book technique.** The known page flip library, [StPageFlip](https://github.com/Nodlik/StPageFlip), had its last release in 2021, so the page turn is our own CSS, with a plain fade for people who switched motion off. Try it on a real iPhone early: Safari has an [open bug](https://bugs.webkit.org/show_bug.cgi?id=182520) with 3D.
+
+**Sharing.** A website cannot open [Instagram Stories](https://developers.facebook.com/docs/instagram-platform/sharing-to-stories/) directly. It can hand a picture to the phone's share menu, or save it.
+
+**Law, not legal advice.** A new rule under the data protection law, [PP 33/2026](https://siplawfirm.id/resources/pp-33-2026-pelindungan-data-pribadi), starts on 16 January 2027. Whether a one-person app must register as a PSE, and the age rule, are questions for a lawyer.
+
 ## Waiting on the PO
 
-- Nothing until `v2.0.0-rc.1`.
+- Order and content of v2.1, v2.2 and v3.0.
+- Row 10: may runners share pictures outside runify?
+- Google client ID and secret, set by the PO in `.env` and Coolify. Steps: [deploy guide](../../docs/deploy.md#google-sign-in).

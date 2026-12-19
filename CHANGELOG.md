@@ -15,8 +15,9 @@ Version 2: a new look, race memories, registration alerts and quick catalog work
 - A race without a date can say "around July 2028" and is sorted into that month.
 - Inbox messages the day before registration opens, on the day, and 3 days before it closes.
 - Add your finish time and get a big stamp across the race.
-- Keep race papers with a race. The day after the race runify asks what to do with them. Without an answer they are deleted 30 days after the race, and two messages name the date first.
+- Keep race papers with a race, first on the list until it is over. The day after the race runify asks what to do with them. Without an answer they are deleted 30 days after the race, and two messages name the date first.
 - Keep memories for good: certificate, medal, photos, a story, and links to results and albums. A medal wall shows every medal.
+- Sign in with Google, where the server is set up for it.
 - Read news about a race on its page, see when its details were last checked, and report a mistake.
 
 ### Race admins
@@ -31,6 +32,7 @@ Version 2: a new look, race memories, registration alerts and quick catalog work
 
 - Every change to races, roles and switches is recorded for good. There is no screen for it yet.
 - Uploaded files go to a disk volume, or to Cloudflare R2 when its settings are filled in ([deploy guide](docs/deploy.md#files)).
+- Google sign-in: set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` ([deploy guide](docs/deploy.md#google-sign-in)).
 
 ### Upgrading from 1.0
 

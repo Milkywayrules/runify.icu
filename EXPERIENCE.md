@@ -45,7 +45,9 @@ Plain, short English. A button says what happens: "Delete 3 files", "Stamp it". 
 | Cancelled or postponed | The word on the race, date struck through, no countdown |
 | Finished, no time yet | A field for the time and "Stamp it" |
 | Finished with a time | The stamp across the banner |
-| Race files (v2.1) | One message the day after the race asks for the time, memories and "Delete" or "Keep them". Files: reminder on day 7, deleted on day 30 without an answer |
+| Race papers | First in My stuff while the race is ahead and while "Keep your race papers?" is open, last after that. Nothing can be added once the race is over. One message the day after the race asks for the time, the memories and what to do with the papers. Without an answer: reminder on day 7, deleted on day 30 |
+| Memories still empty | Offered inside the Memories card, never in a card of their own |
+| Archived | Hidden, no messages, nothing deleted. "Bring it back" undoes it; only "Delete" is final |
 
 ## Interaction Primitives
 
