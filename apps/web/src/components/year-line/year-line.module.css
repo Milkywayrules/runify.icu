@@ -1,0 +1,44 @@
+.line {
+  position: relative;
+  height: 62px;
+  margin: 8px 10px 0;
+}
+.line::before,
+.passed {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  height: 5px;
+  border-radius: 999px;
+}
+.line::before {
+  right: 0;
+  background: var(--line);
+}
+.passed {
+  background: var(--course);
+}
+.dot {
+  position: absolute;
+  top: 10px;
+  box-sizing: border-box;
+  width: 21px;
+  height: 21px;
+  margin-left: -10.5px;
+  border: 4px solid var(--course);
+  border-radius: 50%;
+  background: var(--page);
+  /* Two races close together stay two dots. */
+  box-shadow: 0 0 0 1.5px var(--page);
+}
+.dot[data-finished] {
+  background: var(--course);
+}
+.month {
+  position: absolute;
+  top: 38px;
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}

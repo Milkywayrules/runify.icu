@@ -1,0 +1,7 @@
+.flag {
+  display: inline-block;
+  vertical-align: -1px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.13);
+  object-fit: cover;
+}

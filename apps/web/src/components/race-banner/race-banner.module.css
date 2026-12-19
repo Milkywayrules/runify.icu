@@ -1,0 +1,18 @@
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--mantine-radius-lg);
+  object-fit: cover;
+}
+.banner[data-faded] {
+  opacity: var(--stamp-ground);
+}
+.banner[data-edge] {
+  border-radius: 0;
+}
+.title {
+  font-family: var(--font-banner);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}

@@ -16,10 +16,20 @@ colors:
   cal-pack-2: '#f7b3a1'
   cal-pack-3: '#d9c7f5'
   cal-registration: '#bfe6cd'
+  course-dark: '#759aff'
   page-dark: '#0f1319'
   surface-dark: '#181e27'
   ink-dark: '#d5dbe5'
-  course-dark: '#759aff'
+  muted-dark: '#9aa5b7'
+  line-dark: '#364152'
+  ask-dark: '#3a2c0d'
+  ask-ink-dark: '#ffe3ae'
+  now-dark: '#ffb938'
+  stamp-dark: '#ff8f93'
+  cal-pack-1-dark: '#5c4210'
+  cal-pack-2-dark: '#6b2a1a'
+  cal-pack-3-dark: '#4a3577'
+  cal-registration-dark: '#1f5436'
 typography:
   race-name: { fontFamily: Figtree, fontSize: 26px, fontWeight: 700, lineHeight: 1.12 }
   section: { fontFamily: Figtree, fontSize: 20px, fontWeight: 700, lineHeight: 1.2 }
@@ -54,7 +64,7 @@ Simple and familiar, like an app the runner already knows. One thing on each scr
 - `{colors.stamp}` is stamp ink and nothing else.
 - Cancelled and destructive use Mantine red, always with a word.
 - Calendar bars: race day in `{colors.course}`, registration in `{colors.cal-registration}`, race pack in the three `cal-pack` colours, one per distance. Every bar has a text label.
-- Dark values are carried over from v1. The prototype is light only, so dark MUST be checked on screen when it is built.
+- Dark values end in `-dark`. Text on every pair is at least 4.5:1; stamp lettering on its faded banner is at least 3:1, and the time is always repeated as plain text. Use the CSS variables in `apps/web/src/styles/globals.css`, never a value.
 
 ## Typography
 
@@ -98,7 +108,8 @@ The prototype shows the look to reach, not pixels to copy. Where Mantine's own s
 | Buttons, fields, cards, switches, menus | Mantine, styled by the theme |
 | Layout and view choice | `SegmentedControl` |
 | Timeline and sub-points | `Timeline`, with our own sub-point list |
-| Header that returns, shortcuts that follow | `use-headroom`, `use-scroll-spy` |
+| Header that returns | `use-headroom` |
+| Shortcuts that follow | Our own; `use-scroll-spy` picks the nearest heading, so a long section would lose its tab halfway |
 | Remembered choices | `use-local-storage` |
 | Bottom sheet and side drawer | `Drawer`, `position` bottom or right |
 | Race cards on Home | CSS scroll snap; no carousel package |

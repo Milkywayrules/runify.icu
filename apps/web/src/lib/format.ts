@@ -75,3 +75,33 @@ export const formatPlace = (place: { city: string | null; province: string | nul
 
 export const daysLabel = (days: number) =>
   days <= 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`;
+
+const two = (value: number) => String(value).padStart(2, "0");
+
+/** 1:02:45, or 45:30 under an hour */
+export function formatFinishTime(seconds: number) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const rest = two(seconds % 60);
+  return hours > 0 ? `${hours}:${two(minutes)}:${rest}` : `${minutes}:${rest}`;
+}
+
+/** Reads 1:02:45, 62:45 and 1.02.45 as seconds. Null when it is not a time. */
+export function parseFinishTime(text: string) {
+  const match = text.trim().match(/^(?:(\d{1,3})[:.])?(\d{1,3})[:.](\d{2})$/);
+  if (!match) return null;
+  const [, hours, minutes, seconds] = match;
+  if (Number(seconds) > 59 || (hours !== undefined && Number(minutes) > 59)) return null;
+  return Number(hours ?? 0) * 3600 + Number(minutes) * 60 + Number(seconds) || null;
+}
+
+/** 19 December 2027 */
+export const formatDay = (date: string) => dayjs(date).format("D MMMM YYYY");
+
+/** 19 December 2027, 10 to 14 December 2027, or 30 November to 2 December 2027 */
+export function formatSpan(start: string, end: string) {
+  if (start === end) return formatDay(start);
+  const [from, to] = [dayjs(start), dayjs(end)];
+  if (!from.isSame(to, "year")) return `${formatDay(start)} to ${formatDay(end)}`;
+  return `${from.format(from.isSame(to, "month") ? "D" : "D MMMM")} to ${formatDay(end)}`;
+}

@@ -1,5 +1,5 @@
-import "@fontsource-variable/sofia-sans-condensed";
-import "@fontsource-variable/sofia-sans";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/outfit";
 import "@mantine/core/styles.css";
 import "@mantine/dates/styles.css";
 import "@mantine/notifications/styles.css";
@@ -11,11 +11,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import type { AppProps } from "next/app";
 import Head from "next/head";
 import { useState } from "react";
-import { Layout } from "@/components/layout";
+import { Layout, type LayoutPage } from "@/components/layout";
 import { createQueryClient } from "@/lib/query-client";
 import { theme } from "@/lib/theme";
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps }: AppProps & { Component: LayoutPage }) {
   const [queryClient] = useState(createQueryClient);
   return (
     <>
@@ -27,7 +27,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <QueryClientProvider client={queryClient}>
           <ModalsProvider>
             <Notifications position="top-right" />
-            <Layout>
+            <Layout {...Component.layout?.(pageProps)}>
               <Component {...pageProps} />
             </Layout>
           </ModalsProvider>

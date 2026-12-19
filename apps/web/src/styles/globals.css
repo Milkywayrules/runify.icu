@@ -1,24 +1,71 @@
+/* Names and values come from DESIGN.md. Use these in CSS modules, never a colour of your own. */
 :root {
-  --display: "Sofia Sans Condensed Variable", "Sofia Sans Variable", system-ui, sans-serif;
+  --font-banner: "Outfit Variable", system-ui, sans-serif;
+  --header-height: 56px;
+  /* Height of the part of the header that is on screen; 0 while it is hidden. */
+  --header-shown: var(--header-height);
+  --tabs-height: 60px;
 }
-/* Spelled out per scheme: light-dark() is compiled to a descendant selector, which :root never matches. */
-:root[data-mantine-color-scheme="light"] {
-  --ground: #f3f5f8;
+:root[data-header-hidden] {
+  --header-shown: 0px;
+}
+/* Spelled out per scheme: light-dark() is compiled to a descendant selector, which :root never matches.
+   `html` outranks the variables Mantine writes into the page. */
+html:root[data-mantine-color-scheme="light"] {
+  --course: #1449d6;
+  --on-course: #fff;
+  --page: #f5f7fa;
   --surface: #fff;
-  --line: var(--mantine-color-course-7);
-  --hairline: #d7dde6;
-  --mantine-color-dimmed: #566174;
-  --mantine-color-text: #10151d;
+  --ink: #18202a;
+  --muted: #566172;
+  --line: #dde2e9;
+  --ask: #fff0cf;
+  --ask-ink: #3d2a00;
+  --now: #ffb938;
+  --stamp: #c01f2e;
+  /* How much of a banner is left under a stamp. */
+  --stamp-ground: 0.28;
+  --cal-pack-1: #ffd78f;
+  --cal-pack-1-ink: #402900;
+  --cal-pack-2: #f7b3a1;
+  --cal-pack-2-ink: #4a1204;
+  --cal-pack-3: #d9c7f5;
+  --cal-pack-3-ink: #2c1459;
+  --cal-registration: #bfe6cd;
+  --cal-registration-ink: #0c3f22;
 }
-:root[data-mantine-color-scheme="dark"] {
-  --ground: var(--mantine-color-dark-8);
-  --surface: var(--mantine-color-dark-6);
-  --line: var(--mantine-color-course-4);
-  --hairline: var(--mantine-color-dark-4);
-  --mantine-color-dimmed: #9aa5b7;
+html:root[data-mantine-color-scheme="dark"] {
+  --course: #759aff;
+  --on-course: #0f1319;
+  --page: #0f1319;
+  --surface: #181e27;
+  --ink: #d5dbe5;
+  --muted: #9aa5b7;
+  --line: #364152;
+  --ask: #3a2c0d;
+  --ask-ink: #ffe3ae;
+  --now: #ffb938;
+  --stamp: #ff8f93;
+  --stamp-ground: 0.24;
+  --cal-pack-1: #5c4210;
+  --cal-pack-1-ink: #ffd78f;
+  --cal-pack-2: #6b2a1a;
+  --cal-pack-2-ink: #ffc9bb;
+  --cal-pack-3: #4a3577;
+  --cal-pack-3-ink: #e4d6fa;
+  --cal-registration: #1f5436;
+  --cal-registration-ink: #c8ecd5;
+}
+html:root[data-mantine-color-scheme] {
+  --mantine-color-body: var(--surface);
+  --mantine-color-text: var(--ink);
+  --mantine-color-dimmed: var(--muted);
+  --mantine-color-placeholder: var(--muted);
+  --mantine-color-anchor: var(--course);
+  --mantine-color-course-text: var(--course);
 }
 body {
-  background: var(--ground);
+  background: var(--page);
   font-variant-numeric: tabular-nums;
   -webkit-tap-highlight-color: transparent;
 }
@@ -33,19 +80,41 @@ h4 {
   color: #fff;
 }
 :focus-visible {
-  outline: 3px solid var(--line);
+  outline: 3px solid var(--course);
   outline-offset: 2px;
 }
+@media (min-width: 62em) {
+  :root {
+    --header-height: 64px;
+    --tabs-height: 0px;
+  }
+}
 /* Fingers: 44 px targets, and 16 px inputs so iOS does not zoom in. */
-@media (max-width: 62em) and (pointer: coarse), (max-width: 48em) {
+@media (pointer: coarse), (max-width: 48em) {
   .mantine-Button-root,
   .mantine-ActionIcon-root,
-  .mantine-Burger-root {
+  .mantine-Burger-root,
+  .mantine-Modal-close,
+  .mantine-Drawer-close,
+  .mantine-Pagination-control {
     min-width: 44px;
     min-height: 44px;
   }
+  .mantine-Menu-item,
+  .mantine-Tabs-tab,
+  .mantine-Select-option,
+  .mantine-MultiSelect-option,
+  .mantine-Autocomplete-option,
+  .mantine-SegmentedControl-label {
+    min-height: 44px;
+  }
+  .mantine-SegmentedControl-label {
+    display: grid;
+    place-items: center;
+  }
   body input:not([type="checkbox"], [type="radio"]),
-  body textarea {
+  body textarea,
+  .mantine-PasswordInput-input {
     font-size: 16px;
     min-height: 44px;
   }
