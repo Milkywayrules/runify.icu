@@ -57,6 +57,7 @@ services:
     build: { context: ., dockerfile: docker/web.Dockerfile }
     restart: unless-stopped
     environment:
+      PUBLIC_URL: ${PUBLIC_URL:?}
       SERVER_INTERNAL_URL: http://server:3101
       NOTIFICATIONS_INTERNAL_URL: http://notifications:3102
     expose: ["3100"]
