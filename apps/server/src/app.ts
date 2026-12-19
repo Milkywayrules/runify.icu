@@ -44,7 +44,7 @@ export function createApp(deps: Deps) {
       await deps.db.execute(sql`select 1`);
       return { ok: true };
     })
-    .use(accountApi(auth, guard))
+    .use(accountApi(deps.env, auth, guard))
     .use(raceApi(deps, guard))
     .use(opsApi(deps, guard));
 }

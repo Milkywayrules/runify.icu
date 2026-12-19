@@ -11,6 +11,8 @@ const S3_REQUIRED = [
   "S3_SECRET_ACCESS_KEY",
 ] as const;
 
+const GOOGLE = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"] as const;
+
 const Env = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -33,17 +35,22 @@ const Env = z
     S3_ACCESS_KEY_ID: optional,
     S3_SECRET_ACCESS_KEY: optional,
     S3_REGION: optional.transform((value) => value ?? "auto"),
+    /** Google sign-in is offered when both are set. */
+    GOOGLE_CLIENT_ID: optional,
+    GOOGLE_CLIENT_SECRET: optional,
     BOOTSTRAP_SUPER_ADMIN_EMAIL: z.union([z.email(), z.literal("")]).optional(),
   })
   .superRefine((env, ctx) => {
-    const missing = S3_REQUIRED.filter((key) => !env[key]);
-    if (missing.length < S3_REQUIRED.length)
+    for (const group of [S3_REQUIRED, GOOGLE]) {
+      const missing = group.filter((key) => !env[key]);
+      if (missing.length === group.length) continue;
       for (const key of missing)
         ctx.addIssue({
           code: "custom",
           path: [key],
-          message: `required: set all of ${S3_REQUIRED.join(", ")}, or none of them`,
+          message: `required: set all of ${group.join(", ")}, or none of them`,
         });
+    }
     if (env.NODE_ENV !== "production") return;
     if (!env.SMTP_URL) ctx.addIssue({ code: "custom", path: ["SMTP_URL"], message: "required" });
     for (const key of ["BETTER_AUTH_SECRET", "INTERNAL_EVENTS_SECRET"] as const)

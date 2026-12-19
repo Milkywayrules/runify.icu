@@ -5,5 +5,5 @@ export const authClient = createAuthClient({ plugins: [magicLinkClient()] });
 
 /** Only same-site paths are followed after sign-in. */
 export function safeNext(value: unknown): string {
-  return typeof value === "string" && /^\/(?![/\\])/.test(value) ? value : "/races";
+  return typeof value === "string" && /^\/(?![/\\])/.test(value) ? value : "/";
 }

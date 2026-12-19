@@ -26,6 +26,19 @@ Any SMTP provider works. With [Resend](https://resend.com/docs/send-with-smtp), 
 
 To try real delivery from a laptop, put the same two values in `.env`. Without `SMTP_URL`, development writes mail to `.data/mail`.
 
+## Google sign-in
+
+Optional. Without it people sign in by email link or password. In the [Google Cloud console](https://console.cloud.google.com/auth/overview), under Google Auth Platform:
+
+1. Create a project. Fill in the app name, a support email, and audience "External".
+2. Create a client of type "Web application". Under "Authorized redirect URIs" add `PUBLIC_URL` followed by `/api/auth/callback/google`, for example `https://runify.dioilham.com/api/auth/callback/google`. For a laptop add `http://localhost:3100/api/auth/callback/google`.
+3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Coolify (or in `.env` on a laptop) and restart `server`. Set both or none.
+4. While the app is in "Testing", only the test users listed there can sign in. Publish it to let everyone in.
+
+runify asks only for name, email address and picture, so Google needs no security review. Showing the app name and logo on Google's screen does need [brand verification](https://developers.google.com/identity/verification/authentication-verification): a verified domain, a public home page and a privacy policy on that domain.
+
+Google joins an existing account only when the address was confirmed on both sides. Google's tokens are not stored.
+
 ## Files
 
 Race photos, race papers and memories are stored on the `files` volume. Nothing to set up. Include this volume in the backups: the database only knows the names.

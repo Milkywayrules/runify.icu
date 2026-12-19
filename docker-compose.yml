@@ -14,6 +14,9 @@ x-server-env: &server-env
   SMTP_URL: ${SMTP_URL:?}
   MAIL_FROM: ${MAIL_FROM:?}
   BOOTSTRAP_SUPER_ADMIN_EMAIL: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:-}
+  # Google sign-in shows when both are set.
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
   # Files go to the `files` volume until all four S3 values are set.
   STORAGE_DIR: /data/files
   S3_ENDPOINT: ${S3_ENDPOINT:-}
