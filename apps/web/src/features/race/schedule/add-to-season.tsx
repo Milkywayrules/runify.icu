@@ -28,7 +28,7 @@ export function AddToSeason({ rowId, rowName, cancelled }: Props) {
   const add = useMutation({
     mutationFn: () => unwrap(api.race.schedule.post({ categoryRowId: rowId })),
     onSuccess: () =>
-      notifications.show({ message: `${rowName} is on your season now.`, color: "pine" }),
+      notifications.show({ message: `${rowName} is on your season now.`, color: "course" }),
     onError: (error) => notifications.show({ message: error.message, color: "red" }),
     onSettled: () => queryClient.invalidateQueries({ queryKey: scheduleKey }),
   });
@@ -55,7 +55,7 @@ export function AddToSeason({ rowId, rowName, cancelled }: Props) {
   if (saved.data?.some((entry) => entry.row.id === rowId))
     return (
       <Group gap="xs">
-        <Text size="sm" fw={650} c="pine">
+        <Text size="sm" fw={650} c="course">
           On your season
         </Text>
         <Anchor component={Link} href="/my-races" size="sm">

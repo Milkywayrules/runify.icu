@@ -60,7 +60,8 @@
       "version": "0.0.0",
       "dependencies": {
         "@elysiajs/eden": "^1.4.9",
-        "@fontsource-variable/archivo": "^5.2.0",
+        "@fontsource-variable/sofia-sans": "^5.2.0",
+        "@fontsource-variable/sofia-sans-condensed": "^5.2.0",
         "@mantine/core": "^9.9.1",
         "@mantine/dates": "^9.9.1",
         "@mantine/form": "^9.9.1",
@@ -285,7 +286,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource-variable/archivo": ["@fontsource-variable/archivo@5.3.1", "", {}, "sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg=="],
+    "@fontsource-variable/sofia-sans": ["@fontsource-variable/sofia-sans@5.3.1", "", {}, "sha512-qjgEQNQ1HWPF43WRbzQ76zElXdy1wOmQTOE/yVR1Ako+O+NFp0cVZcEW6yUqsrSkrmkYHgniJI/ijTKZw9uQsQ=="],
+
+    "@fontsource-variable/sofia-sans-condensed": ["@fontsource-variable/sofia-sans-condensed@5.3.1", "", {}, "sha512-uUc228Mv/w9GJnm5/OIr1EMELAgXkmXTdH8wQwIh7PvD9JXxpznhb8XwuEuz5nbl4CqQKxHeuvQMH0Gb/C+cLg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

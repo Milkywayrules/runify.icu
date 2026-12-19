@@ -13,7 +13,7 @@ import {
   Title,
 } from "@mantine/core";
 import { MonthPickerInput } from "@mantine/dates";
-import { useDebouncedCallback } from "@mantine/hooks";
+import { useDebouncedCallback, useDisclosure } from "@mantine/hooks";
 import {
   CATALOG_SORTS,
   type CatalogQuery,
@@ -21,6 +21,7 @@ import {
   type Page,
   SPORTS,
 } from "@runify/validation";
+import { IconAdjustmentsHorizontal } from "@tabler/icons-react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import Head from "next/head";
@@ -29,6 +30,7 @@ import { useState } from "react";
 import { EmptyState, ErrorState } from "@/components/states";
 import { api, unwrap } from "@/lib/api";
 import { SPORT_LABELS } from "@/lib/format";
+import classes from "./browse.module.css";
 import { RaceListItem } from "./race-list-item";
 import { catalogKey, hasFilters, parseCatalogQuery, toUrlQuery } from "./search";
 
@@ -43,6 +45,18 @@ const SORT_LABELS: Record<(typeof CATALOG_SORTS)[number], string> = {
   title: "Title, A to Z",
 };
 const monthValue = (month: string | undefined) => (month ? `${month}-01` : null);
+
+function byMonth(races: EditionListItem[], grouped: boolean): [string, EditionListItem[]][] {
+  if (!grouped) return [["Races", races]];
+  const groups = new Map<string, EditionListItem[]>();
+  for (const race of races) {
+    const month = race.startDate
+      ? dayjs(race.startDate).format("MMMM YYYY")
+      : "Date to be announced";
+    groups.set(month, [...(groups.get(month) ?? []), race]);
+  }
+  return [...groups];
+}
 
 export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps) {
   const router = useRouter();
@@ -75,6 +89,8 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
   const data = list.data;
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
   const refreshing = list.isPlaceholderData;
+  const [showFilters, filters] = useDisclosure(false);
+  const active = Object.keys(toUrlQuery(query)).filter((k) => k !== "q" && k !== "page").length;
 
   return (
     <Stack gap="lg">
@@ -87,12 +103,9 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
         <link rel="canonical" href="/races" />
       </Head>
       <Stack gap={4}>
-        <Title order={1} size="h2">
-          Races
-        </Title>
+        <Title order={1}>Races</Title>
         <Text c="dimmed" maw={640}>
-          Curated races across Indonesia. Filter by sport, city and month, then add the ones you
-          plan to run to your season.
+          Running, trail and triathlon across Indonesia. Add the ones you plan to do to your season.
         </Text>
       </Stack>
 
@@ -103,80 +116,99 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
         gap="sm"
         onSubmit={(e) => e.preventDefault()}
       >
-        <TextInput
-          label="Search"
-          placeholder="Race name, city or organiser"
-          type="search"
-          value={q}
-          onChange={(e) => {
-            setQ(e.currentTarget.value);
-            search(e.currentTarget.value);
-          }}
-        />
-        <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
-          <Select
-            label="Sport"
-            placeholder="All sports"
-            clearable
-            data={SPORTS.map((value) => ({ value, label: SPORT_LABELS[value] }))}
-            value={query.sport ?? null}
-            onChange={(value) => go({ sport: SPORTS.find((s) => s === value) })}
+        <div className={classes.search}>
+          <TextInput
+            label="Search"
+            placeholder="Race name, city or organiser"
+            type="search"
+            value={q}
+            onChange={(e) => {
+              setQ(e.currentTarget.value);
+              search(e.currentTarget.value);
+            }}
           />
-          <Select
-            label="City"
-            placeholder="All cities"
-            clearable
-            searchable
-            nothingFoundMessage="No such city"
-            data={cities.data ?? []}
-            value={query.city ?? null}
-            onChange={(value) => go({ city: value ?? undefined })}
-          />
-          <MonthPickerInput
-            label="From month"
-            placeholder="Any"
-            clearable
-            valueFormat="MMM YYYY"
-            value={monthValue(query.from)}
-            onChange={(value) => go({ from: value ? dayjs(value).format("YYYY-MM") : undefined })}
-          />
-          <MonthPickerInput
-            label="To month"
-            placeholder="Any"
-            clearable
-            valueFormat="MMM YYYY"
-            value={monthValue(query.to)}
-            onChange={(value) => go({ to: value ? dayjs(value).format("YYYY-MM") : undefined })}
-          />
-        </SimpleGrid>
-        <Group justify="space-between" align="flex-end">
-          <Group align="flex-end" gap="md">
-            <Select
-              label="Sort by"
-              allowDeselect={false}
-              data={CATALOG_SORTS.map((value) => ({ value, label: SORT_LABELS[value] }))}
-              value={query.sort}
-              onChange={(value) => go({ sort: CATALOG_SORTS.find((s) => s === value) ?? "date" })}
-              w={190}
-            />
-            <Switch
-              label="Include past races"
-              checked={query.includePast}
-              onChange={(e) => go({ includePast: e.currentTarget.checked })}
-              pb={8}
-            />
-          </Group>
           <Button
             variant="default"
-            disabled={!hasFilters(query)}
-            onClick={() => {
-              setQ("");
-              router.push("/races", undefined, { shallow: true, scroll: false });
-            }}
+            className={classes.toggle}
+            leftSection={<IconAdjustmentsHorizontal size={20} aria-hidden />}
+            aria-expanded={showFilters}
+            aria-controls="race-filters"
+            onClick={filters.toggle}
           >
-            Reset filters
+            {active > 0 ? `Filters (${active})` : "Filters"}
           </Button>
-        </Group>
+        </div>
+        <Stack
+          id="race-filters"
+          gap="sm"
+          className={classes.filters}
+          data-open={showFilters || undefined}
+        >
+          <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
+            <Select
+              label="Sport"
+              placeholder="All sports"
+              clearable
+              data={SPORTS.map((value) => ({ value, label: SPORT_LABELS[value] }))}
+              value={query.sport ?? null}
+              onChange={(value) => go({ sport: SPORTS.find((s) => s === value) })}
+            />
+            <Select
+              label="City"
+              placeholder="All cities"
+              clearable
+              searchable
+              nothingFoundMessage="No such city"
+              data={cities.data ?? []}
+              value={query.city ?? null}
+              onChange={(value) => go({ city: value ?? undefined })}
+            />
+            <MonthPickerInput
+              label="From month"
+              placeholder="Any"
+              clearable
+              valueFormat="MMM YYYY"
+              value={monthValue(query.from)}
+              onChange={(value) => go({ from: value ? dayjs(value).format("YYYY-MM") : undefined })}
+            />
+            <MonthPickerInput
+              label="To month"
+              placeholder="Any"
+              clearable
+              valueFormat="MMM YYYY"
+              value={monthValue(query.to)}
+              onChange={(value) => go({ to: value ? dayjs(value).format("YYYY-MM") : undefined })}
+            />
+          </SimpleGrid>
+          <Group justify="space-between" align="flex-end">
+            <Group align="flex-end" gap="md">
+              <Select
+                label="Sort by"
+                allowDeselect={false}
+                data={CATALOG_SORTS.map((value) => ({ value, label: SORT_LABELS[value] }))}
+                value={query.sort}
+                onChange={(value) => go({ sort: CATALOG_SORTS.find((s) => s === value) ?? "date" })}
+                w={190}
+              />
+              <Switch
+                label="Include past races"
+                checked={query.includePast}
+                onChange={(e) => go({ includePast: e.currentTarget.checked })}
+                pb={8}
+              />
+            </Group>
+            <Button
+              variant="default"
+              disabled={!hasFilters(query)}
+              onClick={() => {
+                setQ("");
+                router.push("/races", undefined, { shallow: true, scroll: false });
+              }}
+            >
+              Reset filters
+            </Button>
+          </Group>
+        </Stack>
       </Stack>
 
       <div aria-live="polite" aria-busy={refreshing}>
@@ -210,21 +242,25 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
             </EmptyState>
           )
         ) : (
-          <Stack gap="xs" style={{ opacity: refreshing ? 0.6 : 1 }}>
+          <Stack gap="md" style={{ opacity: refreshing ? 0.6 : 1 }}>
             <Text size="sm" c="dimmed">
               {data.total === 1 ? "1 race" : `${data.total} races`}
               {pages > 1 && `, page ${data.page} of ${pages}`}
             </Text>
-            <Stack component="ul" gap={0} p={0} m={0} style={{ listStyle: "none" }}>
-              {data.items.map((race) => (
-                <li
-                  key={race.id}
-                  style={{ borderTop: "1px solid var(--mantine-color-default-border)" }}
-                >
-                  <RaceListItem race={race} />
-                </li>
-              ))}
-            </Stack>
+            {byMonth(data.items, query.sort === "date").map(([month, races]) => (
+              <section key={month} aria-label={month}>
+                {query.sort === "date" && (
+                  <Title order={2} size="h3" className={classes.month}>
+                    {month}
+                  </Title>
+                )}
+                <ul className={classes.list}>
+                  {races.map((race) => (
+                    <RaceListItem key={race.id} race={race} />
+                  ))}
+                </ul>
+              </section>
+            ))}
           </Stack>
         )}
       </div>

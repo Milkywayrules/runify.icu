@@ -2,12 +2,21 @@ import { Alert, Anchor, Divider, Group, SimpleGrid, Stack, Text, Title } from "@
 import type { CategoryRow, EditionDetail } from "@runify/validation";
 import Head from "next/head";
 import Link from "next/link";
-import { RaceBadges } from "@/components/race-badges";
-import { RaceDate } from "@/components/race-date";
+import { Legs } from "@/components/legs";
 import { RaceLinks } from "@/components/race-links";
 import { AddToSeason } from "@/features/race/schedule";
-import { formatDates, formatDistance, formatFee, formatLegs, formatPlace } from "@/lib/format";
-import { FLARE_TEXT, registrationNote } from "./registration";
+import {
+  daysLabel,
+  formatDates,
+  formatDistance,
+  formatFee,
+  formatPlace,
+  SPORT_LABELS,
+} from "@/lib/format";
+import { FLARE_TEXT } from "@/lib/theme";
+import { daysUntil } from "./dates";
+import classes from "./race-detail.module.css";
+import { registrationNote } from "./registration";
 
 export interface DetailProps {
   race: EditionDetail;
@@ -30,10 +39,10 @@ const cutoff = (minutes: number) => {
 function Fact({ label, children }: { label: string; children: string }) {
   return (
     <Stack gap={0}>
-      <Text size="xs" c="dimmed">
+      <Text size="sm" c="dimmed">
         {label}
       </Text>
-      <Text size="sm">{children}</Text>
+      <Text className={classes.fact}>{children}</Text>
     </Stack>
   );
 }
@@ -45,9 +54,7 @@ function Category({ row, cancelled }: { row: CategoryRow; cancelled: boolean }) 
   return (
     <Stack gap="xs" py="md">
       <Group justify="space-between" align="flex-start" gap="sm">
-        <Title order={3} size="h4">
-          {row.name}
-        </Title>
+        <Title order={3}>{row.name}</Title>
         <AddToSeason rowId={row.id} rowName={row.name} cancelled={cancelled} />
       </Group>
       <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="xs">
@@ -56,11 +63,7 @@ function Category({ row, cancelled }: { row: CategoryRow; cancelled: boolean }) 
         {row.startTime && <Fact label="Start time">{row.startTime}</Fact>}
         {row.cutoffMinutes !== null && <Fact label="Cut-off">{cutoff(row.cutoffMinutes)}</Fact>}
       </SimpleGrid>
-      {row.legs.length > 0 && (
-        <Text size="sm" c="dimmed">
-          {formatLegs(row.legs)}
-        </Text>
-      )}
+      {row.legs.length > 0 && <Legs legs={row.legs} />}
       {row.description && (
         <Text size="sm" style={{ whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
           {row.description}
@@ -76,6 +79,9 @@ export function RaceDetail({ race, canonical }: DetailProps) {
   const place = formatPlace(race);
   const title = `${race.title} · runify.icu`;
   const description = describe(race);
+  const days = race.startDate ? daysUntil(race.startDate) : null;
+  const countdown =
+    days !== null && days >= 0 && race.eventStatus === "scheduled" ? daysLabel(days) : null;
   const hasWindow = race.registrationOpensOn && race.registrationClosesOn;
   return (
     <Stack gap="lg" maw={820} mx="auto">
@@ -92,24 +98,20 @@ export function RaceDetail({ race, canonical }: DetailProps) {
         All races
       </Anchor>
 
-      <Group wrap="nowrap" align="flex-start" gap="md">
-        <RaceDate
-          startDate={race.startDate}
-          endDate={race.endDate}
-          eventStatus={race.eventStatus}
-        />
-        <Stack gap={6} miw={0}>
-          <Title order={1} size="h2" style={{ overflowWrap: "anywhere" }}>
-            {race.title}
-          </Title>
-          <RaceBadges sport={race.sport} eventStatus={race.eventStatus} />
-          <Text>{formatDates(race.startDate, race.endDate)}</Text>
-          {(race.venue || place) && (
-            <Text c="dimmed">{[race.venue, place].filter(Boolean).join(", ")}</Text>
-          )}
-          {race.organizerName && <Text c="dimmed">Organised by {race.organizerName}</Text>}
-        </Stack>
-      </Group>
+      <header className={classes.hero}>
+        <p className={classes.date}>{formatDates(race.startDate, race.endDate)}</p>
+        <Title order={1} className={classes.title}>
+          {race.title}
+        </Title>
+        <p className={classes.place}>
+          {[race.venue, place].filter(Boolean).join(", ") || "Place to be announced"}
+        </p>
+        <p className={classes.meta}>
+          {[SPORT_LABELS[race.sport], race.organizerName && `by ${race.organizerName}`, countdown]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      </header>
 
       {race.eventStatus === "cancelled" && (
         <Alert color="red" title="This race was cancelled">
@@ -124,7 +126,7 @@ export function RaceDetail({ race, canonical }: DetailProps) {
 
       {race.eventStatus !== "cancelled" && (
         <Stack gap={4} component="section" aria-labelledby="registration">
-          <Title order={2} size="h4" id="registration">
+          <Title order={2} size="h3" id="registration">
             Registration
           </Title>
           {registration ? (
@@ -142,28 +144,8 @@ export function RaceDetail({ race, canonical }: DetailProps) {
         </Stack>
       )}
 
-      {race.links.length > 0 && (
-        <Stack gap={4} component="section" aria-labelledby="links">
-          <Title order={2} size="h4" id="links">
-            Links
-          </Title>
-          <RaceLinks links={race.links} />
-        </Stack>
-      )}
-
-      {race.description && (
-        <Stack gap={4} component="section" aria-labelledby="about">
-          <Title order={2} size="h4" id="about">
-            About this race
-          </Title>
-          <Text style={{ whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
-            {race.description}
-          </Text>
-        </Stack>
-      )}
-
       <Stack gap={0} component="section" aria-labelledby="categories">
-        <Title order={2} size="h4" id="categories" pb="xs">
+        <Title order={2} size="h3" id="categories" pb="xs">
           Categories
         </Title>
         {race.rows.length === 0 ? (
@@ -177,6 +159,26 @@ export function RaceDetail({ race, canonical }: DetailProps) {
           ))
         )}
       </Stack>
+
+      {race.links.length > 0 && (
+        <Stack gap={4} component="section" aria-labelledby="links">
+          <Title order={2} size="h3" id="links">
+            Links
+          </Title>
+          <RaceLinks links={race.links} />
+        </Stack>
+      )}
+
+      {race.description && (
+        <Stack gap={4} component="section" aria-labelledby="about">
+          <Title order={2} size="h3" id="about">
+            About this race
+          </Title>
+          <Text style={{ whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
+            {race.description}
+          </Text>
+        </Stack>
+      )}
     </Stack>
   );
 }

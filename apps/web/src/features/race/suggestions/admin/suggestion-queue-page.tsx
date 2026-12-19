@@ -97,7 +97,7 @@ export function SuggestionQueuePage() {
         }}
       />
       {accepted && (
-        <Alert color="pine" withCloseButton onClose={() => setAccepted(null)} role="status">
+        <Alert color="course" withCloseButton onClose={() => setAccepted(null)} role="status">
           <Group gap="xs">
             <Text size="sm">{accepted.eventName} was accepted.</Text>
             {accepted.editionId && (
@@ -138,7 +138,7 @@ export function SuggestionQueuePage() {
                     </Text>
                     <Badge
                       variant={suggestion.workflowStatus === "submitted" ? "filled" : "light"}
-                      color={suggestion.workflowStatus === "rejected" ? "gray" : "pine"}
+                      color={suggestion.workflowStatus === "rejected" ? "gray" : "course"}
                       tt="none"
                       style={{ flexShrink: 0 }}
                     >

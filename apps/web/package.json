@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@elysiajs/eden": "^1.4.9",
-    "@fontsource-variable/archivo": "^5.2.0",
+    "@fontsource-variable/sofia-sans": "^5.2.0",
+    "@fontsource-variable/sofia-sans-condensed": "^5.2.0",
     "@mantine/core": "^9.9.1",
     "@mantine/dates": "^9.9.1",
     "@mantine/form": "^9.9.1",

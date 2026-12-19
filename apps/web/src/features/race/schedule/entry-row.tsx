@@ -14,19 +14,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import Link from "next/link";
 import { useState } from "react";
+import { Legs } from "@/components/legs";
 import { RaceBadges } from "@/components/race-badges";
 import { RaceDate } from "@/components/race-date";
 import { api, RequestError, unwrap } from "@/lib/api";
-import {
-  formatDistance,
-  formatFee,
-  formatLegs,
-  formatPlace,
-  RUNNER_STATUS_LABELS,
-} from "@/lib/format";
+import { formatDistance, formatFee, formatPlace, RUNNER_STATUS_LABELS } from "@/lib/format";
+import { FLARE_TEXT } from "@/lib/theme";
 import { scheduleKey } from "./keys";
+import classes from "./season.module.css";
 
-const FLARE_TEXT = "light-dark(var(--mantine-color-flare-8), var(--mantine-color-flare-4))";
 const notesSchema = UpdateEntry.pick({ notes: true });
 
 interface Props {
@@ -48,7 +44,7 @@ export function EntryRow({ entry, closesInDays }: Props) {
   });
   const remove = useMutation({
     mutationFn: () => unwrap(api.race.schedule({ id: entry.id }).delete()),
-    onSuccess: () => notifications.show({ message: "Removed from your season.", color: "pine" }),
+    onSuccess: () => notifications.show({ message: "Removed from your season.", color: "course" }),
     onError: (error) => notifications.show({ message: error.message, color: "red" }),
     onSettled: () => queryClient.invalidateQueries({ queryKey: scheduleKey }),
   });
@@ -63,12 +59,7 @@ export function EntryRow({ entry, closesInDays }: Props) {
   });
 
   const place = formatPlace(edition);
-  const distance =
-    row.legs.length > 0
-      ? formatLegs(row.legs)
-      : row.distanceMeters
-        ? formatDistance(row.distanceMeters)
-        : null;
+  const distance = row.distanceMeters ? formatDistance(row.distanceMeters) : null;
   const fee = formatFee(row);
   const closes = edition.registrationClosesOn;
   const registration =
@@ -107,7 +98,7 @@ export function EntryRow({ entry, closesInDays }: Props) {
 
   const busy = update.isPending || remove.isPending;
   const title = (
-    <Text fw={700} fz="lg" lh={1.25} style={{ overflowWrap: "anywhere" }}>
+    <Text fw={700} fz={24} lh={1.1} ff="var(--display)" style={{ overflowWrap: "anywhere" }}>
       {edition.title}
     </Text>
   );
@@ -125,8 +116,9 @@ export function EntryRow({ entry, closesInDays }: Props) {
             component={Link}
             href={`/races/${edition.slug}`}
             fw={700}
-            fz="lg"
-            lh={1.25}
+            fz={24}
+            lh={1.1}
+            ff="var(--display)"
             c="var(--mantine-color-text)"
             style={{ overflowWrap: "anywhere" }}
           >
@@ -135,7 +127,10 @@ export function EntryRow({ entry, closesInDays }: Props) {
         ) : (
           title
         )}
-        <Text size="sm">{[row.name, distance].filter(Boolean).join(" · ")}</Text>
+        <Text fw={600}>
+          {row.legs.length > 0 ? row.name : [row.name, distance].filter(Boolean).join(" · ")}
+        </Text>
+        {row.legs.length > 0 && <Legs legs={row.legs} />}
         <RaceBadges sport={edition.sport} eventStatus={edition.eventStatus} listed={entry.listed} />
         <Text size="sm" c="dimmed">
           {[place, fee].filter(Boolean).join(" · ") || "Place and fee to be announced"}
@@ -155,11 +150,10 @@ export function EntryRow({ entry, closesInDays }: Props) {
           </Text>
         )}
 
-        <Group gap="sm" align="flex-end">
+        <div className={classes.controls}>
           <Select
             label="Status"
             size="xs"
-            w={150}
             allowDeselect={false}
             disabled={busy}
             data={RUNNER_STATUSES.map((value) => ({ value, label: RUNNER_STATUS_LABELS[value] }))}
@@ -172,7 +166,6 @@ export function EntryRow({ entry, closesInDays }: Props) {
           <Select
             label="Priority"
             size="xs"
-            w={110}
             clearable
             placeholder="None"
             disabled={busy}
@@ -182,7 +175,7 @@ export function EntryRow({ entry, closesInDays }: Props) {
               update.mutate({ priority: Priority.safeParse(value).data ?? null })
             }
           />
-        </Group>
+        </div>
 
         {editingNotes ? (
           <form onSubmit={notes.onSubmit(saveNotes)}>

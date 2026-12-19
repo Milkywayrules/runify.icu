@@ -27,7 +27,7 @@ export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
   postponed: "Postponed",
   cancelled: "Cancelled",
 };
-const DISCIPLINE_LABELS: Record<Leg["discipline"], string> = {
+export const DISCIPLINE_LABELS: Record<Leg["discipline"], string> = {
   swim: "Swim",
   bike: "Bike",
   run: "Run",

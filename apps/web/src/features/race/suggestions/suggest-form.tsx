@@ -51,7 +51,7 @@ export function SuggestForm() {
       setProblem(null);
       notifications.show({
         message: "Thanks. A race admin will look at your suggestion.",
-        color: "pine",
+        color: "course",
       });
       return queryClient.invalidateQueries({ queryKey: suggestionsKey });
     },

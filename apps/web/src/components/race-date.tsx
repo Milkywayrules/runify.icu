@@ -10,19 +10,26 @@ interface Props {
   eventStatus: EventStatus;
 }
 
-/** Start-number style date for race cards. Struck through when the date no longer holds. */
+/** Date block for race rows. Struck through when the date no longer holds. */
 export function RaceDate({ startDate, endDate, eventStatus }: Props) {
   const date = startDate ? dayjs(startDate) : null;
   const off = eventStatus !== "scheduled" && date !== null;
   return (
-    <div className={`${classes.bib} ${off ? classes.off : ""}`}>
+    <div className={`${classes.mark} ${off ? classes.off : ""}`}>
       <VisuallyHidden>{formatDates(startDate, endDate)}</VisuallyHidden>
       <div aria-hidden>
-        <div className={classes.month}>{date ? date.format("MMM") : "Date"}</div>
-        <div className={classes.day} style={date ? undefined : { fontSize: 18 }}>
-          {date ? date.format("D") : "TBA"}
-        </div>
-        <div className={classes.year}>{date ? date.format("YYYY") : "\u00a0"}</div>
+        {date ? (
+          <>
+            <span className={classes.small}>{date.format("ddd")}</span>
+            <span className={classes.day}>{date.format("D")}</span>
+            <span className={classes.small}>{date.format("MMM")}</span>
+          </>
+        ) : (
+          <>
+            <span className={classes.small}>Date</span>
+            <span className={classes.tba}>TBA</span>
+          </>
+        )}
       </div>
     </div>
   );

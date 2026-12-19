@@ -21,7 +21,7 @@ export function renderMail(mail: Mail) {
   const { label, url } = mail.action;
   return {
     text: `${mail.intro}\n\n${label}: ${url}\n\n${mail.outro}\n\nrunify.icu`,
-    html: `<!doctype html><html><body style="margin:0;padding:32px 16px;background:#f4f5f2;font-family:system-ui,sans-serif;color:#16211c"><div style="max-width:480px;margin:auto;background:#fff;border-radius:12px;padding:32px"><p style="margin:0 0 24px;font-size:16px;line-height:1.5">${escapeHtml(mail.intro)}</p><p style="margin:0 0 24px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#0b6b4f;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600">${escapeHtml(label)}</a></p><p style="margin:0;font-size:13px;line-height:1.5;color:#5b6660">${escapeHtml(mail.outro)}</p></div></body></html>`,
+    html: `<!doctype html><html><body style="margin:0;padding:32px 16px;background:#f4f5f2;font-family:system-ui,sans-serif;color:#16211c"><div style="max-width:480px;margin:auto;background:#fff;border-radius:12px;padding:32px"><p style="margin:0 0 24px;font-size:16px;line-height:1.5">${escapeHtml(mail.intro)}</p><p style="margin:0 0 24px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#1449d6;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600">${escapeHtml(label)}</a></p><p style="margin:0;font-size:13px;line-height:1.5;color:#5b6660">${escapeHtml(mail.outro)}</p></div></body></html>`,
   };
 }
 

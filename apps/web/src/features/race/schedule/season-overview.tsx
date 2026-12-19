@@ -1,9 +1,8 @@
 import { Alert, List, Stack, Text, Title } from "@mantine/core";
 import { type ScheduleEntry, type SeasonSummary, TIGHT_GAP_DAYS } from "@runify/validation";
 import dayjs from "dayjs";
-import { daysLabel, formatMoney } from "@/lib/format";
-
-const FLARE_TEXT = "light-dark(var(--mantine-color-flare-8), var(--mantine-color-flare-4))";
+import { formatMoney } from "@/lib/format";
+import classes from "./season.module.css";
 
 interface Props {
   summary: SeasonSummary;
@@ -16,26 +15,28 @@ export function SeasonOverview({ summary, entries }: Props) {
     const entry = byId.get(id);
     return entry ? `${entry.edition.title} (${entry.row.name})` : "a race";
   };
-  const { next, clashes, deadlines, fees } = summary;
+  const { next, clashes, deadlines } = summary;
   const nextEntry = next ? byId.get(next.entryId) : undefined;
 
   return (
     <Stack gap="md">
       {next && (
-        <Stack gap={2} component="section" aria-labelledby="next-race">
-          <Title order={2} size="h4" id="next-race">
-            Next race
-          </Title>
-          <Text fw={700} fz="lg" style={{ overflowWrap: "anywhere" }}>
-            {nextEntry ? `${nextEntry.edition.title}, ${nextEntry.row.name}` : next.title}
-          </Text>
-          <Text>
-            <Text span fw={700} c={FLARE_TEXT}>
-              {daysLabel(next.daysUntil)}
-            </Text>
-            {`, ${dayjs(next.date).format("ddd D MMM YYYY")}`}
-          </Text>
-        </Stack>
+        <section className={classes.next} aria-label="Next race">
+          <div className={classes.days}>
+            {next.daysUntil}
+            <span className={classes.daysUnit}>{next.daysUntil === 1 ? "day" : "days"}</span>
+          </div>
+          <div>
+            <Title order={2} className={classes.nextTitle}>
+              {nextEntry ? nextEntry.edition.title : next.title}
+            </Title>
+            <p className={classes.nextMeta}>
+              {[nextEntry?.row.name, dayjs(next.date).format("ddd D MMM YYYY")]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+        </section>
       )}
 
       {(clashes.length > 0 || deadlines.length > 0) && (
@@ -56,19 +57,22 @@ export function SeasonOverview({ summary, entries }: Props) {
           </List>
         </Alert>
       )}
+    </Stack>
+  );
+}
 
-      {fees.length > 0 && (
-        <Stack gap={2} component="section" aria-labelledby="fees">
-          <Title order={2} size="h4" id="fees">
-            Estimated entry fees
-          </Title>
-          <Text>{fees.map((fee) => formatMoney(fee.total, fee.currency)).join(" and ")}</Text>
-          <Text size="sm" c="dimmed">
-            An estimate from the lowest listed fee for races you plan, have entered or have run.
-            Actual fees may differ.
-          </Text>
-        </Stack>
-      )}
+export function SeasonFees({ fees }: Pick<SeasonSummary, "fees">) {
+  if (fees.length === 0) return null;
+  return (
+    <Stack gap={2} component="section" aria-labelledby="fees">
+      <Title order={2} size="h3" id="fees">
+        Estimated entry fees
+      </Title>
+      <Text>{fees.map((fee) => formatMoney(fee.total, fee.currency)).join(" and ")}</Text>
+      <Text size="sm" c="dimmed">
+        An estimate from the lowest listed fee for races you plan, have entered or have run. Actual
+        fees may differ.
+      </Text>
     </Stack>
   );
 }

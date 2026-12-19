@@ -141,7 +141,8 @@ async function journey() {
       async () => {
         await runner.goto("/races?sport=triathlon");
         await runner.getByRole("link", { name: RACE }).click();
-        await see(runner, "Swim 750 m · Bike 20 km · Run 5 km");
+        for (const leg of ["Swim 750 m", "Bike 20 km", "Run 5 km"])
+          await runner.getByRole("listitem").filter({ hasText: leg }).first().waitFor();
         await button(runner, /Add .* to my season/).click();
         await runner.getByRole("link", { name: "View my season" }).click();
         await runner.getByRole("heading", { level: 1, name: "My season" }).waitFor();

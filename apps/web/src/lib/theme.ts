@@ -1,17 +1,17 @@
-import { createTheme, type MantineColorsTuple } from "@mantine/core";
+import { Button, createTheme, type MantineColorsTuple, SegmentedControl } from "@mantine/core";
 
-/** Pine: the one brand colour. */
-const pine: MantineColorsTuple = [
-  "#eaf6f1",
-  "#d3eae1",
-  "#a6d5c3",
-  "#75bfa3",
-  "#4dac88",
-  "#34a077",
-  "#249a6e",
-  "#13865d",
-  "#0b6b4f",
-  "#00563c",
+/** Course: the blue line painted on a marathon road. Primary actions and current selection. */
+const course: MantineColorsTuple = [
+  "#eaf1ff",
+  "#d3e0ff",
+  "#a5beff",
+  "#759aff",
+  "#4d7cfb",
+  "#3468f5",
+  "#2259ee",
+  "#1449d6",
+  "#0c3fbd",
+  "#0733a0",
 ];
 /** Flare: reserved for time pressure and change (countdowns, closing dates, clashes). */
 const flare: MantineColorsTuple = [
@@ -26,14 +26,44 @@ const flare: MantineColorsTuple = [
   "#c34600",
   "#aa3a00",
 ];
+/** Road greys for dark mode: text at 0, page at 8. */
+const dark: MantineColorsTuple = [
+  "#d5dbe5",
+  "#b3bccb",
+  "#96a1b3",
+  "#5d687b",
+  "#364152",
+  "#2a3342",
+  "#181e27",
+  "#131820",
+  "#0f1319",
+  "#0a0d12",
+];
 
 export const theme = createTheme({
-  primaryColor: "pine",
-  primaryShade: { light: 8, dark: 6 },
-  colors: { pine, flare },
-  fontFamily: "'Archivo Variable', system-ui, sans-serif",
-  headings: { fontFamily: "'Archivo Variable', system-ui, sans-serif", fontWeight: "750" },
+  primaryColor: "course",
+  primaryShade: { light: 7, dark: 6 },
+  colors: { course, flare, dark },
+  fontFamily: "'Sofia Sans Variable', system-ui, sans-serif",
+  headings: {
+    fontFamily: "'Sofia Sans Condensed Variable', 'Sofia Sans Variable', system-ui, sans-serif",
+    fontWeight: "800",
+    sizes: {
+      h1: { fontSize: "2.5rem", lineHeight: "1.05" },
+      h2: { fontSize: "2rem", lineHeight: "1.1" },
+      h3: { fontSize: "1.5rem", lineHeight: "1.15" },
+      h4: { fontSize: "1.25rem", lineHeight: "1.2" },
+    },
+  },
+  fontSizes: { xs: "0.8125rem", sm: "0.9375rem", md: "1rem", lg: "1.125rem", xl: "1.25rem" },
   defaultRadius: "md",
   cursorType: "pointer",
   respectReducedMotion: true,
+  components: {
+    Button: Button.extend({ styles: { label: { fontWeight: 700 } } }),
+    SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: "md" } }),
+  },
 });
+
+/** Orange text that stays readable on both grounds. */
+export const FLARE_TEXT = "light-dark(var(--mantine-color-flare-8), var(--mantine-color-flare-4))";

@@ -30,7 +30,7 @@ function Item({ item }: { item: Suggestion }) {
         </Text>
         <Badge
           variant={item.workflowStatus === "accepted" ? "filled" : "light"}
-          color={item.workflowStatus === "accepted" ? "pine" : "gray"}
+          color={item.workflowStatus === "accepted" ? "course" : "gray"}
           tt="none"
           style={{ flexShrink: 0 }}
         >

@@ -1,37 +1,32 @@
-/* The bib: a start-number shaped date, the one recurring motif. */
-.bib {
-  width: 64px;
+/* A course marker: weekday, day, month, in road-sign lettering. */
+.mark {
+  width: 56px;
   flex: none;
   text-align: center;
-  border: 1px solid light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3));
-  border-radius: var(--mantine-radius-md);
-  background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
-  overflow: hidden;
+  font-family: var(--display);
+  line-height: 1;
 }
-.month {
-  background: var(--mantine-color-pine-filled);
-  color: var(--mantine-color-white);
-  font-size: 12px;
+.small {
+  display: block;
+  font-size: 15px;
   font-weight: 650;
-  line-height: 20px;
-}
-.day {
-  font-size: 28px;
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 36px;
-  font-variant-numeric: tabular-nums;
-}
-.year {
-  font-size: 11px;
-  line-height: 16px;
-  padding-bottom: 2px;
   color: var(--mantine-color-dimmed);
 }
-.off .month {
-  background: var(--mantine-color-gray-filled);
+.day {
+  display: block;
+  font-size: 42px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  padding: 2px 0 3px;
+}
+.tba {
+  display: block;
+  font-size: 26px;
+  font-weight: 850;
+  padding: 8px 0;
 }
 .off .day {
   color: var(--mantine-color-dimmed);
   text-decoration: line-through;
+  text-decoration-thickness: 3px;
 }

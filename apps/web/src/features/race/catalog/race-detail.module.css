@@ -1,0 +1,43 @@
+/* The road surface of a race page: course blue, edge to edge on a phone. */
+.hero {
+  background: var(--mantine-color-course-7);
+  color: #fff;
+  padding: 28px 24px 26px;
+  border-radius: 12px;
+}
+.hero p {
+  margin: 0;
+}
+.date {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.title {
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  line-height: 0.98;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  padding: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.place {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.meta {
+  color: #d3e0ff;
+}
+.fact {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@media (max-width: 48em) {
+  .hero {
+    margin-inline: calc(var(--mantine-spacing-md) * -1);
+    border-radius: 0;
+  }
+}

@@ -9,7 +9,8 @@ import { api, unwrap } from "@/lib/api";
 import { CalendarFeedPanel } from "./calendar-feed";
 import { EntryRow } from "./entry-row";
 import { entriesKey, summaryKey } from "./keys";
-import { SeasonOverview } from "./season-overview";
+import classes from "./season.module.css";
+import { SeasonFees, SeasonOverview } from "./season-overview";
 
 const UNDATED = "Date to be announced";
 
@@ -43,9 +44,7 @@ export function SeasonPage() {
 
   return (
     <Stack gap="lg" maw={860} mx="auto">
-      <Title order={1} size="h2">
-        My season
-      </Title>
+      <Title order={1}>My season</Title>
 
       {active && summary.data && entries && (
         <SeasonOverview summary={summary.data} entries={entries} />
@@ -88,23 +87,27 @@ export function SeasonPage() {
         )
       ) : (
         <Stack gap="lg" style={{ opacity: list.isPlaceholderData ? 0.6 : 1 }}>
-          {groupByMonth(entries).map(([month, group]) => (
-            <Stack key={month} gap={0} component="section" aria-label={month}>
-              <Title order={2} size="h4" pb={4}>
-                {month}
-              </Title>
-              <Stack component="ul" gap={0} p={0} m={0} style={{ listStyle: "none" }}>
-                {group.map((entry) => (
-                  <li
-                    key={entry.id}
-                    style={{ borderTop: "1px solid var(--mantine-color-default-border)" }}
-                  >
-                    <EntryRow entry={entry} closesInDays={closing.get(entry.id) ?? null} />
-                  </li>
-                ))}
-              </Stack>
-            </Stack>
-          ))}
+          <div className={classes.course}>
+            {groupByMonth(entries).map(([month, group]) => (
+              <section key={month} aria-label={month}>
+                <Title order={2} size="h3" className={classes.month}>
+                  {month}
+                </Title>
+                <ul className={classes.list}>
+                  {group.map((entry) => (
+                    <li
+                      key={entry.id}
+                      className={classes.entry}
+                      data-main={entry.priority === "A" || undefined}
+                      data-off={entry.edition.eventStatus !== "scheduled" || undefined}
+                    >
+                      <EntryRow entry={entry} closesInDays={closing.get(entry.id) ?? null} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
           {active && (
             <Text size="sm" c="dimmed">
               Archived races leave your calendar feed and warnings. Delete is available from the
@@ -113,6 +116,8 @@ export function SeasonPage() {
           )}
         </Stack>
       )}
+
+      {active && summary.data && <SeasonFees fees={summary.data.fees} />}
 
       <CalendarFeedPanel />
     </Stack>

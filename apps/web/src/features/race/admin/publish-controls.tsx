@@ -5,7 +5,7 @@ import { PUBLISH_LABELS } from "@/lib/format";
 
 const BADGE_COLOR: Record<PublishStatus, string> = {
   draft: "gray",
-  published: "pine",
+  published: "course",
   unpublished: "gray",
 };
 

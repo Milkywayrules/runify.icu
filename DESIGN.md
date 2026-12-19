@@ -8,7 +8,7 @@ Big marathons paint a blue line on the road: the shortest legal way to the finis
 
 | Token | Use |
 | --- | --- |
-| `course` (blue) | The line, primary actions, current selection. Shade 7 light, 5 dark |
+| `course` (blue) | The line, primary actions, current selection. Shade 7 light, 4 dark |
 | `flare` (orange) | Time pressure and change only: countdown under 30 days, closing dates, clashes |
 | `red` | Cancelled, destructive |
 | Ground | Cool road grey `#f3f5f8`, surfaces white; dark `#0f1319`, surfaces `#181e27` |

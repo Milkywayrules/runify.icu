@@ -144,7 +144,7 @@ export function EditionListPage() {
                 </Text>
                 <Group gap={6}>
                   <Badge
-                    color={edition.publishStatus === "published" ? "pine" : "gray"}
+                    color={edition.publishStatus === "published" ? "course" : "gray"}
                     variant={edition.publishStatus === "published" ? "filled" : "light"}
                     tt="none"
                   >

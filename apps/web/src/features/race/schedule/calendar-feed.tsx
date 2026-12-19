@@ -25,7 +25,7 @@ export function CalendarFeedPanel() {
   });
   const done = (message: string) => (next: CalendarFeed) => {
     queryClient.setQueryData(feedKey, next);
-    notifications.show({ message, color: "pine" });
+    notifications.show({ message, color: "course" });
   };
   const failed = (error: Error) => notifications.show({ message: error.message, color: "red" });
   const create = useMutation({
@@ -50,7 +50,7 @@ export function CalendarFeedPanel() {
 
   return (
     <Stack gap="xs" component="section" aria-labelledby="feed-title">
-      <Title order={2} size="h4" id="feed-title">
+      <Title order={2} size="h3" id="feed-title">
         Calendar feed
       </Title>
       {feed.error && !feed.data ? (

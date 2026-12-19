@@ -8,8 +8,6 @@ interface Window {
   eventStatus: EventStatus;
 }
 
-export const FLARE_TEXT = "light-dark(var(--mantine-color-flare-8), var(--mantine-color-flare-4))";
-
 const show = (date: string) => dayjs(date).format("D MMM YYYY");
 
 /** One plain sentence about registration, and whether it is time pressure. */
