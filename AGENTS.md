@@ -39,7 +39,8 @@ Use for company stack, portfolio, and preferences — not for BMad wiring (skill
 
 1. [Spec kernel](_bmad-output/initiative-runify-icu/spec-runify-icu/spec-runify-icu.md) and its companions: the build contract.
 2. [Architecture spine](_bmad-output/initiative-runify-icu/architecture-runify-icu/architecture-runify-icu.md) (`AD-*`) and [namespaces](_bmad-output/initiative-runify-icu/architecture-runify-icu/namespaces.md).
-3. [Ticket tree](_bmad-output/initiative-runify-icu/tickets.toml): what is built and what is next.
+3. [Shared language](_bmad-output/initiative-runify-icu/spec-runify-icu/glossary.md): use these terms with the PO and in UI copy.
+4. [Ticket tree](_bmad-output/initiative-runify-icu/tickets.toml): what is built and what is next.
 
 When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, one testable criterion per bullet. Do not rely on chat history.
 

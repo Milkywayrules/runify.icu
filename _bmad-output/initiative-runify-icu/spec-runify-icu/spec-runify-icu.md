@@ -70,6 +70,14 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **intent:** The hub reads as a **season**, not a list: what is next, what clashes, what closes soon, what it costs.
   - **success:** The hub shows a countdown to the next race, entries grouped by month, an A/B/C priority per entry, a warning when two active races are on overlapping or near dates, upcoming registration deadlines, and an entry-fee total per currency.
 
+- **CAP-12**
+  - **intent:** Runners know where and when to collect their race pack and what the entry fee includes.
+  - **success:** A race admin enters collection dates, venue and details per edition and benefits per category; the public race page shows them; a change alerts everyone with an active save.
+
+- **CAP-13**
+  - **intent:** Runners are reminded as race day approaches, in a tone that fits the moment.
+  - **success:** An active `planned` or `registered` entry for a scheduled, published race produces one inbox reminder at 30 (motivate), 14 (keep momentum), 7 (calm and focus) and 3 days (race pack, gear, transport), counted in Asia/Jakarta, never twice for the same date.
+
 ## Constraints
 
 - **Stack and client contract** are fixed in [`stack.md`](stack.md) and architecture **AD-1**, **AD-7** — Pages Router web, Elysia API, Eden Treaty, Zod-only shared validation, Drizzle + PostgreSQL, better-auth, Bun for API/notification services, Node for Next production.
@@ -96,7 +104,7 @@ A runner adds at least one **catalog category row** to their private schedule, r
 ## Assumptions
 
 - In-app is the only v1 channel for **change notices**; **auth email** is separate and required (CAP-2).
-- **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions, confirmed by the PO on 2026-12-19.
+- **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions, confirmed by the PO on 2026-12-19. **CAP-12** and **CAP-13** were requested by the PO the same day.
 - UI copy is English (PO, 2026-12-19); fees default to IDR; default timezone is Asia/Jakarta.
 
 ## Open Questions

@@ -4,6 +4,8 @@ A season planner for people who enter a lot of races. Find races in a curated ca
 
 v1 has no Strava/Garmin sync, public profiles, groups, share cards or checkout. See the [spec](./_bmad-output/initiative-runify-icu/spec-runify-icu/spec-runify-icu.md).
 
+New here? Read the [shared language](./_bmad-output/initiative-runify-icu/spec-runify-icu/glossary.md): every term, status and flow, with diagrams.
+
 ## Run it locally
 
 Needs [Bun](https://bun.sh) 1.3+ and Docker.
