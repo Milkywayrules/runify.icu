@@ -1,6 +1,6 @@
 import {
   type CategoryRow,
-  CategoryRowFields,
+  CreateCategoryRow,
   categoryRowProblems,
   type Leg,
   type RaceLink,
@@ -32,7 +32,7 @@ export interface CategoryValues {
   benefits: string[];
   links: RaceLink[];
 }
-export type CategoryPayload = z.input<typeof CategoryRowFields>;
+export type CategoryPayload = z.input<typeof CreateCategoryRow>;
 
 /** Contract field names to the form's names. */
 export const CATEGORY_FIELD_NAMES = {
@@ -131,7 +131,7 @@ export function categoryPayload(
 
 export function validateCategory(v: CategoryValues, sport: Sport): Record<string, string> {
   const { payload, errors } = categoryPayload(v, sport);
-  const parsed = CategoryRowFields.safeParse(payload);
+  const parsed = CreateCategoryRow.safeParse(payload);
   const problems = categoryRowProblems({
     feeMin: payload.feeMin ?? null,
     feeMax: payload.feeMax ?? null,

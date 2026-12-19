@@ -69,10 +69,68 @@ export const RaceReminder = envelope(
   }),
 );
 
+export const REGISTRATION_MOMENTS = ["opens_tomorrow", "opens_today", "closes_soon"] as const;
+export const RegistrationAlert = envelope(
+  "schedule.registration.alert",
+  z.object({
+    editionId: z.uuid(),
+    editionTitle: z.string(),
+    editionSlug: z.string(),
+    /** Null when the race has one registration window and no named phases. */
+    phaseName: z.string().nullable(),
+    moment: z.enum(REGISTRATION_MOMENTS),
+    /** The day it opens or closes. */
+    date: z.iso.date(),
+  }),
+);
+
+export const NoticePosted = envelope(
+  "catalog.notice.posted",
+  z.object({
+    noticeId: z.uuid(),
+    editionId: z.uuid(),
+    editionTitle: z.string(),
+    editionSlug: z.string(),
+    text: z.string(),
+  }),
+);
+
+export const AFTER_RACE_STEPS = ["ask", "remind", "deleted"] as const;
+/** What a runner may still want to add once the race is over. */
+export const AFTER_RACE_MISSING = ["finish_time", "certificate", "photos", "medal"] as const;
+export const AfterRace = envelope(
+  "schedule.race.after",
+  z.object({
+    entryId: z.uuid(),
+    editionTitle: z.string(),
+    step: z.enum(AFTER_RACE_STEPS),
+    missing: z.array(z.enum(AFTER_RACE_MISSING)),
+    /** Race papers that will be deleted, or were. */
+    fileCount: z.number().int().min(0),
+    /** Null when nothing will be deleted. */
+    deletesOn: z.iso.date().nullable(),
+  }),
+);
+
+export const ReportClosed = envelope(
+  "race.report.closed",
+  z.object({
+    reportId: z.uuid(),
+    editionTitle: z.string(),
+    editionSlug: z.string().nullable(),
+    outcome: z.enum(["fixed", "not_a_mistake"]),
+    note: z.string().nullable(),
+  }),
+);
+
 export const DomainEvent = z.discriminatedUnion("type", [
   CategoryRowUpdated,
   EventEditionUpdated,
   RaceReminder,
+  RegistrationAlert,
+  NoticePosted,
+  AfterRace,
+  ReportClosed,
   SuggestionReviewed,
 ]);
 export type DomainEvent = z.infer<typeof DomainEvent>;

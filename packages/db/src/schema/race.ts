@@ -1,16 +1,23 @@
 import {
+  type Banner,
   EVENT_STATUSES,
+  FILE_KINDS,
   HUB_VISIBILITIES,
   type Leg,
+  type Phase,
   PRIORITIES,
   PUBLISH_STATUSES,
   RACE_PACK_PROXIES,
+  RACE_PHOTO_KINDS,
   type RaceLink,
+  REPORT_STATUSES,
   RUNNER_STATUSES,
   SPORTS,
   WORKFLOW_STATUSES,
 } from "@runify/validation";
+import { sql } from "drizzle-orm";
 import {
+  boolean,
   date,
   index,
   integer,
@@ -31,6 +38,9 @@ export const racePackProxy = pgEnum("race_pack_proxy", RACE_PACK_PROXIES);
 export const workflowStatus = pgEnum("workflow_status", WORKFLOW_STATUSES);
 export const hubVisibility = pgEnum("hub_visibility", HUB_VISIBILITIES);
 export const runnerStatus = pgEnum("runner_status", RUNNER_STATUSES);
+export const reportStatus = pgEnum("report_status", REPORT_STATUSES);
+export const fileKind = pgEnum("file_kind", FILE_KINDS);
+export const racePhotoKind = pgEnum("race_photo_kind", RACE_PHOTO_KINDS);
 export const racePriority = pgEnum("race_priority", PRIORITIES);
 
 export const eventEdition = pgTable(
@@ -42,6 +52,7 @@ export const eventEdition = pgTable(
     sport: sport("sport").notNull(),
     startDate: date("start_date"),
     endDate: date("end_date"),
+    expectedMonth: text("expected_month"),
     timezone: text("timezone").notNull().default("Asia/Jakarta"),
     venue: text("venue"),
     city: text("city"),
@@ -56,7 +67,13 @@ export const eventEdition = pgTable(
     racePackVenue: text("race_pack_venue"),
     racePackProxy: racePackProxy("race_pack_proxy"),
     racePackInfo: text("race_pack_info"),
+    phases: jsonb("phases").$type<Phase[]>().notNull().default([]),
+    banner: jsonb("banner").$type<Banner>(),
+    mapEmbedUrl: text("map_embed_url"),
     links: jsonb("links").$type<RaceLink[]>().notNull().default([]),
+    sourceUrl: text("source_url"),
+    checkedAt: timestamptz("checked_at"),
+    checkedBy: uuid("checked_by"),
     eventStatus: eventStatus("event_status").notNull().default("scheduled"),
     publishStatus: publishStatus("publish_status").notNull().default("draft"),
     ...softDelete,
@@ -81,6 +98,8 @@ export const categoryRow = pgTable(
     startTime: text("start_time"),
     cutoffMinutes: integer("cutoff_minutes"),
     description: text("description"),
+    racePackStartsOn: date("race_pack_starts_on"),
+    racePackEndsOn: date("race_pack_ends_on"),
     benefits: jsonb("benefits").$type<string[]>().notNull().default([]),
     links: jsonb("links").$type<RaceLink[]>().notNull().default([]),
     publishStatus: publishStatus("publish_status").notNull().default("draft"),
@@ -103,6 +122,11 @@ export const scheduleEntry = pgTable(
     runnerStatus: runnerStatus("runner_status").notNull().default("planned"),
     priority: racePriority("priority"),
     notes: text("notes"),
+    finishSeconds: integer("finish_seconds"),
+    story: text("story"),
+    resultsUrl: text("results_url"),
+    photosUrl: text("photos_url"),
+    keepFiles: boolean("keep_files").notNull().default(false),
     hubVisibility: hubVisibility("hub_visibility").notNull().default("active"),
     ...audit,
   },
@@ -130,6 +154,128 @@ export const raceReminder = pgTable(
     uniqueIndex("race_reminder_uq").on(t.userId, t.editionId, t.stage, t.startDate),
     index("race_reminder_edition_idx").on(t.editionId),
   ],
+);
+
+/** One row per registration alert sent, like `race_reminder`. `phase_key` is the phase id or "all". */
+export const registrationAlert = pgTable(
+  "registration_alert",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    editionId: uuid("edition_id")
+      .notNull()
+      .references(() => eventEdition.id),
+    phaseKey: text("phase_key").notNull(),
+    moment: text("moment").notNull(),
+    date: date("date").notNull(),
+    createdAt: timestamptz("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("registration_alert_uq").on(t.userId, t.editionId, t.phaseKey, t.moment, t.date),
+    index("registration_alert_edition_idx").on(t.editionId),
+  ],
+);
+
+/** What runify already did for an entry after its race: ask, remind, delete. */
+export const afterRaceStep = pgTable(
+  "after_race_step",
+  {
+    entryId: uuid("entry_id")
+      .notNull()
+      .references(() => scheduleEntry.id, { onDelete: "cascade" }),
+    step: text("step", { enum: ["ask", "remind", "deleted"] }).notNull(),
+    /** Jakarta calendar date on which it was done. */
+    doneOn: date("done_on").notNull(),
+    createdAt: timestamptz("created_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("after_race_step_uq").on(t.entryId, t.step)],
+);
+
+export const entryFile = pgTable(
+  "entry_file",
+  {
+    id: id(),
+    entryId: uuid("entry_id")
+      .notNull()
+      .references(() => scheduleEntry.id),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: fileKind("kind").notNull(),
+    name: text("name").notNull(),
+    contentType: text("content_type").notNull(),
+    size: integer("size").notNull(),
+    storageKey: text("storage_key").notNull(),
+    ...audit,
+  },
+  (t) => [index("entry_file_entry_idx").on(t.entryId), index("entry_file_user_idx").on(t.userId)],
+);
+
+export const racePhoto = pgTable(
+  "race_photo",
+  {
+    id: id(),
+    editionId: uuid("edition_id")
+      .notNull()
+      .references(() => eventEdition.id),
+    kind: racePhotoKind("kind").notNull(),
+    source: text("source").notNull(),
+    contentType: text("content_type").notNull(),
+    size: integer("size").notNull(),
+    storageKey: text("storage_key").notNull(),
+    ...audit,
+  },
+  (t) => [
+    index("race_photo_edition_idx").on(t.editionId),
+    uniqueIndex("race_photo_picture_uq").on(t.editionId).where(sql`${t.kind} = 'picture'`),
+  ],
+);
+
+/**
+ * Files to remove from storage once `due_at` has passed. A key waits here before its upload starts
+ * and leaves when its row is saved, so a crash can never leave a file nobody knows about.
+ */
+export const storageCleanup = pgTable(
+  "storage_cleanup",
+  {
+    storageKey: text("storage_key").primaryKey(),
+    dueAt: timestamptz("due_at").notNull(),
+    createdAt: timestamptz("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("storage_cleanup_due_idx").on(t.dueAt)],
+);
+
+export const raceNotice = pgTable(
+  "race_notice",
+  {
+    id: id(),
+    editionId: uuid("edition_id")
+      .notNull()
+      .references(() => eventEdition.id),
+    text: text("text").notNull(),
+    ...softDelete,
+    ...audit,
+  },
+  (t) => [index("race_notice_edition_idx").on(t.editionId, t.createdAt)],
+);
+
+export const raceReport = pgTable(
+  "race_report",
+  {
+    id: id(),
+    editionId: uuid("edition_id")
+      .notNull()
+      .references(() => eventEdition.id),
+    reportedBy: uuid("reported_by")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    text: text("text").notNull(),
+    status: reportStatus("status").notNull().default("open"),
+    note: text("note"),
+    ...audit,
+  },
+  (t) => [index("race_report_queue_idx").on(t.status, t.createdAt)],
 );
 
 export const calendarFeed = pgTable("calendar_feed", {

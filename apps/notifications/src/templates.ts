@@ -2,6 +2,7 @@ import { type DomainEvent, EVENT_STATUS_FIELD, type FieldChange } from "@runify/
 
 type Reminder = Extract<DomainEvent, { type: "schedule.race.reminder" }>["payload"];
 type ReminderStage = Reminder["stage"];
+type AfterRace = Extract<DomainEvent, { type: "schedule.race.after" }>["payload"];
 type RacePack = Reminder["racePack"];
 
 export interface Rendered {
@@ -61,6 +62,31 @@ const reminderLines = (stage: ReminderStage, pack: RacePack | null): string[] =>
   }
 };
 
+const MISSING: Record<AfterRace["missing"][number], string> = {
+  finish_time: "your finish time",
+  certificate: "your certificate",
+  photos: "your photos",
+  medal: "your medal",
+};
+const list = (words: string[]) =>
+  words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : (words[0] ?? "");
+const papers = (count: number) => (count === 1 ? "1 race paper" : `${count} race papers`);
+
+function afterRaceLines({ step, missing, fileCount, deletesOn }: AfterRace): string[] {
+  if (step === "deleted")
+    return [`We deleted ${papers(fileCount)}, as we told you. Your memories stay with you.`];
+  return [
+    ...(missing.length > 0
+      ? [`Add ${list(missing.map((m) => MISSING[m]))} while it is fresh.`]
+      : []),
+    ...(fileCount > 0 && deletesOn
+      ? [
+          `We will delete ${papers(fileCount)} on ${shortDate(deletesOn)}. Want to keep them? Choose "Keep my files" on the race.`,
+        ]
+      : []),
+  ];
+}
+
 /** Pure: the same event always renders the same message. */
 export function render(event: DomainEvent): Rendered {
   switch (event.type) {
@@ -87,6 +113,48 @@ export function render(event: DomainEvent): Rendered {
           daysUntil === 1 ? `1 day to ${editionTitle}` : `${daysUntil} days to ${editionTitle}`,
         lines: reminderLines(stage, racePack),
         href: HUB,
+      };
+    }
+    case "schedule.registration.alert": {
+      const { editionTitle, editionSlug, phaseName, moment, date } = event.payload;
+      const what = phaseName ? `${phaseName} for ${editionTitle}` : `${editionTitle} registration`;
+      const when = {
+        opens_tomorrow: "opens tomorrow",
+        opens_today: "opens today",
+        closes_soon: "closes soon",
+      };
+      return {
+        title: `${what} ${when[moment]}`,
+        lines: [
+          moment === "closes_soon"
+            ? `The last day is ${shortDate(date)}.`
+            : `It opens on ${shortDate(date)}. Check the exact hour with the organizer.`,
+        ],
+        href: `/races/${editionSlug}`,
+      };
+    }
+    case "catalog.notice.posted": {
+      const { editionTitle, editionSlug, text } = event.payload;
+      return { title: `News about ${editionTitle}`, lines: [text], href: `/races/${editionSlug}` };
+    }
+    case "schedule.race.after": {
+      const { editionTitle, entryId, step } = event.payload;
+      const title = {
+        ask: `How was ${editionTitle}?`,
+        remind: `Your ${editionTitle} memories`,
+        deleted: `${editionTitle}: race papers deleted`,
+      }[step];
+      return { title, lines: afterRaceLines(event.payload), href: `${HUB}?race=${entryId}` };
+    }
+    case "race.report.closed": {
+      const { editionTitle, editionSlug, outcome, note } = event.payload;
+      return {
+        title:
+          outcome === "fixed"
+            ? `Fixed: ${editionTitle}. Thank you for telling us`
+            : `We checked ${editionTitle} and kept it as it is`,
+        lines: note ? [note] : [],
+        href: editionSlug ? `/races/${editionSlug}` : null,
       };
     }
     case "race.suggestion.reviewed": {

@@ -29,7 +29,7 @@ System or migration actors **MAY** use a documented sentinel id for bootstrap ro
 
 ## Audit trail (CAP-14)
 
-`audit_trail`, append-only, owned by the history module: `id`, `at`, `actor_id`, `source` (`app`, `import`, `system`), `action` (`created`, `updated`, `published`, `unpublished`, `deleted`, `reviewed`), `entity_type` (`event_edition`, `category_row`, `race_suggestion`, `user_role`, `platform_setting`), `entity_id`, `parent_id` (the race a category belongs to), `changes` as `{field: {before, after}}` with the stored values. A trigger refuses update and delete. Audit columns stay out of `changes`. Runner data (entries, notes, times) is never recorded here.
+`audit_trail`, append-only, owned by the history module: `id`, `at`, `actor_id`, `source` (`app`, `import`, `system`), `action` (`created`, `updated`, `published`, `unpublished`, `deleted`, `reviewed`), `entity_type` (`event_edition`, `category_row`, `race_photo`, `race_notice`, `race_report`, `race_suggestion`, `user_role`, `platform_setting`), `entity_id`, `parent_id` (the race a category belongs to), `changes` as `{field: {before, after}}` with the stored values. A trigger refuses update and delete. Audit columns stay out of `changes`. Runner data (entries, notes, times) is never recorded here.
 
 ## Orthogonal status dimensions (v1)
 

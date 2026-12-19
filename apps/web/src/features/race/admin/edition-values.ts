@@ -1,6 +1,6 @@
 import {
+  CreateEdition,
   type Edition,
-  EditionFields,
   type EventStatus,
   editionProblems,
   type RaceLink,
@@ -33,7 +33,7 @@ export interface EditionValues {
   links: RaceLink[];
 }
 
-export type EditionPayload = z.input<typeof EditionFields>;
+export type EditionPayload = z.input<typeof CreateEdition>;
 
 export const emptyEdition: EditionValues = {
   title: "",
@@ -108,7 +108,7 @@ export const editionPayload = (v: EditionValues): EditionPayload => ({
 
 export function validateEdition(values: EditionValues): Record<string, string> {
   const payload = editionPayload(values);
-  const parsed = EditionFields.safeParse(payload);
+  const parsed = CreateEdition.safeParse(payload);
   const problems = editionProblems({
     startDate: payload.startDate ?? null,
     endDate: payload.endDate ?? null,

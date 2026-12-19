@@ -1,5 +1,6 @@
 import { type Executor, eventEdition } from "@runify/db";
 import type { Sport } from "@runify/validation";
+import { recordAudit } from "../../history";
 import { uniqueSlug } from "./slug";
 
 /** A draft edition carrying one official link, as made from an accepted suggestion. */
@@ -19,7 +20,14 @@ export async function createDraftEdition(
       createdBy: actorId,
       updatedBy: actorId,
     })
-    .returning({ id: eventEdition.id, slug: eventEdition.slug });
+    .returning();
   if (!created) throw new Error("draft edition was not created");
-  return created;
+  await recordAudit(tx, {
+    actorId,
+    action: "created",
+    entityType: "event_edition",
+    entityId: created.id,
+    after: created,
+  });
+  return { id: created.id, slug: created.slug };
 }

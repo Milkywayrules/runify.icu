@@ -1,6 +1,7 @@
 import { account, type Database, SYSTEM_ACTOR_ID, session, user, userRole } from "@runify/db";
 import { ROLES } from "@runify/validation";
 import { eq, sql } from "drizzle-orm";
+import { recordAudit } from "../history";
 import { grantRoles } from "./rbac/roles";
 
 /**
@@ -30,6 +31,14 @@ export async function bootstrapSuperAdmin(db: Database, rawEmail: string) {
     }
     if (!id) throw new Error("bootstrap user was not created");
     await grantRoles(tx, id, ROLES, SYSTEM_ACTOR_ID);
+    await recordAudit(tx, {
+      actorId: SYSTEM_ACTOR_ID,
+      source: "system",
+      action: "updated",
+      entityType: "user_role",
+      entityId: id,
+      after: { roles: ROLES },
+    });
     return "created" as const;
   });
 }

@@ -13,6 +13,7 @@ import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { z } from "zod";
 import { AppError, notFound } from "../../../lib/errors";
 import { readSettings } from "../../../lib/settings";
+import { recordAudit } from "../../history";
 import { createDraftEdition } from "../catalog/public";
 
 export const MAX_OPEN_SUGGESTIONS = 10;
@@ -137,13 +138,33 @@ async function lockForReview(tx: Tx, id: string, from: readonly Suggestion["work
   return found;
 }
 
+/** Moves a locked suggestion on and records who did it. */
+async function move(
+  tx: Tx,
+  actorId: string,
+  found: typeof raceSuggestion.$inferSelect,
+  change: Partial<
+    Pick<typeof raceSuggestion.$inferSelect, "workflowStatus" | "reviewNote" | "editionId">
+  >,
+) {
+  await tx
+    .update(raceSuggestion)
+    .set({ ...change, updatedBy: actorId })
+    .where(eq(raceSuggestion.id, found.id));
+  await recordAudit(tx, {
+    actorId,
+    action: "reviewed",
+    entityType: "race_suggestion",
+    entityId: found.id,
+    before: found,
+    after: { ...found, ...change },
+  });
+}
+
 export function startReview(db: Database, actorId: string, id: string) {
   return db.transaction(async (tx) => {
-    await lockForReview(tx, id, ["submitted"]);
-    await tx
-      .update(raceSuggestion)
-      .set({ workflowStatus: "in_review", updatedBy: actorId })
-      .where(eq(raceSuggestion.id, id));
+    const found = await lockForReview(tx, id, ["submitted"]);
+    await move(tx, actorId, found, { workflowStatus: "in_review" });
     return adminView(tx, id);
   });
 }
@@ -175,15 +196,11 @@ export function acceptSuggestion(
         })
       ).id;
     }
-    await tx
-      .update(raceSuggestion)
-      .set({
-        workflowStatus: "accepted",
-        reviewNote: input.reviewNote,
-        editionId,
-        updatedBy: actorId,
-      })
-      .where(eq(raceSuggestion.id, id));
+    await move(tx, actorId, found, {
+      workflowStatus: "accepted",
+      reviewNote: input.reviewNote,
+      editionId,
+    });
     return announce(tx, actorId, id, "accepted");
   });
 }
@@ -195,11 +212,8 @@ export function rejectSuggestion(
   input: z.output<typeof RejectSuggestion>,
 ) {
   return db.transaction(async (tx) => {
-    await lockForReview(tx, id, OPEN);
-    await tx
-      .update(raceSuggestion)
-      .set({ workflowStatus: "rejected", reviewNote: input.reviewNote, updatedBy: actorId })
-      .where(eq(raceSuggestion.id, id));
+    const found = await lockForReview(tx, id, OPEN);
+    await move(tx, actorId, found, { workflowStatus: "rejected", reviewNote: input.reviewNote });
     return announce(tx, actorId, id, "rejected");
   });
 }

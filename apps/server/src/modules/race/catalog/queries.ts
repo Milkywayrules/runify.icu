@@ -1,8 +1,10 @@
-import { categoryRow, type Executor, eventEdition } from "@runify/db";
+import { categoryRow, type Executor, eventEdition, raceNotice } from "@runify/db";
 import type { EditionDetail, EditionListItem, Page } from "@runify/validation";
-import { and, asc, eq, inArray, isNull, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, type SQL } from "drizzle-orm";
 import { notFound } from "../../../lib/errors";
-import { type EditionRecord, publicRow, type RowRecord, toDetail } from "./shape";
+import { photosOf, pictureOf } from "../files/public";
+import { saveCounts } from "../schedule/public";
+import { type EditionRecord, publicRow, type RowRecord, toCategoryRow, toEdition } from "./shape";
 
 const rowOrder = [asc(categoryRow.createdAt), asc(categoryRow.id)];
 
@@ -25,9 +27,45 @@ export function liveRows(
     .orderBy(...rowOrder);
 }
 
-export async function detailOf(db: Executor, edition: EditionRecord): Promise<EditionDetail> {
-  return toDetail(edition, await liveRows(db, edition.id));
+async function loadDetail(
+  db: Executor,
+  edition: EditionRecord,
+  forAdmin: boolean,
+): Promise<EditionDetail> {
+  const { id } = edition;
+  // One after the other: `db` is often an open transaction, which is a single connection.
+  const rows = await liveRows(db, id, !forAdmin);
+  const photos = await photosOf(db, [id]);
+  const saves = await saveCounts(db, [id]);
+  const notices = await db
+    .select()
+    .from(raceNotice)
+    .where(and(eq(raceNotice.editionId, id), isNull(raceNotice.deletedAt)))
+    .orderBy(desc(raceNotice.createdAt), desc(raceNotice.id))
+    .limit(50);
+  const shownRows = new Set(rows.map((r) => r.id));
+  return {
+    ...toEdition(edition, forAdmin),
+    // A hidden category must not show through its price.
+    phases: edition.phases.map((p) => ({
+      ...p,
+      prices: p.prices.filter((price) => shownRows.has(price.categoryRowId)),
+    })),
+    rows: rows.map(toCategoryRow),
+    photos: photos.get(id) ?? [],
+    saves: saves.get(id) ?? 0,
+    notices: notices.map((n) => ({
+      id: n.id,
+      text: n.text,
+      postedAt: n.createdAt.toISOString(),
+    })),
+  };
 }
+
+/** What a race admin sees: every live row and the source link. */
+export const detailOf = (db: Executor, edition: EditionRecord) => loadDetail(db, edition, true);
+export const publicDetail = (db: Executor, edition: EditionRecord) =>
+  loadDetail(db, edition, false);
 
 export async function adminDetail(db: Executor, id: string): Promise<EditionDetail> {
   const [edition] = await db
@@ -75,6 +113,9 @@ export async function listEditions(db: Executor, o: ListOptions): Promise<Page<E
           )
           .orderBy(...rowOrder);
 
+  const ids = editions.map((e) => e.id);
+  const [photos, saves] = await Promise.all([photosOf(db, ids), saveCounts(db, ids)]);
+
   const items = editions.map((e): EditionListItem => {
     const own = rows.filter((r) => r.editionId === e.id);
     const priced = own
@@ -88,6 +129,10 @@ export async function listEditions(db: Executor, o: ListOptions): Promise<Page<E
       sport: e.sport,
       startDate: e.startDate,
       endDate: e.endDate,
+      expectedMonth: e.expectedMonth,
+      banner: e.banner,
+      racePackStartsOn: e.racePackStartsOn,
+      racePackEndsOn: e.racePackEndsOn,
       city: e.city,
       province: e.province,
       country: e.country,
@@ -98,6 +143,9 @@ export async function listEditions(db: Executor, o: ListOptions): Promise<Page<E
       rowNames: own.map((r) => r.name),
       feeFrom: priced?.price ?? null,
       currency: priced?.currency ?? null,
+      phases: e.phases.map(({ id, name, opensOn, closesOn }) => ({ id, name, opensOn, closesOn })),
+      picture: pictureOf(photos.get(e.id)),
+      saves: saves.get(e.id) ?? 0,
     };
   });
   return { items, page: o.page, pageSize: o.pageSize, total };

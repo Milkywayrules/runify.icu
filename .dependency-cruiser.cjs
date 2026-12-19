@@ -31,6 +31,25 @@ module.exports = {
       to: { path: `${SERVER}/race/` },
     },
     {
+      name: "server-history-is-a-leaf",
+      comment: "AD-13: everyone may record history, history knows nobody",
+      severity: "error",
+      from: { path: `${SERVER}/history/` },
+      to: { path: `${SERVER}/(race|account|ops)/` },
+    },
+    {
+      name: "server-history-entry-only",
+      severity: "error",
+      from: { path: "^apps/server/src/", pathNot: `${SERVER}/history/` },
+      to: { path: `${SERVER}/history/`, pathNot: `${SERVER}/history/index\\.ts$` },
+    },
+    {
+      name: "audit-table-belongs-to-history",
+      severity: "error",
+      from: { path: "^(apps|packages)/", pathNot: [`${SERVER}/history/`, "\\.test\\.ts$"] },
+      to: { path: "^packages/db/src/history\\.ts$" },
+    },
+    {
       name: "server-submodule-public-entry-only",
       comment: "race/catalog may reach race/schedule only through index.ts, api.ts or public.ts",
       severity: "error",

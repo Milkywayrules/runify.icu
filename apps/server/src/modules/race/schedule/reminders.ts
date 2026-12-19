@@ -8,7 +8,7 @@ import {
 } from "@runify/db";
 import { REMINDER_STAGES } from "@runify/events";
 import { recordEvent } from "@runify/events/outbox";
-import { and, eq, gte, inArray, isNull, lte } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { addDays, daysBetween, hourInJakarta, todayInJakarta } from "../../../lib/dates";
 import type { Deps } from "../../../lib/deps";
 
@@ -37,8 +37,13 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
       editionId: eventEdition.id,
       title: eventEdition.title,
       startDate: eventEdition.startDate,
-      racePackStartsOn: eventEdition.racePackStartsOn,
-      racePackEndsOn: eventEdition.racePackEndsOn,
+      // A category with its own collection dates replaces the race's dates as a pair.
+      racePackStartsOn: sql<
+        string | null
+      >`coalesce(${categoryRow.racePackStartsOn}, ${eventEdition.racePackStartsOn})`,
+      racePackEndsOn: sql<
+        string | null
+      >`case when ${categoryRow.racePackStartsOn} is null then ${eventEdition.racePackEndsOn} else ${categoryRow.racePackEndsOn} end`,
       racePackVenue: eventEdition.racePackVenue,
     })
     .from(scheduleEntry)
@@ -67,7 +72,7 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
     const days = daysBetween(today, c.startDate);
     const stage = stageFor(days);
     if (stage === null) continue;
-    const key = `${c.editionId}:${stage}:${c.startDate}`;
+    const key = [c.editionId, stage, c.racePackStartsOn, c.racePackEndsOn].join(":");
     const group = groups.get(key) ?? { first: c, stage, days, users: [] };
     group.users.push(c.userId);
     groups.set(key, group);

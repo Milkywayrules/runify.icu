@@ -44,7 +44,7 @@ A notification outage **MUST NOT** fail or slow a catalog edit. The internal rou
 | `race.report.closed` | Admin closes a report | `reportId`, `editionTitle`, `editionSlug`, `outcome`, `note` | The reporter |
 | `race.suggestion.reviewed` | Suggestion accepted or rejected | `suggestionId`, `eventName`, `outcome`, `reviewNote`, `editionSlug` (published only) | The suggesting runner |
 
-`changes[]` is `{field, before, after}` as display-safe strings, so a notice can say what changed. No field filtering in v1. A no-op save emits nothing.
+`changes[]` is `{field, before, after}` as display-safe strings, so a notice can say what changed. One admin action sends a runner at most one notice: a change derived from another (fees from phases) adds no second one. Banner, map and source link changes are never announced. A no-op save emits nothing.
 
 ## Authentication
 

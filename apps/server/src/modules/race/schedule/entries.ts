@@ -1,9 +1,11 @@
 import { categoryRow, type Database, type Executor, eventEdition, scheduleEntry } from "@runify/db";
-import type { HubVisibility, ScheduleEntry, UpdateEntry } from "@runify/validation";
+import type { EntryFile, HubVisibility, ScheduleEntry, UpdateEntry } from "@runify/validation";
 import { and, asc, eq, isNull, type SQL, sql } from "drizzle-orm";
+import { todayInJakarta } from "../../../lib/dates";
 import { AppError, notFound } from "../../../lib/errors";
 import { present } from "../../../lib/patch";
 import { toCategoryRow, toEdition } from "../catalog/public";
+import { discardEntryFiles, filesOf, photosOf, pictureOf } from "../files/public";
 
 const joined = (db: Executor) =>
   db
@@ -14,12 +16,17 @@ const joined = (db: Executor) =>
 
 type Joined = Awaited<ReturnType<typeof joined>>[number];
 
-function toScheduleEntry({ entry, row, edition }: Joined): ScheduleEntry {
+function toScheduleEntry(
+  { entry, row, edition }: Joined,
+  files: EntryFile[],
+  picture: string | null,
+): ScheduleEntry {
   const {
     description: _d,
     organizerName: _o,
     racePackInfo: _r,
     updatedAt: _u,
+    sourceUrl: _s,
     ...shown
   } = toEdition(edition);
   return {
@@ -27,10 +34,17 @@ function toScheduleEntry({ entry, row, edition }: Joined): ScheduleEntry {
     runnerStatus: entry.runnerStatus,
     priority: entry.priority,
     notes: entry.notes,
+    finishSeconds: entry.finishSeconds,
+    story: entry.story,
+    resultsUrl: entry.resultsUrl,
+    photosUrl: entry.photosUrl,
+    keepFiles: entry.keepFiles,
+    files,
     hubVisibility: entry.hubVisibility,
     createdAt: entry.createdAt.toISOString(),
     row: toCategoryRow(row),
     edition: shown,
+    picture,
     listed:
       row.publishStatus === "published" &&
       edition.publishStatus === "published" &&
@@ -44,10 +58,20 @@ async function findEntries(db: Executor, where: SQL | undefined): Promise<Schedu
     .where(where)
     .orderBy(
       sql`${eventEdition.startDate} asc nulls last`,
+      sql`${eventEdition.expectedMonth} asc nulls last`,
       asc(scheduleEntry.createdAt),
       asc(scheduleEntry.id),
     );
-  return rows.map(toScheduleEntry);
+  const [files, photos] = await Promise.all([
+    filesOf(
+      db,
+      rows.map((r) => r.entry.id),
+    ),
+    photosOf(db, [...new Set(rows.map((r) => r.edition.id))]),
+  ]);
+  return rows.map((r) =>
+    toScheduleEntry(r, files.get(r.entry.id) ?? [], pictureOf(photos.get(r.edition.id))),
+  );
 }
 
 export const listEntries = (db: Executor, userId: string, visibility: HubVisibility) =>
@@ -107,6 +131,19 @@ export async function saveEntry(db: Database, userId: string, categoryRowId: str
 
 export async function updateEntry(db: Database, userId: string, id: string, patch: UpdateEntry) {
   const set = present(patch);
+  const keepsake = set.finishSeconds || set.story || set.resultsUrl || set.photosUrl;
+  if (keepsake) {
+    const { edition } = await ownEntry(db, userId, id);
+    if (!edition.startDate || edition.startDate > todayInJakarta())
+      throw new AppError("conflict", "You can add this from race day on");
+    if (set.finishSeconds && edition.eventStatus !== "scheduled")
+      throw new AppError(
+        "conflict",
+        `This race was ${edition.eventStatus}, so it has no finish time`,
+      );
+  }
+  if (set.finishSeconds) set.runnerStatus = "completed";
+  else if (set.runnerStatus && set.runnerStatus !== "completed") set.finishSeconds = null;
   if (Object.keys(set).length > 0) {
     const updated = await db
       .update(scheduleEntry)
@@ -122,8 +159,16 @@ export async function deleteEntry(db: Database, userId: string, id: string): Pro
   const entry = await ownEntry(db, userId, id);
   if (entry.hubVisibility !== "archived")
     throw new AppError("conflict", "Archive this entry before deleting it");
-  await db
-    .delete(scheduleEntry)
-    .where(and(eq(scheduleEntry.id, id), eq(scheduleEntry.hubVisibility, "archived")));
-  return { ok: true };
+  return db.transaction(async (tx) => {
+    // Lock first, so an upload cannot slip in between removing the files and the entry.
+    const [locked] = await tx
+      .select({ visibility: scheduleEntry.hubVisibility })
+      .from(scheduleEntry)
+      .where(eq(scheduleEntry.id, id))
+      .for("update");
+    if (locked?.visibility !== "archived") throw new AppError("conflict", "Try again");
+    await discardEntryFiles(tx, id);
+    await tx.delete(scheduleEntry).where(eq(scheduleEntry.id, id));
+    return { ok: true };
+  });
 }

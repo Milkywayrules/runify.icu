@@ -126,7 +126,7 @@ flowchart TB
 
 - **Binds:** `packages/mailer`, `packages/storage`, any later outside service
 - **Prevents:** Vendor calls in features; a missing account blocking development or tests
-- **Rule:** A package offers a small interface, a local version for development and tests, and the real one. `apps/server/src/lib/runtime.ts` picks from the environment; features receive it through `Deps`. `packages/storage`: `put`, `get`, `delete`. The database row is written last and removed first, so a crash leaves at most an unreferenced file, which a timed pass removes.
+- **Rule:** A package offers a small interface, a local version for development and tests, and the real one. `apps/server/src/lib/runtime.ts` picks from the environment; features receive it through `Deps`. `packages/storage`: `put`, `get`, `delete`. A key waits in `storage_cleanup` before its upload and after its removal; a timed pass deletes what is due, so no file is ever left behind unknown.
 
 ## Consistency Conventions
 
