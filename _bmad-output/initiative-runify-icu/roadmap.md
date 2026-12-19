@@ -25,8 +25,8 @@ Ranked proposal. The PO decides the cut for v2. "Before" is the rank in the prev
 | 10 | 10 | Notices | Short dated note on a race, sent to everyone who saved it | Important news in one place |
 | 11 | 11 | Days to train, and number of saves | Days left on every race, saved or not; a plain count | Small work, useful when choosing |
 | 12 | 12 | My race admin | Paid, cost, bib, hotel, transport, gear, who collects the pack; private and optional | Replaces notes and Sheets |
-| 13 | 13 | My files | Private files per race: invoice, registration email, forms. Two days after the race runify asks: delete or keep. No ID cards | Strong value; private files still need careful storage |
-| 14 | 14 | Results and PBs | Finish time, note, link to Strava or Garmin; a stamp per finished race | Reason to come back |
+| 13 | 13 | My files | Private files per race: invoice, registration email, forms. Two days after the race runify asks: delete or keep; it reminds on day 7 and deletes on day 30 without an answer. Both messages state the delete date. No ID cards | Strong value; private files still need careful storage |
+| 14 | 14 | Results and PBs | Finish time, note, link to Strava or Garmin; a large stamp with the time across the race picture | Reason to come back |
 | 15 | 15 | Proper international races | Country filter, country shown, reminders in the race's own time zone | Stored already, not used everywhere |
 | 16 | 16 | Race rules card | Cut-offs, required gear; every field optional | Useful, more data to enter |
 | 17 | 17 | Race week checklist | One list for the last seven days | Partly covered by reminders |
@@ -52,6 +52,6 @@ Venue map: the admin pastes the "Embed a map" code from Google Maps. We keep onl
 
 ## Waiting on the PO
 
-- Which design direction: see `design-explorations/2026-12-19-three-sticky.html`.
-- My files: what happens when a runner never answers the delete question.
+- A yes or changes on `design-explorations/2026-12-19-combined.html`.
+- How long the activity log keeps who did what.
 - Which rows make up v2.
