@@ -32,3 +32,14 @@ covers = ["CAP-5", "CAP-9"]
 after = [1, "1.4"]
 hitl = false
 risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Race pack and benefits"
+description = "Collection dates, venue and details per edition; benefits per category."
+verify = "An admin enters them, the public page shows them, savers hear about changes."
+covers = ["CAP-12"]
+after = [2, 3]
+hitl = false
+risk = "low"

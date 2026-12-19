@@ -32,3 +32,14 @@ covers = ["CAP-7"]
 after = [2, "1.4"]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Race day reminders"
+description = "Inbox reminders 30, 14, 7 and 3 days before the race."
+verify = "API tests cover every stage, exclusions and no double send."
+covers = ["CAP-13"]
+after = [3]
+hitl = false
+risk = "medium"
