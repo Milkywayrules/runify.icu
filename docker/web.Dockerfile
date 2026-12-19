@@ -2,7 +2,7 @@ FROM node:24-slim AS build
 COPY --from=oven/bun:1.3.14-slim /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY . .
-RUN bun install --frozen-lockfile
+RUN bun install --frozen-lockfile --filter "@runify/web"
 ENV NEXT_TELEMETRY_DISABLED=1
 # `node` runs Next itself; bun only resolves the script (AD-7).
 RUN cd apps/web && node node_modules/next/dist/bin/next build
