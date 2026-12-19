@@ -1,9 +1,19 @@
-import type { GetServerSideProps } from "next";
+import Head from "next/head";
+import { getHomeProps, HomePage, type HomeProps } from "@/features/race/schedule";
 
-/** The catalog is the front door. */
-export const getServerSideProps: GetServerSideProps = async () => ({
-  redirect: { destination: "/races", permanent: false },
-});
-export default function Home() {
-  return null;
+export const getServerSideProps = getHomeProps;
+
+export default function Home(props: HomeProps) {
+  return (
+    <>
+      <Head>
+        <title>runify.icu: all your races in one place</title>
+        <meta
+          name="description"
+          content="Find running and triathlon races, save yours, and hear when a date changes or registration is about to close."
+        />
+      </Head>
+      <HomePage {...props} />
+    </>
+  );
 }

@@ -1,9 +1,9 @@
-import dayjs from "dayjs";
 import { useEffect, useState } from "react";
+import { jakartaToday } from "@/lib/today";
 
-/** Today as YYYY-MM-DD on the runner's clock. Null until mounted: the server may be in another day. */
+/** Today in Jakarta. Null until mounted: the page may have been rendered before midnight. */
 export function useToday() {
   const [today, setToday] = useState<string | null>(null);
-  useEffect(() => setToday(dayjs().format("YYYY-MM-DD")), []);
+  useEffect(() => setToday(jakartaToday()), []);
   return today;
 }

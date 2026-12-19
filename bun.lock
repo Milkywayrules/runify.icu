@@ -63,8 +63,6 @@
         "@elysiajs/eden": "^1.4.9",
         "@fontsource-variable/figtree": "^5.3.1",
         "@fontsource-variable/outfit": "^5.3.1",
-        "@fontsource-variable/sofia-sans": "^5.2.0",
-        "@fontsource-variable/sofia-sans-condensed": "^5.2.0",
         "@mantine/core": "^9.9.1",
         "@mantine/dates": "^9.9.1",
         "@mantine/form": "^9.9.1",
@@ -302,10 +300,6 @@
     "@fontsource-variable/figtree": ["@fontsource-variable/figtree@5.3.1", "", {}, "sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw=="],
 
     "@fontsource-variable/outfit": ["@fontsource-variable/outfit@5.3.1", "", {}, "sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg=="],
-
-    "@fontsource-variable/sofia-sans": ["@fontsource-variable/sofia-sans@5.3.1", "", {}, "sha512-qjgEQNQ1HWPF43WRbzQ76zElXdy1wOmQTOE/yVR1Ako+O+NFp0cVZcEW6yUqsrSkrmkYHgniJI/ijTKZw9uQsQ=="],
-
-    "@fontsource-variable/sofia-sans-condensed": ["@fontsource-variable/sofia-sans-condensed@5.3.1", "", {}, "sha512-uUc228Mv/w9GJnm5/OIr1EMELAgXkmXTdH8wQwIh7PvD9JXxpznhb8XwuEuz5nbl4CqQKxHeuvQMH0Gb/C+cLg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

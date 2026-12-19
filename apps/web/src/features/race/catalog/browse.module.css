@@ -1,82 +1,34 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 .search {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
   align-items: end;
 }
-.filters {
+/* Fields next to the list on a wide screen, a sheet on a phone. */
+.inline {
   display: none;
 }
-.filters[data-open] {
-  display: flex;
-}
-.month {
-  position: sticky;
-  top: 64px;
-  z-index: 2;
-  margin: 0;
-  padding: 10px 0 8px;
-  background: var(--ground);
-  border-bottom: 4px solid var(--line);
-}
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 2px 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--hairline);
-}
-.title {
-  font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--mantine-color-text);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-/* The whole row is the target; the title stays the link's name. */
-.title::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.distances {
-  font-family: var(--display);
-  font-size: 1.125rem;
-  font-weight: 650;
-}
-@media (hover: hover) {
-  .item:hover .title {
-    color: var(--line);
+@media (min-width: 62em) {
+  .search {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-@media (min-width: 48em) {
-  .toggle {
+  .openSheet {
     display: none;
   }
-  .search {
-    grid-template-columns: 1fr;
+  .inline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
   }
-  .filters {
-    display: flex;
-  }
-  .item {
-    grid-template-columns: 56px 1fr 260px;
-    gap: 2px 24px;
-  }
-  .aside {
-    text-align: right;
-  }
-}
-@media (max-width: 47.99em) {
-  .aside {
-    grid-column: 2;
+  .reset {
+    justify-self: end;
+    grid-column: 5;
   }
 }

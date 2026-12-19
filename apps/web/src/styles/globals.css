@@ -55,6 +55,9 @@ html:root[data-mantine-color-scheme="dark"] {
   --cal-pack-3-ink: #e4d6fa;
   --cal-registration: #1f5436;
   --cal-registration-ink: #c8ecd5;
+  /* Mantine writes subtle and light text in shade 0 of the palette in dark mode: nearly white. */
+  --mantine-color-course-light-color: var(--course);
+  --mantine-color-red-light-color: var(--mantine-color-red-4);
 }
 html:root[data-mantine-color-scheme] {
   --mantine-color-body: var(--surface);

@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from "next";
 import { RequestError, serverApi, unwrap } from "@/lib/api";
 import type { BrowseProps } from "./browse-page";
-import type { DetailProps } from "./race-detail";
+import type { DetailProps } from "./race-page/race-page";
 import { parseCatalogQuery } from "./search";
 
 /** The first paint comes with data; if the API is down the page still renders and the client retries. */

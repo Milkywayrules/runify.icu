@@ -43,6 +43,14 @@ async function pickDate(page: Page, label: string, value: string) {
   await page.getByLabel(label).fill(value);
   await page.getByLabel(label).press("Tab");
 }
+/** Steps of the race form, on a wide screen. */
+async function openStep(page: Page, name: string) {
+  await page
+    .getByRole("navigation", { name: "Steps" })
+    .getByRole("link", { name: new RegExp(`^${name}`) })
+    .click();
+  await page.getByRole("heading", { level: 2, name }).waitFor();
+}
 async function signIn(page: Page, email: string) {
   await page.goto("/sign-in?next=/races");
   await page.getByLabel("Email").fill(email);
@@ -80,13 +88,37 @@ async function journey() {
     [
       "a visitor browses and reads a race without an account",
       async () => {
+        const landing = await (await fetch(ORIGIN)).text();
+        assert.match(landing, /Create account/);
+        assert.match(landing, /Fajar Danau 10K 2027/, "the landing is server-rendered");
         const html = await (await fetch(`${ORIGIN}/races`)).text();
         assert.match(html, /Fajar Danau 10K 2027/, "the list is server-rendered");
         assert.equal((await fetch(`${ORIGIN}/races/no-such-race`)).status, 404);
         await guest.goto("/races");
         await guest.getByRole("link", { name: "Fajar Danau 10K 2027" }).click();
         await guest.getByRole("heading", { level: 1, name: "Fajar Danau 10K 2027" }).waitFor();
-        await guest.getByRole("link", { name: /Sign in to add/ }).waitFor();
+        await guest.getByRole("link", { name: "Add to my races" }).waitFor();
+        await guest.getByRole("link", { name: "Dates", exact: true }).click();
+        const layout = () =>
+          guest
+            .getByRole("radiogroup", { name: "Layout of the dates" })
+            .getByRole("radio", { name: "Calendar" });
+        await layout().press("Space");
+        await guest.reload();
+        await see(guest, "January 2027");
+        assert.ok(await layout().isChecked(), "the layout is remembered");
+      },
+    ],
+    [
+      "the Google button leads to Google and back to this site",
+      async () => {
+        await guest.route("https://accounts.google.com/**", (route) => route.abort());
+        await guest.goto("/sign-in?error=access_denied");
+        await see(guest, "Signing in with Google was cancelled.");
+        const asked = guest.waitForRequest(/^https:\/\/accounts\.google\.com\//);
+        await button(guest, "Continue with Google").click();
+        const { searchParams } = new URL((await asked).url());
+        assert.equal(searchParams.get("redirect_uri"), `${ORIGIN}/api/auth/callback/google`);
       },
     ],
     [
@@ -101,6 +133,7 @@ async function journey() {
         await see(runner, "Confirm your email");
         await runner.goto(await mailLink(RUNNER.email, since));
         await button(runner, RUNNER.name).waitFor();
+        await see(runner, "Which race will be your first?");
       },
     ],
     [
@@ -110,38 +143,64 @@ async function journey() {
         await curator.goto("/admin/races/new");
         await curator.getByLabel("Title").fill(RACE);
         await pick(curator, "Sport", "Triathlon");
-        await pickDate(curator, "Start date", "5 Jun 2027");
-        await curator.getByLabel("City").fill("Bali");
         await button(curator, "Create draft").click();
         await curator.getByRole("heading", { level: 1, name: RACE }).waitFor();
 
+        await openStep(curator, "Date and place");
+        await pickDate(curator, "Start date", "5 Jun 2027");
+        await curator.getByRole("combobox", { name: "City or regency" }).fill("denpasar");
+        await curator.getByRole("option", { name: /^Denpasar/ }).click();
+        await see(curator, /^Saved \d\d:\d\d/);
+        await curator.reload();
+        await curator.getByRole("heading", { level: 2, name: "Date and place" }).waitFor();
+        assert.equal(await curator.getByLabel("Start date").inputValue(), "5 Jun 2027");
+        assert.equal(
+          await curator.getByRole("combobox", { name: "Province" }).inputValue(),
+          "Bali",
+          "the city brings its province",
+        );
+
+        await openStep(curator, "Check and list");
         await button(curator, "Publish").click();
         await curator.getByRole("alert").filter({ hasText: /link/i }).waitFor();
 
-        await button(curator, "Add a link").click();
-        await curator.getByLabel("Link 1 address").fill("https://example.com/ombak");
-        await button(curator, "Save changes").click();
-        await see(curator, "Changes saved");
-
+        await openStep(curator, "Race pack");
         await pickDate(curator, "Collection starts", "3 Jun 2027");
         await pickDate(curator, "Collection ends", "4 Jun 2027");
         await curator.getByLabel("Collection venue").fill("Pantai Hall");
-        await button(curator, "Save changes").click();
-        await see(curator, "Changes saved");
 
-        await button(curator, "Add category").click();
-        const dialog = curator.getByRole("dialog");
-        await dialog.getByRole("button", { name: "Sprint", exact: true }).click();
-        await dialog.getByLabel("Lowest fee").fill("750000");
-        await dialog.getByLabel("Benefits").fill("Finisher tee");
-        await dialog.getByLabel("Benefits").press("Enter");
-        await dialog.getByRole("button", { name: "Add category" }).click();
+        await openStep(curator, "Distances");
+        for (const name of ["Sprint", "Olympic"]) {
+          await button(curator, "Add distance").click();
+          const dialog = curator.getByRole("dialog");
+          await dialog.getByRole("button", { name, exact: true }).click();
+          await dialog.getByLabel("Benefits").fill("Finisher tee");
+          await dialog.getByLabel("Benefits").press("Enter");
+          await dialog.getByRole("button", { name: "Add distance" }).click();
+          await dialog.waitFor({ state: "detached" });
+        }
         await see(curator, "Swim 750 m · Bike 20 km · Run 5 km");
 
-        await button(curator, "Publish").first().click();
-        await curator.getByRole("link", { name: "View public page" }).waitFor();
+        await openStep(curator, "Registration");
+        await button(curator, "Use phases").click();
+        await curator.getByRole("combobox", { name: "Phase name" }).fill("Early bird");
+        await pickDate(curator, "Opens", "1 Feb 2027");
+        await pickDate(curator, "Closes", "28 Feb 2027");
+        await curator.getByLabel("Sprint Price (IDR)").fill("750000");
+        await curator.getByLabel("Olympic Price (IDR)").fill("950000");
+
+        await openStep(curator, "Links");
+        await button(curator, "Add a link").click();
+        await curator.getByLabel("Link 1 address").fill("https://example.com/ombak");
+
+        await openStep(curator, "Check and list");
         await button(curator, "Publish").click();
-        await see(curator, "Everyone can see this category");
+        await curator.getByRole("link", { name: "View public page" }).waitFor();
+
+        await openStep(curator, "Distances");
+        await see(curator, /IDR 750,000/);
+        await button(curator, "Publish").first().click();
+        await see(curator, "Everyone can see this distance");
       },
     ],
     [
@@ -151,20 +210,21 @@ async function journey() {
         await runner.getByRole("link", { name: RACE }).click();
         for (const leg of ["Swim 750 m", "Bike 20 km", "Run 5 km"])
           await runner.getByRole("listitem").filter({ hasText: leg }).first().waitFor();
-        await runner.getByRole("heading", { level: 2, name: "Race pack collection" }).waitFor();
-        await see(runner, "3 to 4 Jun 2027");
-        await see(runner, "Pantai Hall");
-        await runner.getByRole("listitem").filter({ hasText: "Finisher tee" }).waitFor();
-        await button(runner, /Add .* to my season/).click();
-        await runner.getByRole("link", { name: "View my season" }).click();
-        await runner.getByRole("heading", { level: 1, name: "My season" }).waitFor();
-        await see(runner, "Race pack: 3 to 4 Jun 2027, Pantai Hall");
+        const pack = runner.getByRole("region", { name: "Race pack" });
+        await pack.getByText("3 to 4 Jun", { exact: true }).waitFor();
+        await pack.getByText("Pantai Hall").waitFor();
+        await runner
+          .getByRole("region", { name: "Distances" })
+          .getByText("Finisher tee")
+          .first()
+          .waitFor();
+        await button(runner, "Add to my races").click();
+        await see(runner, "In My races: Sprint");
         await pick(runner, "Status", "Registered");
-        await pick(runner, "Priority", "Priority A");
-        await button(runner, "Add notes").click();
-        await runner.getByRole("textbox", { name: "Notes" }).fill("First triathlon");
-        await button(runner, "Save notes").click();
-        await button(runner, "Edit notes").waitFor();
+        await pick(runner, "Priority", "A, my main race");
+        await runner.getByLabel("My notes").fill("First triathlon");
+        await runner.getByLabel("My notes").blur();
+        await see(runner, /^Saved$/);
         await runner.reload();
         await see(runner, "First triathlon");
         assert.equal(
@@ -173,13 +233,15 @@ async function journey() {
         );
         assert.equal(
           await runner.getByRole("combobox", { name: "Priority" }).inputValue(),
-          "Priority A",
+          "A, my main race",
         );
       },
     ],
     [
       "the private calendar link carries the race",
       async () => {
+        await runner.goto("/my-races");
+        await button(runner, "Calendar link").click();
         await button(runner, "Create calendar link").click();
         feedUrl = await runner.getByLabel("Private calendar link").inputValue();
         const response = await fetch(feedUrl);
@@ -192,8 +254,9 @@ async function journey() {
     [
       "a date change reaches the runner's inbox",
       async () => {
+        await openStep(curator, "Date and place");
         await pickDate(curator, "Start date", "12 Jun 2027");
-        await button(curator, "Save changes").click();
+        await button(curator, /^Save changes/).click();
         await see(curator, "Changes saved");
         await inboxShows(runner, `${RACE} changed`, "2027-06-05 → 2027-06-12");
         assert.match(await (await fetch(feedUrl)).text(), /20270612/, "the feed follows");
@@ -203,7 +266,7 @@ async function journey() {
       "a cancellation is announced as one",
       async () => {
         await pick(curator, "Event status", "Cancelled");
-        await button(curator, "Save changes").click();
+        await button(curator, /^Save changes/).click();
         await inboxShows(runner, `${RACE} is cancelled`, "Scheduled → Cancelled");
       },
     ],
@@ -211,6 +274,7 @@ async function journey() {
       "turning the calendar link off kills it",
       async () => {
         await runner.goto("/my-races");
+        await button(runner, "Calendar link").click();
         await button(runner, "Turn off").click();
         await button(runner, "Turn off link").click();
         await button(runner, "Create calendar link").waitFor();
@@ -220,12 +284,15 @@ async function journey() {
     [
       "the runner archives and deletes the entry",
       async () => {
+        await runner.goto("/my-races?year=2027");
+        await see(runner, "Cancelled");
+        await button(runner, RACE).click();
         await button(runner, "Archive").click();
-        await runner.getByText("Archived", { exact: true }).click();
-        await see(runner, "First triathlon");
+        await button(runner, "Close").click();
+        await runner.getByRole("link", { name: "Archived races (1)" }).click();
         await button(runner, "Delete").click();
-        await button(runner, "Delete entry").click();
-        await runner.getByText("First triathlon").waitFor({ state: "detached" });
+        await button(runner, "Delete for good").click();
+        await see(runner, "Nothing archived");
       },
     ],
     [
@@ -272,6 +339,7 @@ async function journey() {
       "no page scrolls sideways on a phone",
       async () => {
         for (const path of [
+          "/",
           "/races",
           "/races/fajar-danau-10k-2027",
           "/my-races",
