@@ -29,6 +29,7 @@ export interface CategoryValues {
   cutoffHours: number | string;
   cutoffMinutes: number | string;
   description: string;
+  benefits: string[];
   links: RaceLink[];
 }
 export type CategoryPayload = z.input<typeof CategoryRowFields>;
@@ -59,6 +60,7 @@ export const emptyCategory = (): CategoryValues => ({
   cutoffHours: "",
   cutoffMinutes: "",
   description: "",
+  benefits: [],
   links: [],
 });
 
@@ -77,6 +79,7 @@ export const categoryToValues = (row: CategoryRow, sport: Sport): CategoryValues
   cutoffHours: row.cutoffMinutes ? Math.floor(row.cutoffMinutes / 60) : "",
   cutoffMinutes: row.cutoffMinutes ? row.cutoffMinutes % 60 : "",
   description: row.description ?? "",
+  benefits: row.benefits,
   links: row.links,
 });
 
@@ -120,6 +123,7 @@ export function categoryPayload(
       ? Number(v.cutoffHours || 0) * 60 + Number(v.cutoffMinutes || 0)
       : null,
     description: v.description.trim() || null,
+    benefits: v.benefits.map((benefit) => benefit.trim()).filter(Boolean),
     links: v.links.map((link) => ({ ...link, label: link.label.trim(), url: link.url.trim() })),
   };
   return { payload, errors };
@@ -132,9 +136,15 @@ export function validateCategory(v: CategoryValues, sport: Sport): Record<string
     feeMin: payload.feeMin ?? null,
     feeMax: payload.feeMax ?? null,
   });
+  const found = parsed.success ? {} : renameFields(fieldErrors(parsed.error), CATEGORY_FIELD_NAMES);
+  for (const key of Object.keys(found))
+    if (key.startsWith("benefits.")) {
+      found.benefits ??= found[key] as string;
+      delete found[key];
+    }
   return {
     ...problems,
-    ...(parsed.success ? {} : renameFields(fieldErrors(parsed.error), CATEGORY_FIELD_NAMES)),
+    ...found,
     ...errors,
   };
 }

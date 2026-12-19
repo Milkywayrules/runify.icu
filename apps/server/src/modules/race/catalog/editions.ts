@@ -23,6 +23,8 @@ export function createEdition(db: Database, actorId: string, input: CreateEditio
       endDate: input.endDate ?? null,
       registrationOpensOn: input.registrationOpensOn ?? null,
       registrationClosesOn: input.registrationClosesOn ?? null,
+      racePackStartsOn: input.racePackStartsOn ?? null,
+      racePackEndsOn: input.racePackEndsOn ?? null,
     }),
   );
   return db.transaction(async (tx) => {

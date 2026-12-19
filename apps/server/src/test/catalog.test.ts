@@ -432,3 +432,112 @@ describe("change events", () => {
     ]);
   });
 });
+
+describe("race pack and benefits", () => {
+  test("they are written by the admin and read publicly", async () => {
+    const { admin } = await people(h);
+    const made = await publishedEdition(
+      h,
+      admin.cookie,
+      {
+        title: "Pack Run",
+        racePackStartsOn: "2099-04-30",
+        racePackEndsOn: "2099-05-01",
+        racePackVenue: "  Hall A ",
+        racePackInfo: "Open 10:00 to 18:00\nBring your ID",
+      },
+      [{ name: "10K", benefits: ["Race jersey", " Finisher medal "] }],
+    );
+    const detail = await h.call<EditionDetail>("GET", `/api/race/catalog/${made.slug}`);
+    expect(detail.body).toMatchObject({
+      racePackStartsOn: "2099-04-30",
+      racePackEndsOn: "2099-05-01",
+      racePackVenue: "Hall A",
+      racePackInfo: "Open 10:00 to 18:00\nBring your ID",
+    });
+    expect(detail.body.rows[0]?.benefits).toEqual(["Race jersey", "Finisher medal"]);
+
+    const bare = await publishedEdition(h, admin.cookie, { title: "Bare Run" });
+    expect(bare.racePackStartsOn).toBeNull();
+    expect(bare.rows[0]?.benefits).toEqual([]);
+  });
+
+  test("collection dates are checked against each other and the race", async () => {
+    const { admin } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, {
+      title: "Rules Run",
+      startDate: "2099-05-02",
+    });
+    const patch = (body: unknown) =>
+      h.call<EditionDetail>("PATCH", adminPath(`/editions/${made.id}`), {
+        cookie: admin.cookie,
+        body,
+      });
+
+    const orphan = await patch({ racePackEndsOn: "2099-05-01" });
+    expect(orphan.status).toBe(400);
+    expect(orphan.body).toMatchObject({
+      error: { fields: { racePackStartsOn: expect.any(String) } },
+    });
+    const backwards = await patch({ racePackStartsOn: "2099-05-01", racePackEndsOn: "2099-04-30" });
+    expect(backwards.body).toMatchObject({
+      error: { fields: { racePackEndsOn: expect.any(String) } },
+    });
+    const late = await patch({ racePackStartsOn: "2099-05-03" });
+    expect(late.status).toBe(400);
+    expect((await patch({ racePackStartsOn: "2099-05-02" })).status).toBe(200);
+    // The last day is the end date once there is one.
+    expect((await patch({ endDate: "2099-05-04", racePackStartsOn: "2099-05-03" })).status).toBe(
+      200,
+    );
+  });
+
+  test("benefits must be trimmed, short, unique ignoring case, and at most 20", async () => {
+    const { admin } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, {}, [{ name: "10K" }]);
+    const row = made.rows[0] as CategoryRow;
+    const patch = (benefits: unknown) =>
+      h.call<EditionDetail>("PATCH", adminPath(`/rows/${row.id}`), {
+        cookie: admin.cookie,
+        body: { benefits },
+      });
+    expect((await patch(["Medal", "medal"])).status).toBe(400);
+    expect((await patch([""])).status).toBe(400);
+    expect((await patch(["x".repeat(61)])).status).toBe(400);
+    expect((await patch(Array.from({ length: 21 }, (_, i) => `Item ${i}`))).status).toBe(400);
+    expect((await patch(["Medal"])).body.rows[0]?.benefits).toEqual(["Medal"]);
+  });
+
+  test("savers are told about race pack and benefit changes", async () => {
+    const { admin, runner } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, { title: "Notify Run" });
+    await h.call("POST", "/api/race/schedule", {
+      cookie: runner.cookie,
+      body: { categoryRowId: made.rows[0]?.id },
+    });
+    await h.call("PATCH", adminPath(`/editions/${made.id}`), {
+      cookie: admin.cookie,
+      body: {
+        racePackStartsOn: "2099-04-30",
+        racePackEndsOn: "2099-05-01",
+        racePackVenue: "Hall A",
+        racePackInfo: "Bring ID",
+      },
+    });
+    await h.call("PATCH", adminPath(`/rows/${made.rows[0]?.id}`), {
+      cookie: admin.cookie,
+      body: { benefits: ["Race jersey", "Finisher medal"] },
+    });
+    const [edition, row] = await recorded(h);
+    expect(edition?.affectedUserIds).toEqual([runner.id]);
+    expect(changesOf(edition)).toEqual([
+      { field: "Race pack collection from", before: null, after: "2099-04-30" },
+      { field: "Race pack collection until", before: null, after: "2099-05-01" },
+      { field: "Race pack venue", before: null, after: "Hall A" },
+      { field: "Race pack details", before: null, after: "updated" },
+    ]);
+    expect(changesOf(row)).toEqual([
+      { field: "Benefits", before: null, after: "Race jersey, Finisher medal" },
+    ]);
+  });
+});

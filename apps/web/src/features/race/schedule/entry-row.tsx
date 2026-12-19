@@ -18,12 +18,28 @@ import { Legs } from "@/components/legs";
 import { RaceBadges } from "@/components/race-badges";
 import { RaceDate } from "@/components/race-date";
 import { api, RequestError, unwrap } from "@/lib/api";
-import { formatDistance, formatFee, formatPlace, RUNNER_STATUS_LABELS } from "@/lib/format";
+import {
+  formatDates,
+  formatDistance,
+  formatFee,
+  formatPlace,
+  RUNNER_STATUS_LABELS,
+} from "@/lib/format";
 import { FLARE_TEXT } from "@/lib/theme";
 import { scheduleKey } from "./keys";
 import classes from "./season.module.css";
 
 const notesSchema = UpdateEntry.pick({ notes: true });
+
+function racePackText(e: ScheduleEntry["edition"]): string | null {
+  const when = e.racePackStartsOn
+    ? e.racePackEndsOn && e.racePackEndsOn !== e.racePackStartsOn
+      ? formatDates(e.racePackStartsOn, e.racePackEndsOn)
+      : dayjs(e.racePackStartsOn).format("D MMM YYYY")
+    : null;
+  const parts = [when, e.racePackVenue].filter(Boolean);
+  return parts.length > 0 ? `Race pack: ${parts.join(", ")}` : null;
+}
 
 interface Props {
   entry: ScheduleEntry;
@@ -71,6 +87,7 @@ export function EntryRow({ entry, closesInDays }: Props) {
           }
         : { text: `Registration closes ${dayjs(closes).format("D MMM YYYY")}`, soon: false }
       : null;
+  const racePack = racePackText(edition);
 
   const confirmDelete = () =>
     modals.openConfirmModal({
@@ -142,6 +159,11 @@ export function EntryRow({ entry, closesInDays }: Props) {
             fw={registration.soon ? 650 : 400}
           >
             {registration.text}
+          </Text>
+        )}
+        {racePack && (
+          <Text size="sm" c="dimmed">
+            {racePack}
           </Text>
         )}
         {!entry.listed && (

@@ -64,6 +64,10 @@ const editionSpecs: Spec<EditionRecord>[] = [
   { label: "Description", raw: (r) => r.description, show: () => null, summary: "updated" },
   plain("Registration opens", (r) => r.registrationOpensOn),
   plain("Registration closes", (r) => r.registrationClosesOn),
+  plain("Race pack collection from", (r) => r.racePackStartsOn),
+  plain("Race pack collection until", (r) => r.racePackEndsOn),
+  plain("Race pack venue", (r) => r.racePackVenue),
+  { label: "Race pack details", raw: (r) => r.racePackInfo, show: () => null, summary: "updated" },
   named(EVENT_STATUS_FIELD, (r) => r.eventStatus),
   {
     label: "Links",
@@ -86,6 +90,11 @@ const rowSpecs: Spec<RowRecord>[] = [
     show: (r) => (r.cutoffMinutes === null ? null : `${r.cutoffMinutes} min`),
   },
   { label: "Description", raw: (r) => r.description, show: () => null, summary: "updated" },
+  {
+    label: "Benefits",
+    raw: (r) => r.benefits,
+    show: (r) => (r.benefits.length === 0 ? null : r.benefits.join(", ")),
+  },
   {
     label: "Links",
     raw: (r) => r.links,

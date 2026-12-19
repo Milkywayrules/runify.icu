@@ -23,6 +23,10 @@ export interface EditionValues {
   description: string;
   registrationOpensOn: string | null;
   registrationClosesOn: string | null;
+  racePackStartsOn: string | null;
+  racePackEndsOn: string | null;
+  racePackVenue: string;
+  racePackInfo: string;
   eventStatus: EventStatus;
   links: RaceLink[];
 }
@@ -43,6 +47,10 @@ export const emptyEdition: EditionValues = {
   description: "",
   registrationOpensOn: null,
   registrationClosesOn: null,
+  racePackStartsOn: null,
+  racePackEndsOn: null,
+  racePackVenue: "",
+  racePackInfo: "",
   eventStatus: "scheduled",
   links: [],
 };
@@ -61,6 +69,10 @@ export const editionToValues = (e: Edition): EditionValues => ({
   description: e.description ?? "",
   registrationOpensOn: e.registrationOpensOn,
   registrationClosesOn: e.registrationClosesOn,
+  racePackStartsOn: e.racePackStartsOn,
+  racePackEndsOn: e.racePackEndsOn,
+  racePackVenue: e.racePackVenue ?? "",
+  racePackInfo: e.racePackInfo ?? "",
   eventStatus: e.eventStatus,
   links: e.links,
 });
@@ -81,6 +93,10 @@ export const editionPayload = (v: EditionValues): EditionPayload => ({
   description: text(v.description),
   registrationOpensOn: v.registrationOpensOn || null,
   registrationClosesOn: v.registrationClosesOn || null,
+  racePackStartsOn: v.racePackStartsOn || null,
+  racePackEndsOn: v.racePackEndsOn || null,
+  racePackVenue: text(v.racePackVenue),
+  racePackInfo: text(v.racePackInfo),
   eventStatus: v.eventStatus,
   links: v.links.map((link) => ({ ...link, label: link.label.trim(), url: link.url.trim() })),
 });
@@ -93,6 +109,8 @@ export function validateEdition(values: EditionValues): Record<string, string> {
     endDate: payload.endDate ?? null,
     registrationOpensOn: payload.registrationOpensOn ?? null,
     registrationClosesOn: payload.registrationClosesOn ?? null,
+    racePackStartsOn: payload.racePackStartsOn ?? null,
+    racePackEndsOn: payload.racePackEndsOn ?? null,
   });
   return { ...problems, ...(parsed.success ? {} : fieldErrors(parsed.error)) };
 }

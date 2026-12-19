@@ -123,10 +123,18 @@ async function journey() {
         await button(curator, "Save changes").click();
         await see(curator, "Changes saved");
 
+        await pickDate(curator, "Collection starts", "3 Jun 2027");
+        await pickDate(curator, "Collection ends", "4 Jun 2027");
+        await curator.getByLabel("Collection venue").fill("Pantai Hall");
+        await button(curator, "Save changes").click();
+        await see(curator, "Changes saved");
+
         await button(curator, "Add category").click();
         const dialog = curator.getByRole("dialog");
         await dialog.getByRole("button", { name: "Sprint", exact: true }).click();
         await dialog.getByLabel("Lowest fee").fill("750000");
+        await dialog.getByLabel("Benefits").fill("Finisher tee");
+        await dialog.getByLabel("Benefits").press("Enter");
         await dialog.getByRole("button", { name: "Add category" }).click();
         await see(curator, "Swim 750 m · Bike 20 km · Run 5 km");
 
@@ -143,9 +151,14 @@ async function journey() {
         await runner.getByRole("link", { name: RACE }).click();
         for (const leg of ["Swim 750 m", "Bike 20 km", "Run 5 km"])
           await runner.getByRole("listitem").filter({ hasText: leg }).first().waitFor();
+        await runner.getByRole("heading", { level: 2, name: "Race pack collection" }).waitFor();
+        await see(runner, "3 to 4 Jun 2027");
+        await see(runner, "Pantai Hall");
+        await runner.getByRole("listitem").filter({ hasText: "Finisher tee" }).waitFor();
         await button(runner, /Add .* to my season/).click();
         await runner.getByRole("link", { name: "View my season" }).click();
         await runner.getByRole("heading", { level: 1, name: "My season" }).waitFor();
+        await see(runner, "Race pack: 3 to 4 Jun 2027, Pantai Hall");
         await pick(runner, "Status", "Registered");
         await pick(runner, "Priority", "Priority A");
         await button(runner, "Add notes").click();

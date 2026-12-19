@@ -9,6 +9,7 @@ import {
   Select,
   SimpleGrid,
   Stack,
+  TagsInput,
   Text,
   Textarea,
   TextInput,
@@ -34,6 +35,18 @@ import { TRIATHLON_PRESETS, unitFor } from "./distance";
 import { changedFields, renameFields } from "./field-errors";
 import { adminEditionKey, adminEditionsKey } from "./keys";
 import { LinksEditor } from "./links-editor";
+
+const BENEFIT_SUGGESTIONS = [
+  "Race jersey",
+  "Finisher medal",
+  "Finisher tee",
+  "Bib number",
+  "Timing chip",
+  "Refreshments",
+  "Insurance",
+  "E-certificate",
+  "Photo",
+];
 
 const DISCIPLINE_OPTIONS = DISCIPLINES.map((value) => ({
   value,
@@ -293,6 +306,16 @@ export function CategoryModal({ edition, row, onClose }: Props) {
             maxRows={8}
             maxLength={5000}
             {...form.getInputProps("description")}
+          />
+          <TagsInput
+            label="Benefits"
+            description="What the entry fee includes. Press Enter after each one."
+            placeholder="Add a benefit"
+            data={BENEFIT_SUGGESTIONS}
+            maxTags={20}
+            maxLength={60}
+            clearable
+            {...form.getInputProps("benefits")}
           />
           <LinksEditor
             links={form.values.links}

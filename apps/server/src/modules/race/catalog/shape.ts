@@ -21,6 +21,10 @@ export const toEdition = (e: EditionRecord): Edition => ({
   description: e.description,
   registrationOpensOn: e.registrationOpensOn,
   registrationClosesOn: e.registrationClosesOn,
+  racePackStartsOn: e.racePackStartsOn,
+  racePackEndsOn: e.racePackEndsOn,
+  racePackVenue: e.racePackVenue,
+  racePackInfo: e.racePackInfo,
   eventStatus: e.eventStatus,
   links: e.links,
   publishStatus: e.publishStatus,
@@ -39,6 +43,7 @@ export const toCategoryRow = (r: RowRecord): CategoryRow => ({
   startTime: r.startTime,
   cutoffMinutes: r.cutoffMinutes,
   description: r.description,
+  benefits: r.benefits,
   links: r.links,
   publishStatus: r.publishStatus,
 });

@@ -1,4 +1,4 @@
-import { Alert, Anchor, Divider, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { Alert, Anchor, Divider, Group, List, SimpleGrid, Stack, Text, Title } from "@mantine/core";
 import type { CategoryRow, EditionDetail } from "@runify/validation";
 import Head from "next/head";
 import Link from "next/link";
@@ -69,6 +69,18 @@ function Category({ row, cancelled }: { row: CategoryRow; cancelled: boolean }) 
           {row.description}
         </Text>
       )}
+      {row.benefits.length > 0 && (
+        <Stack gap={4}>
+          <Text size="sm" c="dimmed">
+            Included
+          </Text>
+          <List size="sm" spacing={2} aria-label={`${row.name} benefits`}>
+            {row.benefits.map((benefit) => (
+              <List.Item key={benefit}>{benefit}</List.Item>
+            ))}
+          </List>
+        </Stack>
+      )}
       <RaceLinks links={row.links} />
     </Stack>
   );
@@ -82,6 +94,7 @@ export function RaceDetail({ race, canonical }: DetailProps) {
   const days = race.startDate ? daysUntil(race.startDate) : null;
   const countdown =
     days !== null && days >= 0 && race.eventStatus === "scheduled" ? daysLabel(days) : null;
+  const hasRacePack = Boolean(race.racePackStartsOn || race.racePackVenue || race.racePackInfo);
   const hasWindow = race.registrationOpensOn && race.registrationClosesOn;
   return (
     <Stack gap="lg" maw={820} mx="auto">
@@ -139,6 +152,23 @@ export function RaceDetail({ race, canonical }: DetailProps) {
           {hasWindow && (
             <Text size="sm" c="dimmed">
               Window: {formatDates(race.registrationOpensOn, race.registrationClosesOn)}
+            </Text>
+          )}
+        </Stack>
+      )}
+
+      {hasRacePack && (
+        <Stack gap={4} component="section" aria-labelledby="race-pack">
+          <Title order={2} size="h3" id="race-pack">
+            Race pack collection
+          </Title>
+          {race.racePackStartsOn && (
+            <Text>{formatDates(race.racePackStartsOn, race.racePackEndsOn)}</Text>
+          )}
+          {race.racePackVenue && <Text>{race.racePackVenue}</Text>}
+          {race.racePackInfo && (
+            <Text size="sm" style={{ whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
+              {race.racePackInfo}
             </Text>
           )}
         </Stack>

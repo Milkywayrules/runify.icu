@@ -1,4 +1,4 @@
-import { Group, Select, SimpleGrid, Stack, Textarea, TextInput } from "@mantine/core";
+import { Group, Select, SimpleGrid, Stack, Text, Textarea, TextInput } from "@mantine/core";
 import { DateInput } from "@mantine/dates";
 import type { UseFormReturnType } from "@mantine/form";
 import { EVENT_STATUSES, SPORTS } from "@runify/validation";
@@ -99,6 +99,29 @@ export function EditionInputs({ form, full }: Props) {
             {date("registrationOpensOn", "Registration opens")}
             {date("registrationClosesOn", "Registration closes")}
           </SimpleGrid>
+          <Stack gap="sm" component="fieldset" p={0} m={0} style={{ border: 0, minWidth: 0 }}>
+            <Text component="legend" fw={500} size="sm" p={0} pb={4}>
+              Race pack collection
+            </Text>
+            <SimpleGrid cols={{ base: 1, xs: 2 }}>
+              {date("racePackStartsOn", "Collection starts")}
+              {date("racePackEndsOn", "Collection ends")}
+            </SimpleGrid>
+            <TextInput
+              label="Collection venue"
+              maxLength={160}
+              {...form.getInputProps("racePackVenue")}
+            />
+            <Textarea
+              label="Collection details"
+              description="Opening hours and what to bring"
+              autosize
+              minRows={2}
+              maxRows={8}
+              maxLength={2_000}
+              {...form.getInputProps("racePackInfo")}
+            />
+          </Stack>
           <LinksEditor
             links={form.values.links}
             errors={form.errors}

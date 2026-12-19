@@ -44,6 +44,10 @@ export const EditionFields = z.object({
   description: optionalText(10_000),
   registrationOpensOn: CalendarDate.nullable(),
   registrationClosesOn: CalendarDate.nullable(),
+  racePackStartsOn: CalendarDate.nullable(),
+  racePackEndsOn: CalendarDate.nullable(),
+  racePackVenue: optionalText(160),
+  racePackInfo: optionalText(2_000),
   eventStatus: EventStatus,
   links: Links,
 });
@@ -54,6 +58,8 @@ export function editionProblems(e: {
   endDate: string | null;
   registrationOpensOn: string | null;
   registrationClosesOn: string | null;
+  racePackStartsOn: string | null;
+  racePackEndsOn: string | null;
 }): Record<string, string> {
   const problems: Record<string, string> = {};
   if (e.endDate && !e.startDate) problems.startDate = "Set a start date first";
@@ -65,6 +71,13 @@ export function editionProblems(e: {
     e.registrationClosesOn < e.registrationOpensOn
   )
     problems.registrationClosesOn = "Must be on or after the opening date";
+  if (e.racePackEndsOn && !e.racePackStartsOn)
+    problems.racePackStartsOn = "Set a collection start date first";
+  if (e.racePackStartsOn && e.racePackEndsOn && e.racePackEndsOn < e.racePackStartsOn)
+    problems.racePackEndsOn = "Must be on or after the collection start";
+  const lastDay = e.endDate ?? e.startDate;
+  if (e.racePackStartsOn && lastDay && e.racePackStartsOn > lastDay)
+    problems.racePackStartsOn = "Collection must start on or before the race's last day";
   return problems;
 }
 
@@ -72,6 +85,14 @@ export const CreateEdition = EditionFields.partial().required({ title: true, spo
 export type CreateEdition = z.infer<typeof CreateEdition>;
 export const UpdateEdition = EditionFields.partial();
 export type UpdateEdition = z.infer<typeof UpdateEdition>;
+
+const Benefits = z
+  .array(z.string().trim().min(1).max(60))
+  .max(20)
+  .refine(
+    (items) => new Set(items.map((item) => item.toLowerCase())).size === items.length,
+    "Each benefit can be listed once",
+  );
 
 export const CategoryRowFields = z.object({
   name: z.string().trim().min(1).max(80),
@@ -86,6 +107,7 @@ export const CategoryRowFields = z.object({
     .nullable(),
   cutoffMinutes: z.number().int().positive().max(20_160).nullable(),
   description: optionalText(5_000),
+  benefits: Benefits,
   links: Links,
 });
 export function categoryRowProblems(row: {

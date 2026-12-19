@@ -21,7 +21,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
-import { audit, id, softDelete } from "./columns";
+import { audit, id, softDelete, timestamptz } from "./columns";
 
 export const sport = pgEnum("sport", SPORTS);
 export const publishStatus = pgEnum("publish_status", PUBLISH_STATUSES);
@@ -49,6 +49,10 @@ export const eventEdition = pgTable(
     description: text("description"),
     registrationOpensOn: date("registration_opens_on"),
     registrationClosesOn: date("registration_closes_on"),
+    racePackStartsOn: date("race_pack_starts_on"),
+    racePackEndsOn: date("race_pack_ends_on"),
+    racePackVenue: text("race_pack_venue"),
+    racePackInfo: text("race_pack_info"),
     links: jsonb("links").$type<RaceLink[]>().notNull().default([]),
     eventStatus: eventStatus("event_status").notNull().default("scheduled"),
     publishStatus: publishStatus("publish_status").notNull().default("draft"),
@@ -74,6 +78,7 @@ export const categoryRow = pgTable(
     startTime: text("start_time"),
     cutoffMinutes: integer("cutoff_minutes"),
     description: text("description"),
+    benefits: jsonb("benefits").$type<string[]>().notNull().default([]),
     links: jsonb("links").$type<RaceLink[]>().notNull().default([]),
     publishStatus: publishStatus("publish_status").notNull().default("draft"),
     ...softDelete,
@@ -101,6 +106,26 @@ export const scheduleEntry = pgTable(
   (t) => [
     uniqueIndex("schedule_entry_user_row_uq").on(t.userId, t.categoryRowId),
     index("schedule_entry_row_idx").on(t.categoryRowId, t.hubVisibility),
+  ],
+);
+
+/** One row per reminder sent; the unique key makes a second run or a second process a no-op. */
+export const raceReminder = pgTable(
+  "race_reminder",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    editionId: uuid("edition_id")
+      .notNull()
+      .references(() => eventEdition.id),
+    stage: integer("stage").notNull(),
+    startDate: date("start_date").notNull(),
+    createdAt: timestamptz("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("race_reminder_uq").on(t.userId, t.editionId, t.stage, t.startDate),
+    index("race_reminder_edition_idx").on(t.editionId),
   ],
 );
 

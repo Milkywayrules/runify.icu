@@ -50,9 +50,29 @@ export const SuggestionReviewed = envelope(
   }),
 );
 
+export const REMINDER_STAGES = [30, 14, 7, 3] as const;
+export const RaceReminder = envelope(
+  "schedule.race.reminder",
+  z.object({
+    editionId: z.uuid(),
+    editionTitle: z.string(),
+    stage: z.union([z.literal(30), z.literal(14), z.literal(7), z.literal(3)]),
+    daysUntil: z.number().int().min(0),
+    startDate: z.iso.date(),
+    racePack: z
+      .object({
+        startsOn: z.iso.date().nullable(),
+        endsOn: z.iso.date().nullable(),
+        venue: z.string().nullable(),
+      })
+      .nullable(),
+  }),
+);
+
 export const DomainEvent = z.discriminatedUnion("type", [
   CategoryRowUpdated,
   EventEditionUpdated,
+  RaceReminder,
   SuggestionReviewed,
 ]);
 export type DomainEvent = z.infer<typeof DomainEvent>;

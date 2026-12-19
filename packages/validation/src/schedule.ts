@@ -34,7 +34,7 @@ export interface ScheduleEntry {
   createdAt: string;
   /** Live catalog values, joined on read. */
   row: CategoryRow;
-  edition: Omit<Edition, "description" | "organizerName" | "updatedAt">;
+  edition: Omit<Edition, "description" | "organizerName" | "racePackInfo" | "updatedAt">;
   /** False when the edition or row is no longer public. */
   listed: boolean;
 }

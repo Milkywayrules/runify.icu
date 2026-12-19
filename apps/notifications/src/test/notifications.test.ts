@@ -188,6 +188,71 @@ describe("templates", () => {
   });
 });
 
+describe("reminder templates", () => {
+  const remind = (
+    stage: 30 | 14 | 7 | 3,
+    daysUntil: number,
+    racePack: {
+      startsOn: string | null;
+      endsOn: string | null;
+      venue: string | null;
+    } | null = null,
+  ) =>
+    render({
+      ...edition([uuidv7()]),
+      type: "schedule.race.reminder",
+      payload: {
+        editionId: uuidv7(),
+        editionTitle: "Bromo Marathon",
+        stage,
+        daysUntil,
+        startDate: "2027-05-02",
+        racePack,
+      },
+    } as DomainEvent);
+
+  test("each stage names the real number of days and links to the season", () => {
+    for (const [stage, days] of [
+      [30, 30],
+      [30, 29],
+      [14, 14],
+      [7, 6],
+      [3, 3],
+      [3, 2],
+    ] as const) {
+      const message = remind(stage, days);
+      expect(message.title).toBe(`${days} days to Bromo Marathon`);
+      expect(message.href).toBe("/my-races");
+      expect(message.lines.length).toBeGreaterThanOrEqual(1);
+      expect(message.lines.length).toBeLessThanOrEqual(2);
+      for (const line of message.lines) {
+        expect(line).not.toMatch(/[!—–]/);
+        expect(line).not.toContain("→");
+      }
+    }
+  });
+
+  test("the tone changes by stage", () => {
+    expect(remind(30, 30).lines.join(" ")).toContain("month");
+    expect(remind(14, 14).lines.join(" ")).toContain("momentum");
+    expect(remind(7, 7).lines.join(" ")).toContain("calm");
+    expect(remind(3, 3).lines.join(" ")).toContain("gear");
+  });
+
+  test("the 3-day message gives race pack dates and venue, or points to the organizer", () => {
+    expect(
+      remind(3, 3, { startsOn: "2027-04-30", endsOn: "2027-05-01", venue: "Hall A" }).lines[0],
+    ).toBe("Race pack collection: 30 Apr to 1 May at Hall A.");
+    expect(remind(3, 3, { startsOn: "2027-04-30", endsOn: null, venue: null }).lines[0]).toBe(
+      "Race pack collection: 30 Apr.",
+    );
+    expect(remind(3, 3).lines[0]).toBe("Check the organizer's page for race pack collection.");
+    expect(
+      remind(7, 7, { startsOn: "2027-04-30", endsOn: null, venue: "Hall A" }).lines.join(" "),
+    ).not.toContain("Hall A");
+  });
+});
+
 test("env refuses the dev secret in production", () => {
   expect(() =>
     loadEnv({

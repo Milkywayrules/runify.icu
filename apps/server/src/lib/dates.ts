@@ -14,3 +14,13 @@ export function addDays(date: string, days: number): string {
 export function daysBetween(from: string, to: string): number {
   return Math.round((asUtc(to) - asUtc(from)) / DAY_MS);
 }
+
+/** Hour of day, 0 to 23, in the product's home timezone. */
+export function hourInJakarta(now = new Date()): number {
+  const hour = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).format(now);
+  return Number(hour);
+}

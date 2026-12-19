@@ -15,7 +15,13 @@ const joined = (db: Executor) =>
 type Joined = Awaited<ReturnType<typeof joined>>[number];
 
 function toScheduleEntry({ entry, row, edition }: Joined): ScheduleEntry {
-  const { description: _d, organizerName: _o, updatedAt: _u, ...shown } = toEdition(edition);
+  const {
+    description: _d,
+    organizerName: _o,
+    racePackInfo: _r,
+    updatedAt: _u,
+    ...shown
+  } = toEdition(edition);
   return {
     id: entry.id,
     runnerStatus: entry.runnerStatus,
