@@ -1,6 +1,6 @@
 import { type Executor, entryFile, racePhoto, storageCleanup } from "@runify/db";
 import type { EntryFile, RacePhoto } from "@runify/validation";
-import { asc, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, lt } from "drizzle-orm";
 
 export const photoUrl = (id: string) => `/api/race/photos/${id}`;
 export const fileUrl = (id: string) => `/api/race/files/${id}`;
@@ -61,6 +61,25 @@ export async function discardEntryFiles(tx: Executor, entryId: string): Promise<
     tx,
     gone.map((f) => f.storageKey),
   );
+}
+
+/** Removes the papers of an entry that were added before `before`. Returns how many. */
+export async function discardPapers(tx: Executor, entryId: string, before: Date): Promise<number> {
+  const gone = await tx
+    .delete(entryFile)
+    .where(
+      and(
+        eq(entryFile.entryId, entryId),
+        eq(entryFile.kind, "paper"),
+        lt(entryFile.createdAt, before),
+      ),
+    )
+    .returning({ storageKey: entryFile.storageKey });
+  await queueCleanup(
+    tx,
+    gone.map((f) => f.storageKey),
+  );
+  return gone.length;
 }
 
 export async function queueCleanup(tx: Executor, keys: string[], dueAt = new Date()) {

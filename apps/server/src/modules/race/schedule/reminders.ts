@@ -10,12 +10,10 @@ import { REMINDER_STAGES } from "@runify/events";
 import { recordEvent } from "@runify/events/outbox";
 import { and, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { addDays, daysBetween, hourInJakarta, todayInJakarta } from "../../../lib/dates";
-import type { Deps } from "../../../lib/deps";
 
 type Stage = (typeof REMINDER_STAGES)[number];
 
 const FIRST_HOUR = 7;
-const INTERVAL_MS = 10 * 60_000;
 
 /** A stage fires on its day and the day after, so one day of downtime loses nothing. */
 export function stageFor(daysUntil: number): Stage | null {
@@ -111,30 +109,4 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
     });
   }
   return reminded;
-}
-
-type RunnerDeps = Pick<Deps, "db" | "logger">;
-
-/** Checks for due reminders now and every ten minutes. stop() waits for the pass in flight. */
-export function startReminders({ db, logger }: RunnerDeps, { intervalMs = INTERVAL_MS } = {}) {
-  let running: Promise<unknown> = Promise.resolve();
-  let stopped = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
-  const tick = () => {
-    if (stopped) return;
-    running = sendDueReminders(db)
-      .then((count) => count > 0 && logger.info({ count }, "race reminders queued"))
-      .catch((err) => logger.error({ err }, "reminder pass failed"))
-      .finally(() => {
-        if (!stopped) timer = setTimeout(tick, intervalMs);
-      });
-  };
-  tick();
-
-  return async function stop() {
-    stopped = true;
-    clearTimeout(timer);
-    await running;
-  };
 }

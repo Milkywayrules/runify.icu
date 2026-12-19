@@ -1,0 +1,76 @@
+{
+  "races": [
+    {
+      "title": "Contoh Jakarta Marathon 2099",
+      "sport": "running",
+      "startDate": "2099-10-25",
+      "timezone": "Asia/Jakarta",
+      "venue": "Gelora Bung Karno",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "country": "ID",
+      "organizerName": "Contoh Organizer",
+      "description": "A city marathon starting at the stadium.",
+      "racePackStartsOn": "2099-10-22",
+      "racePackEndsOn": "2099-10-24",
+      "racePackVenue": "Gelora Bung Karno, Hall A",
+      "racePackProxy": "allowed",
+      "phases": [
+        {
+          "name": "Early bird",
+          "opensOn": "2099-05-01",
+          "closesOn": "2099-06-30",
+          "prices": [
+            { "category": "10K", "fee": 250000, "quota": 1000 },
+            { "category": "Marathon", "fee": 600000 }
+          ]
+        },
+        {
+          "name": "Regular",
+          "opensOn": "2099-07-01",
+          "closesOn": "2099-09-30",
+          "prices": [
+            { "category": "10K", "fee": 300000 },
+            { "category": "Marathon", "fee": 750000 }
+          ]
+        }
+      ],
+      "links": [
+        { "kind": "official", "label": "Official site", "url": "https://example.com/jakarta-marathon" }
+      ],
+      "sourceUrl": "https://example.com/jakarta-marathon/info",
+      "categories": [
+        { "name": "10K", "distanceMeters": 10000, "startTime": "05:30", "cutoffMinutes": 120 },
+        {
+          "name": "Marathon",
+          "distanceMeters": 42195,
+          "startTime": "04:30",
+          "cutoffMinutes": 420,
+          "benefits": ["Finisher medal", "Race jersey"]
+        }
+      ]
+    },
+    {
+      "title": "Contoh Bali Triathlon 2099",
+      "sport": "triathlon",
+      "expectedMonth": "2099-08",
+      "city": "Denpasar",
+      "province": "Bali",
+      "country": "ID",
+      "sourceUrl": "https://example.com/bali-triathlon",
+      "categories": [
+        {
+          "name": "Sprint",
+          "legs": [
+            { "discipline": "swim", "distanceMeters": 750 },
+            { "discipline": "bike", "distanceMeters": 20000 },
+            { "discipline": "run", "distanceMeters": 5000 }
+          ],
+          "feeMin": 900000,
+          "feeMax": 1100000
+        },
+        { "name": "Olympic" }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 import { categoryRow, type Database, type Executor, eventEdition, scheduleEntry } from "@runify/db";
 import type { EntryFile, HubVisibility, ScheduleEntry, UpdateEntry } from "@runify/validation";
 import { and, asc, eq, isNull, type SQL, sql } from "drizzle-orm";
-import { todayInJakarta } from "../../../lib/dates";
 import { AppError, notFound } from "../../../lib/errors";
 import { present } from "../../../lib/patch";
+import { assertFromRaceDay } from "../../../lib/race-day";
 import { toCategoryRow, toEdition } from "../catalog/public";
 import { discardEntryFiles, filesOf, photosOf, pictureOf } from "../files/public";
+import { cancelPaperDeletion } from "./after-race";
 
 const joined = (db: Executor) =>
   db
@@ -134,8 +135,7 @@ export async function updateEntry(db: Database, userId: string, id: string, patc
   const keepsake = set.finishSeconds || set.story || set.resultsUrl || set.photosUrl;
   if (keepsake) {
     const { edition } = await ownEntry(db, userId, id);
-    if (!edition.startDate || edition.startDate > todayInJakarta())
-      throw new AppError("conflict", "You can add this from race day on");
+    assertFromRaceDay(edition.startDate);
     if (set.finishSeconds && edition.eventStatus !== "scheduled")
       throw new AppError(
         "conflict",
@@ -145,12 +145,15 @@ export async function updateEntry(db: Database, userId: string, id: string, patc
   if (set.finishSeconds) set.runnerStatus = "completed";
   else if (set.runnerStatus && set.runnerStatus !== "completed") set.finishSeconds = null;
   if (Object.keys(set).length > 0) {
-    const updated = await db
-      .update(scheduleEntry)
-      .set({ ...set, updatedBy: userId })
-      .where(and(eq(scheduleEntry.id, id), eq(scheduleEntry.userId, userId)))
-      .returning({ id: scheduleEntry.id });
-    if (updated.length === 0) throw notFound("Schedule entry");
+    await db.transaction(async (tx) => {
+      const updated = await tx
+        .update(scheduleEntry)
+        .set({ ...set, updatedBy: userId })
+        .where(and(eq(scheduleEntry.id, id), eq(scheduleEntry.userId, userId)))
+        .returning({ id: scheduleEntry.id });
+      if (updated.length === 0) throw notFound("Schedule entry");
+      if (set.keepFiles) await cancelPaperDeletion(tx, id);
+    });
   }
   return ownEntry(db, userId, id);
 }

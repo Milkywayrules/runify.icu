@@ -1,2 +1,4 @@
 export { createDraftEdition } from "./draft";
-export { toCategoryRow, toEdition } from "./shape";
+export { lockEdition } from "./lock";
+export { adminDetail } from "./queries";
+export { expectedTo, lastDay, publicEdition, toCategoryRow, toEdition } from "./shape";

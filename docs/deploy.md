@@ -26,6 +26,18 @@ Any SMTP provider works. With [Resend](https://resend.com/docs/send-with-smtp), 
 
 To try real delivery from a laptop, put the same two values in `.env`. Without `SMTP_URL`, development writes mail to `.data/mail`.
 
+## Files
+
+Race photos, race papers and memories are stored on the `files` volume. Nothing to set up. Include this volume in the backups: the database only knows the names.
+
+To store them in Cloudflare R2 instead (10 GB free, checked 2026-12-19):
+
+1. Create a bucket and leave public access off. The server checks the owner and passes the file on.
+2. Create an R2 API token with "Object Read & Write" for that bucket only.
+3. Set `S3_ENDPOINT=https://ACCOUNT_ID.r2.cloudflarestorage.com`, `S3_BUCKET`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`. Set all four or none; the server refuses to start with a part of them.
+
+Files already on the volume are not moved by the switch. Copy them to the bucket first, with the same names, for example with `rclone copy`.
+
 ## What happens on deploy
 
 1. `migrate` and `migrate-notifications` apply migrations, then the bootstrap creates the first super-admin. Both are safe to repeat.

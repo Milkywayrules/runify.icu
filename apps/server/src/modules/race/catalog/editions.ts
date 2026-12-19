@@ -114,7 +114,14 @@ export function setEditionPublishStatus(
 
     const [after] = await tx
       .update(eventEdition)
-      .set({ publishStatus: status satisfies PublishStatus, updatedBy: actorId })
+      .set({
+        publishStatus: status satisfies PublishStatus,
+        // Publishing a race for the first time counts as a check.
+        ...(status === "published" && !before.checkedAt
+          ? { checkedAt: new Date(), checkedBy: actorId }
+          : {}),
+        updatedBy: actorId,
+      })
       .where(eq(eventEdition.id, id))
       .returning();
     if (!after) throw new Error("edition vanished while locked");

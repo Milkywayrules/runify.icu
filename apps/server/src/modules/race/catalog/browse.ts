@@ -13,13 +13,9 @@ import { todayInJakarta } from "../../../lib/dates";
 import type { Deps } from "../../../lib/deps";
 import { notFound } from "../../../lib/errors";
 import { listEditions, publicDetail } from "./queries";
-import { publicEdition } from "./shape";
+import { expectedTo, firstDay, lastDay, publicEdition } from "./shape";
 
 /** A race with only an expected month counts as taking up that whole month. */
-const expectedFrom = sql`(${eventEdition.expectedMonth} || '-01')::date`;
-const expectedTo = sql`(${expectedFrom} + interval '1 month' - interval '1 day')::date`;
-const firstDay = sql`coalesce(${eventEdition.startDate}, ${expectedFrom})`;
-const lastDay = sql`coalesce(${eventEdition.endDate}, ${eventEdition.startDate}, ${expectedTo})`;
 const escapeLike = (text: string) => text.replace(/[\\%_]/g, "\\$&");
 
 export function catalogFilter(query: CatalogQuery, today = todayInJakarta()) {

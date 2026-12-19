@@ -3,13 +3,23 @@ import {
   categoryRow,
   type Database,
   eventEdition,
+  raceNotice,
   SYSTEM_ACTOR_ID,
   scheduleEntry,
   user,
 } from "@runify/db";
-import type { CreateCategoryRow, CreateEdition, Role } from "@runify/validation";
+import {
+  type CreateCategoryRow,
+  type CreateEdition,
+  type Phase,
+  phaseFees,
+  phaseWindow,
+  type Role,
+} from "@runify/validation";
 import { hashPassword } from "better-auth/crypto";
 import { and, eq } from "drizzle-orm";
+import { v7 as uuidv7 } from "uuid";
+import { addDays, todayInJakarta } from "../lib/dates";
 import { createRuntime } from "../lib/runtime";
 import { grantRoles } from "../modules/account/rbac";
 
@@ -41,7 +51,12 @@ interface Sample {
   edition: Partial<CreateEdition> & Pick<CreateEdition, "title" | "sport">;
   publishStatus?: "draft" | "published";
   rows: (Partial<CreateCategoryRow> & { name: string })[];
+  /** Prices by category name. */
+  phases?: (Pick<Phase, "name" | "opensOn" | "closesOn"> & { prices: Record<string, number> })[];
+  notice?: string;
 }
+
+const inDays = (days: number) => addDays(todayInJakarta(), days);
 
 const SAMPLES: Sample[] = [
   {
@@ -229,13 +244,137 @@ const SAMPLES: Sample[] = [
     },
     rows: [{ name: "Half Marathon", distanceMeters: 21_097, feeMin: 400_000 }],
   },
+  // From here on dates count from the day of seeding, so something is always near.
+  {
+    slug: "angin-kota-marathon",
+    edition: {
+      title: "Angin Kota Marathon",
+      sport: "running",
+      startDate: inDays(62),
+      city: "Bandung",
+      province: "Jawa Barat",
+      venue: "Alun-alun Contoh",
+      organizerName: "Contoh Event Organizer",
+      description:
+        "A flat loop through the old town that starts before sunrise.\n\nWater every 2.5 km, and the last 5 km are closed to traffic.",
+      racePackStartsOn: inDays(57),
+      racePackEndsOn: inDays(61),
+      racePackVenue: "Gedung Contoh, hall 2",
+      racePackProxy: "allowed",
+      racePackInfo: "Bring your ID. A friend also needs a signed letter and a copy of your ID.",
+      links: [link("angin-kota"), signup("angin-kota")],
+    },
+    rows: [
+      { name: "Marathon", distanceMeters: 42_195, startTime: "04:00", cutoffMinutes: 420 },
+      {
+        name: "Half Marathon",
+        distanceMeters: 21_097,
+        startTime: "05:00",
+        cutoffMinutes: 210,
+        racePackStartsOn: inDays(59),
+        racePackEndsOn: inDays(61),
+        benefits: ["Race jersey", "Finisher medal", "Timing chip"],
+      },
+      {
+        name: "10K",
+        distanceMeters: 10_000,
+        startTime: "06:00",
+        racePackStartsOn: inDays(60),
+        racePackEndsOn: inDays(60),
+      },
+    ],
+    phases: [
+      {
+        name: "Early bird",
+        opensOn: inDays(-20),
+        closesOn: inDays(3),
+        prices: { Marathon: 600_000, "Half Marathon": 425_000, "10K": 275_000 },
+      },
+      {
+        name: "Regular",
+        opensOn: inDays(4),
+        closesOn: inDays(40),
+        prices: { Marathon: 750_000, "Half Marathon": 525_000, "10K": 350_000 },
+      },
+    ],
+    notice: "The half marathon now starts at 05:00 instead of 05:30.",
+  },
+  {
+    slug: "pasir-putih-half",
+    edition: {
+      title: "Pasir Putih Half",
+      sport: "running",
+      startDate: inDays(-1),
+      city: "Makassar",
+      province: "Sulawesi Selatan",
+      links: [link("pasir-putih")],
+    },
+    rows: [{ name: "Half Marathon", distanceMeters: 21_097, feeMin: 375_000 }],
+  },
+  {
+    slug: "lembah-hijau-10k",
+    edition: {
+      title: "Lembah Hijau 10K",
+      sport: "running",
+      startDate: inDays(-75),
+      city: "Bogor",
+      province: "Jawa Barat",
+      links: [link("lembah-hijau")],
+    },
+    rows: [{ name: "10K", distanceMeters: 10_000, feeMin: 250_000 }],
+  },
+  {
+    slug: "seribu-candi-marathon",
+    edition: {
+      title: "Seribu Candi Marathon",
+      sport: "running",
+      startDate: inDays(-430),
+      city: "Magelang",
+      province: "Jawa Tengah",
+      links: [link("seribu-candi")],
+    },
+    rows: [{ name: "Marathon", distanceMeters: 42_195, feeMin: 700_000 }],
+  },
+  {
+    slug: "puncak-awan-ultra",
+    edition: {
+      title: "Puncak Awan Ultra",
+      sport: "trail_running",
+      expectedMonth: inDays(560).slice(0, 7),
+      city: "Batu",
+      province: "Jawa Timur",
+      links: [link("puncak-awan")],
+    },
+    rows: [{ name: "60K", distanceMeters: 60_000 }],
+  },
 ];
 
-/** Which rows the dev runner has saved: [edition slug, row name]. They sit a week apart on purpose. */
-const RUNNER_ENTRIES = [
-  ["kabut-pagi-duathlon-2027", "Standard"],
-  ["senja-lereng-trail-2027", "10K"],
-] as const;
+/** What the dev runner has saved. The first two sit a week apart on purpose. */
+const RUNNER_ENTRIES: {
+  slug: string;
+  row: string;
+  set?: Partial<typeof scheduleEntry.$inferInsert>;
+}[] = [
+  { slug: "kabut-pagi-duathlon-2027", row: "Standard" },
+  { slug: "senja-lereng-trail-2027", row: "10K" },
+  { slug: "angin-kota-marathon", row: "Half Marathon", set: { priority: "A" } },
+  { slug: "puncak-awan-ultra", row: "60K" },
+  { slug: "pasir-putih-half", row: "Half Marathon", set: { runnerStatus: "registered" } },
+  {
+    slug: "lembah-hijau-10k",
+    row: "10K",
+    set: {
+      runnerStatus: "completed",
+      finishSeconds: 3_312,
+      story: "Rain from the start, and still my fastest 10K.",
+    },
+  },
+  {
+    slug: "seribu-candi-marathon",
+    row: "Marathon",
+    set: { runnerStatus: "completed", finishSeconds: 16_265 },
+  },
+];
 
 async function seedUsers(db: Database, passwordHash: string) {
   const ids = new Map<string, string>();
@@ -268,22 +407,55 @@ async function seedCatalog(db: Database) {
       .onConflictDoNothing()
       .returning({ id: eventEdition.id });
     if (!edition) continue;
-    await db.insert(categoryRow).values(
-      sample.rows.map((row) => ({
-        ...row,
-        editionId: edition.id,
-        distanceMeters: row.legs
-          ? row.legs.reduce((sum, leg) => sum + leg.distanceMeters, 0)
-          : row.distanceMeters,
-        publishStatus: status,
-        ...audit,
-      })),
-    );
+    const rows = await db
+      .insert(categoryRow)
+      .values(
+        sample.rows.map((row) => ({
+          ...row,
+          editionId: edition.id,
+          distanceMeters: row.legs
+            ? row.legs.reduce((sum, leg) => sum + leg.distanceMeters, 0)
+            : row.distanceMeters,
+          publishStatus: status,
+          ...audit,
+        })),
+      )
+      .returning();
+    if (sample.notice)
+      await db.insert(raceNotice).values({ editionId: edition.id, text: sample.notice, ...audit });
+    if (sample.phases) await seedPhases(db, edition.id, sample.phases, rows);
   }
 }
 
+async function seedPhases(
+  db: Database,
+  editionId: string,
+  named: NonNullable<Sample["phases"]>,
+  rows: (typeof categoryRow.$inferSelect)[],
+) {
+  const phases = named.map(
+    (phase): Phase => ({
+      ...phase,
+      id: uuidv7(),
+      prices: rows.flatMap((row) => {
+        const fee = phase.prices[row.name];
+        return fee === undefined ? [] : [{ categoryRowId: row.id, fee, quota: null }];
+      }),
+    }),
+  );
+  await db
+    .update(eventEdition)
+    .set({ phases, ...phaseWindow(phases) })
+    .where(eq(eventEdition.id, editionId));
+  for (const row of rows)
+    await db
+      .update(categoryRow)
+      .set(phaseFees(phases, row.id) ?? {})
+      .where(eq(categoryRow.id, row.id));
+}
+
 async function seedSchedule(db: Database, runnerId: string) {
-  for (const [slug, rowName] of RUNNER_ENTRIES) {
+  for (const { slug, row: rowName, set } of RUNNER_ENTRIES) {
     const [row] = await db
       .select({ id: categoryRow.id })
       .from(categoryRow)
@@ -293,6 +465,7 @@ async function seedSchedule(db: Database, runnerId: string) {
     await db
       .insert(scheduleEntry)
       .values({
+        ...set,
         userId: runnerId,
         categoryRowId: row.id,
         createdBy: runnerId,

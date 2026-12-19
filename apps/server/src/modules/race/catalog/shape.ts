@@ -1,6 +1,6 @@
 import { categoryRow, eventEdition } from "@runify/db";
 import type { CategoryRow, Edition } from "@runify/validation";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 
 export type EditionRecord = typeof eventEdition.$inferSelect;
 export type RowRecord = typeof categoryRow.$inferSelect;
@@ -67,3 +67,9 @@ export const publicRow = and(
   eq(categoryRow.publishStatus, "published"),
   isNull(categoryRow.deletedAt),
 );
+
+/** First and last possible day of a race; a race with only a month spans that month. */
+const expectedFrom = sql`(${eventEdition.expectedMonth} || '-01')::date`;
+export const expectedTo = sql`(${expectedFrom} + interval '1 month' - interval '1 day')::date`;
+export const firstDay = sql`coalesce(${eventEdition.startDate}, ${expectedFrom})`;
+export const lastDay = sql`coalesce(${eventEdition.endDate}, ${eventEdition.startDate}, ${expectedTo})`;

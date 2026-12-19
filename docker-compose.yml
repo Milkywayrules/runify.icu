@@ -14,6 +14,13 @@ x-server-env: &server-env
   SMTP_URL: ${SMTP_URL:?}
   MAIL_FROM: ${MAIL_FROM:?}
   BOOTSTRAP_SUPER_ADMIN_EMAIL: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:-}
+  # Files go to the `files` volume until all four S3 values are set.
+  STORAGE_DIR: /data/files
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_REGION: ${S3_REGION:-}
 
 services:
   postgres:
@@ -45,6 +52,7 @@ services:
     build: { context: ., dockerfile: docker/service.Dockerfile, args: { APP: server } }
     restart: unless-stopped
     environment: *server-env
+    volumes: ["files:/data/files"]
     depends_on: { migrate: { condition: service_completed_successfully } }
 
   notifications:
@@ -65,3 +73,4 @@ services:
 
 volumes:
   pg:
+  files:

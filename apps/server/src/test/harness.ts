@@ -1,5 +1,10 @@
+import { randomUUID } from "node:crypto";
+import { rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createDb, user } from "@runify/db";
 import { memoryMailer } from "@runify/mailer";
+import { diskStorage } from "@runify/storage";
 import type { Role } from "@runify/validation";
 import { eq, sql } from "drizzle-orm";
 import pino from "pino";
@@ -20,6 +25,7 @@ export function createHarness() {
   shared ??= createDb(url, { max: 5 });
   const db = shared;
   const mailer = memoryMailer();
+  const files = join(tmpdir(), `runify-test-files-${randomUUID()}`);
   const env = loadEnv({
     NODE_ENV: "test",
     PUBLIC_URL: ORIGIN,
@@ -28,7 +34,7 @@ export function createHarness() {
     BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret",
     INTERNAL_EVENTS_SECRET: "test-events-secret-test-events-secret",
   });
-  const deps = { env, db, mailer, logger: pino({ level: "silent" }) };
+  const deps = { env, db, mailer, storage: diskStorage(files), logger: pino({ level: "silent" }) };
   const app = createApp(deps);
 
   async function call<T = unknown>(
@@ -36,6 +42,8 @@ export function createHarness() {
     path: string,
     options: { body?: unknown; cookie?: string } = {},
   ) {
+    const { body } = options;
+    const isForm = body instanceof FormData;
     const response = await app.handle(
       new Request(`${ORIGIN}${path}`, {
         method,
@@ -43,9 +51,9 @@ export function createHarness() {
         headers: {
           origin: ORIGIN,
           ...(options.cookie ? { cookie: options.cookie } : {}),
-          ...(options.body === undefined ? {} : { "content-type": "application/json" }),
+          ...(body === undefined || isForm ? {} : { "content-type": "application/json" }),
         },
-        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        body: body === undefined || isForm ? body : JSON.stringify(body),
       }),
     );
     const text = await response.text();
@@ -90,6 +98,13 @@ export function createHarness() {
     });
   }
 
-  return { ...deps, app, call, signIn, reset, close: async () => {} };
+  return {
+    ...deps,
+    app,
+    call,
+    signIn,
+    reset,
+    close: () => rm(files, { recursive: true, force: true }),
+  };
 }
 export type Harness = ReturnType<typeof createHarness>;

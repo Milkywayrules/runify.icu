@@ -5,6 +5,8 @@ import {
   CreateEdition,
   type EditionDetail,
   type EditionListItem,
+  ImportCheckBody,
+  ImportCreateBody,
   type Page,
   SetPublishStatus,
   UpdateCategoryRow,
@@ -16,6 +18,7 @@ import type { Deps } from "../../../lib/deps";
 import { IdParam } from "../../../lib/params";
 import type { SessionGuard } from "../../account/rbac";
 import { createEdition, deleteEdition, setEditionPublishStatus, updateEdition } from "./editions";
+import { checkImport, importRaces } from "./import";
 import { adminDetail, listEditions } from "./queries";
 import { createRow, deleteRow, setRowPublishStatus, updateRow } from "./rows";
 
@@ -51,6 +54,14 @@ export const adminApi = ({ db }: Deps, guard: SessionGuard) =>
     .get("/editions/:id", ({ params }): Promise<EditionDetail> => adminDetail(db, params.id), {
       ...only,
       params: IdParam,
+    })
+    .post("/import/check", ({ body }) => checkImport(db, body.races), {
+      ...only,
+      body: ImportCheckBody,
+    })
+    .post("/import", ({ body, actor }) => importRaces(db, actor.id, body), {
+      ...only,
+      body: ImportCreateBody,
     })
     .post(
       "/editions",

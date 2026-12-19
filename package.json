@@ -34,6 +34,7 @@
     "format": "biome check --write .",
     "test": "bun run scripts/test.ts",
     "test:e2e": "bun run scripts/e2e.ts",
+    "docs:import-schema": "bun run scripts/import-schema.ts",
     "db:up": "docker compose -f docker-compose.dev.yml up -d --wait",
     "db:generate": "bun run --filter @runify/db --filter @runify/notifications db:generate",
     "db:migrate": "bun --env-file=.env packages/db/src/migrate.ts && bun --env-file=.env apps/notifications/src/migrate.ts",

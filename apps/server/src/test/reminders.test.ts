@@ -3,7 +3,8 @@ import { eventOutbox, raceReminder } from "@runify/db";
 import type { CategoryRow, EditionDetail } from "@runify/validation";
 import { eq } from "drizzle-orm";
 import { addDays, todayInJakarta } from "../lib/dates";
-import { sendDueReminders, stageFor, startReminders } from "../modules/race/schedule/reminders";
+import { startRacePasses } from "../modules/race/passes";
+import { sendDueReminders, stageFor } from "../modules/race/schedule/reminders";
 import { adminPath, people, publishedEdition, recorded } from "./fixtures";
 import { createHarness } from "./harness";
 
@@ -249,9 +250,9 @@ describe("content", () => {
 });
 
 describe("runner", () => {
-  test("starts, runs a pass on the real clock, and stops cleanly", async () => {
+  test("starts, runs every pass on the real clock, and stops cleanly", async () => {
     await savedRace(7);
-    const stop = startReminders(h, { intervalMs: 60_000 });
+    const stop = startRacePasses(h);
     await stop();
     expect(await reminders()).toEqual([]);
   });
