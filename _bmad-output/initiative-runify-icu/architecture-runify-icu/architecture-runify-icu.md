@@ -122,6 +122,12 @@ flowchart TB
 - **Binds:** reminders, registration alerts
 - **Rule:** A pass is a plain function that takes the database and the time, sends each message once through a unique key, and is started by one shared timer.
 
+### AD-15 — Outside services sit behind a package [ADOPTED]
+
+- **Binds:** `packages/mailer`, `packages/storage`, any later outside service
+- **Prevents:** Vendor calls in features; a missing account blocking development or tests
+- **Rule:** A package offers a small interface, a local version for development and tests, and the real one. `apps/server/src/lib/runtime.ts` picks from the environment; features receive it through `Deps`. `packages/storage`: `put`, `get`, `delete`. The database row is written last and removed first, so a crash leaves at most an unreferenced file, which a timed pass removes.
+
 ## Consistency Conventions
 
 | Concern | Convention |
@@ -173,6 +179,7 @@ packages/
   validation/src/          # Zod contracts
   events/src/              # event contracts, outbox
   mailer/src/              # SMTP auth email
+  storage/src/             # files: disk or S3-compatible bucket
 ```
 
 `apps/notifications` owns its own `notify` schema and migrations inside the app.

@@ -44,6 +44,12 @@ flowchart LR
 | **Stamp** | The mark on a race you finished | 2:08:41 | `finish_seconds` |
 | **Registration alert** | Inbox message when a phase opens or is about to close | "Early bird opens tomorrow" | `schedule.registration.alert` |
 | **Import** | Many draft races from one file | | `catalog/import` |
+| **Race file** | A private paper for one race, deleted after it | Payment invoice | `entry_file`, kind `paper` |
+| **Memory** | A private keepsake of a finished race, kept for good | Certificate, medal, photo, story | `entry_file`, kind `certificate`, `medal`, `photo` |
+| **Medal wall** | All medals of a runner, by year | | `/my-races/medals` |
+| **Notice** | Short dated news an admin posts on a race | "Start moved to the north gate" | `race_notice` |
+| **Report** | A runner says a detail is wrong | | `race_report` |
+| **Checked** | When an admin last confirmed the details | | `checked_at` |
 | **Audit trail** | Permanent record of who changed what in the catalog and platform | | `history` |
 | **Entry** | One saved category in My races | My Half Marathon in Jakarta | `schedule_entry` |
 | **Clash** | Two entries on the same days, or less than 14 days apart | Duathlon 8 Aug, trail 15 Aug | `clashes` |

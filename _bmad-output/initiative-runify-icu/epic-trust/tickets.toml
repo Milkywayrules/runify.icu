@@ -1,0 +1,23 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Notices, checked time and reports API"
+description = "Tables, rules, events, messages."
+verify = "API tests."
+covers = ["CAP-26", "CAP-27"]
+after = ["8.3"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Notices, checked time and reports pages"
+description = "Race page and admin lists."
+verify = "e2e and a look."
+covers = ["CAP-26", "CAP-27"]
+after = [1, "10.2"]
+hitl = false
+risk = "low"

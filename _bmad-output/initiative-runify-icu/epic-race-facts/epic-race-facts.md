@@ -22,7 +22,7 @@ The server side of v2.0: new race facts, derived dates and fees, the audit trail
 
 ## Boundaries
 
-No uploads, memories, notices, email alerts or audit screen in v2.0. Import rules in `architecture-runify-icu/namespaces.md`.
+No ID cards, email alerts or audit screen in v2.0. Import rules in `architecture-runify-icu/namespaces.md`.
 
 ## References
 

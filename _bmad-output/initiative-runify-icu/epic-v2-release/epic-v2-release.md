@@ -20,7 +20,7 @@ Final review, checks and the release candidate. The requirements are the cited `
 
 ## Boundaries
 
-No uploads, memories, notices, email alerts or audit screen in v2.0. Import rules in `architecture-runify-icu/namespaces.md`.
+No ID cards, email alerts or audit screen in v2.0. Import rules in `architecture-runify-icu/namespaces.md`.
 
 ## References
 

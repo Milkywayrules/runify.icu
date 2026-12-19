@@ -11,9 +11,8 @@ updated: 2026-12-19
 
 | Release | Rows |
 | --- | --- |
-| **v2.0** (agreed, in progress) | 1 to 8 without photo uploads, 11 days to train, and the finish time from 14 |
-| **v2.1** | Photo uploads, 13 My files, 15 race memories |
-| **v2.2** | 9 last checked and report a mistake, 10 notices |
+| **v2.0** (agreed, in progress) | 1 to 11, 13, 15 and the finish time from 14 |
+| Later | 12, the rest of 14, 16 to 20 |
 
 ## Features
 

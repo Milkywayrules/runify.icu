@@ -1,0 +1,45 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Storage package"
+description = "Interface, disk version, S3 version, content type check."
+verify = "Shared tests on both, the S3 one against a local stand-in."
+covers = ["CAP-23"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Files, memories and race photos API"
+description = "Tables, owner checks, limits, serving, story and links."
+verify = "API tests including other users and wrong types."
+covers = ["CAP-23", "CAP-24", "CAP-25"]
+after = [1, "8.1"]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "After-race steps"
+description = "Ask, remind, delete, keep."
+verify = "Tests with a fixed clock."
+covers = ["CAP-24"]
+after = [2]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Files, memories and medal wall pages"
+description = "My stuff on the race page, medal wall, race photos in the form."
+verify = "e2e and a look."
+covers = ["CAP-23", "CAP-24", "CAP-25"]
+after = [2, "10.3"]
+hitl = false
+risk = "medium"

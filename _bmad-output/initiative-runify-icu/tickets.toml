@@ -80,4 +80,18 @@ id = 12
 slug = "epic-v2-release"
 title = "v2.0 is ready for the PO to try"
 covers = []
-after = [{ epic = 9, needs = "the admin side" }, { epic = 10, needs = "the runner side" }, { epic = 11, needs = "alerts" }]
+after = [{ epic = 9, needs = "the admin side" }, { epic = 10, needs = "the runner side" }, { epic = 11, needs = "alerts" }, { epic = 13, needs = "files and memories" }, { epic = 14, needs = "notices and reports" }]
+
+[[epic]]
+id = 13
+slug = "epic-files-and-memories"
+title = "A race keeps its papers until it is over and its memories for good"
+covers = ["CAP-23", "CAP-24", "CAP-25"]
+after = [{ epic = 8, needs = "finish time" }]
+
+[[epic]]
+id = 14
+slug = "epic-trust"
+title = "Runners can trust the details"
+covers = ["CAP-26", "CAP-27"]
+after = [{ epic = 8, needs = "the race facts" }]

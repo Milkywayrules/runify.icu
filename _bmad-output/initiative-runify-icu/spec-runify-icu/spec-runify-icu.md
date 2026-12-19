@@ -22,7 +22,7 @@ sources:
 
 # runify.icu — product spec
 
-CAP-1 to CAP-13 are v1, frozen at tag `v1.0.0-rc.1`. CAP-14 to CAP-22 are v2.0.
+CAP-1 to CAP-13 are v1, frozen at tag `v1.0.0-rc.1`. CAP-14 to CAP-27 are v2.0.
 
 ## Why
 
@@ -118,6 +118,26 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **intent:** A finished race feels finished.
   - **success:** From race day on, the runner can save a finish time; the entry becomes `completed` and a large stamp with name, time, distance and date lies across the banner on the race page and in My races; removing the time removes the stamp.
 
+- **CAP-23**
+  - **intent:** Files are stored behind one interface, so the place can change without touching features.
+  - **success:** With no bucket configured, files land on disk; with bucket settings, the same tests and features use an S3-compatible bucket; no feature imports a storage vendor. An admin adds a picture and up to 8 photos with a source note to a race, and the public sees them only while the race is listed.
+
+- **CAP-24**
+  - **intent:** A runner keeps the papers of a race with the race, only as long as needed.
+  - **success:** The owner of an entry, and nobody else, adds, opens and deletes up to 10 files (PDF, JPEG, PNG, WebP, 10 MB each); the day after the race one message asks for what is still empty and what to do with the files; "keep" stops the questions; without an answer a reminder comes on day 7 and the files are deleted on day 30, with the date named in both messages.
+
+- **CAP-25**
+  - **intent:** A finished race keeps its memories for good.
+  - **success:** On a finished entry the owner adds a certificate, a medal picture, up to 10 photos, a story of up to 2 000 characters, and links to official results and photo album; these are never deleted by a timer; a medal wall shows every medal by year.
+
+- **CAP-26**
+  - **intent:** Important news about a race reaches its savers in one place.
+  - **success:** An admin posts a short dated notice on a listed race; it shows on the race page, newest first, and reaches every active saver once; the admin can take it down.
+
+- **CAP-27**
+  - **intent:** Runners can tell how fresh the details are and help correct them.
+  - **success:** "Still correct" sets the checked time that the race page shows and sends no notice; admins see listed, upcoming races ordered by the oldest check; a signed-in runner reports a mistake with a short text; an admin closes it as fixed or not a mistake, and the runner is told.
+
 ## Constraints
 
 - **Stack and client contract** are fixed in [`stack.md`](stack.md) and architecture **AD-1**, **AD-7** — Pages Router web, Elysia API, Eden Treaty, Zod-only shared validation, Drizzle + PostgreSQL, better-auth, Bun for API/notification services, Node for Next production.
@@ -126,6 +146,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 - **Data model** (**AD-5**): every persistent table **MUST** include audit columns and orthogonal status fields as named in [`entity-status-and-audit.md`](entity-status-and-audit.md); **MUST NOT** overload a single `status` enum across publish, workflow, and hub concerns.
 - **Public ids**: **UUID v7** (RFC 9562) stored as Postgres `uuid` for all externally exposed entity identifiers (**MUST NOT** use int serials or opaque v4-only policy without time order). See [`stack.md`](stack.md).
 - **Schedule integrity**: schedule entries **MUST** reference catalog **category rows** only; **MUST NOT** allow detached free-text races.
+- **Private files** **MUST** be served only by `apps/server` after an owner check, never by a public bucket address; the type is read from the file's content, not its name.
 - **History** (**AD-13**): one module owns the audit trail; other modules **MUST** write through its entry and **MUST NOT** touch its table.
 - **Notices:** one change made by an admin **MUST** produce at most one notice per runner, derived fields included.
 - **v1 scope fence** (**AD-8**): **MUST NOT** ship Strava/Garmin/Coros sync, public profile URLs, groups, share-card pipelines, organizer registration/checkout, or coaching features in v1.
@@ -137,7 +158,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 - **Official registration or payments** on runify.
 - **Email change notices** (in-app first; email **MAY** follow without changing the event contract). Auth email is in scope.
 - Treating **developer DB seeding** as the primary catalog editorial workflow.
-- In v2.0: photo and file uploads, race memories, notices, "last checked", email alerts, an audit trail screen, an activity log, CSV import.
+- In v2.0: ID card storage, email alerts, an audit trail screen, an activity log, CSV import.
 
 ## Success signal
 
@@ -149,7 +170,7 @@ A runner adds at least one **catalog category row** to their private schedule, r
 - **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions, confirmed by the PO on 2026-12-19. **CAP-12** and **CAP-13** were requested by the PO the same day.
 - UI copy is English (PO, 2026-12-19); fees default to IDR; default timezone is Asia/Jakarta.
 
-- v2.0 scope: PO, 2026-12-19, registration alerts included. The PO is away until `v2.0.0-rc.1`; smaller choices are the tech lead's and are logged in the memlog.
+- v2.0 scope: PO, 2026-12-19, and later the same day everything once planned as v2.1 and v2.2, in one release candidate. The PO is away until `v2.0.0-rc.1`; smaller choices are the tech lead's and are logged in the memlog.
 
 ## Open Questions
 
