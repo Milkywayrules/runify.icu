@@ -4,6 +4,38 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+Version 2: a new look, race memories, registration alerts and quick catalog work.
+
+### Runners
+
+- A new look in light and dark, made for the phone, with a personal Home: next races, what needs doing, and the latest news.
+- "My season" is now "My races": one year at a time, as a list, cards or a calendar.
+- Every race has a picture: a banner drawn from its name, or a photo.
+- The race page shows dates as a timeline, cards or a calendar, with registration phases and race pack days per distance.
+- A race without a date can say "around July 2028" and is sorted into that month.
+- Inbox messages the day before registration opens, on the day, and 3 days before it closes.
+- Add your finish time and get a big stamp across the race.
+- Keep race papers with a race. The day after the race runify asks what to do with them. Without an answer they are deleted 30 days after the race, and two messages name the date first.
+- Keep memories for good: certificate, medal, photos, a story, and links to results and albums. A medal wall shows every medal.
+- Read news about a race on its page, see when its details were last checked, and report a mistake.
+
+### Race admins
+
+- Add many races at once from a file; an AI agent can prepare it ([guide](docs/import/README.md)). They arrive as drafts.
+- The race form is split in steps, and drafts save themselves. Countries have flags; Indonesian provinces and cities come from a list.
+- Registration phases with a price and quota per distance.
+- Design the banner, add photos, and paste a Google map.
+- Post a notice to everyone who saved a race, mark details as still correct, and answer mistake reports.
+
+### Platform
+
+- Every change to races, roles and switches is recorded for good. There is no screen for it yet.
+- Uploaded files go to a disk volume, or to Cloudflare R2 when its settings are filled in ([deploy guide](docs/deploy.md#files)).
+
+### Upgrading from 1.0
+
+- Migrations only add; nothing to do by hand. Include the new `files` volume in the backups.
+
 ## [1.0.0-rc.1] - 2026-12-19
 
 First complete version, waiting for its first deploy.
