@@ -96,10 +96,9 @@ A runner adds at least one **catalog category row** to their private schedule, r
 ## Assumptions
 
 - In-app is the only v1 channel for **change notices**; **auth email** is separate and required (CAP-2).
-- **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions under PO delegation (2026-12-18); PO confirms.
-- UI copy is English; fees default to IDR; default timezone is Asia/Jakarta.
+- **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions, confirmed by the PO on 2026-12-19.
+- UI copy is English (PO, 2026-12-19); fees default to IDR; default timezone is Asia/Jakarta.
 
 ## Open Questions
 
-- Production SMTP provider and sender domain (any SMTP works; needed before deploy, not before build).
-- UI language: English, Indonesian, or both.
+- Production SMTP provider and sender domain (any SMTP works). PO 2026-12-19: none for now; MUST NOT block development or tests, which write mail to `.data/mail`.
