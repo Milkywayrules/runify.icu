@@ -40,6 +40,7 @@
         "@runify/db": "workspace:*",
         "@runify/events": "workspace:*",
         "@runify/mailer": "workspace:*",
+        "@runify/storage": "workspace:*",
         "@runify/validation": "workspace:*",
         "better-auth": "catalog:",
         "dayjs": "catalog:",
@@ -60,6 +61,8 @@
       "version": "0.0.0",
       "dependencies": {
         "@elysiajs/eden": "^1.4.9",
+        "@fontsource-variable/figtree": "^5.3.1",
+        "@fontsource-variable/outfit": "^5.3.1",
         "@fontsource-variable/sofia-sans": "^5.2.0",
         "@fontsource-variable/sofia-sans-condensed": "^5.2.0",
         "@mantine/core": "^9.9.1",
@@ -72,6 +75,7 @@
         "@tabler/icons-react": "^3.35.0",
         "@tanstack/react-query": "^5.90.0",
         "better-auth": "catalog:",
+        "country-flag-icons": "^1.6.20",
         "dayjs": "catalog:",
         "next": "^16.5.3",
         "react": "^19.3.1",
@@ -139,6 +143,15 @@
         "@runify/config": "workspace:*",
         "@types/bun": "catalog:",
         "@types/nodemailer": "^8.0.2",
+        "typescript": "catalog:",
+      },
+    },
+    "packages/storage": {
+      "name": "@runify/storage",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@runify/config": "workspace:*",
+        "@types/bun": "catalog:",
         "typescript": "catalog:",
       },
     },
@@ -286,6 +299,10 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
+    "@fontsource-variable/figtree": ["@fontsource-variable/figtree@5.3.1", "", {}, "sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw=="],
+
+    "@fontsource-variable/outfit": ["@fontsource-variable/outfit@5.3.1", "", {}, "sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg=="],
+
     "@fontsource-variable/sofia-sans": ["@fontsource-variable/sofia-sans@5.3.1", "", {}, "sha512-qjgEQNQ1HWPF43WRbzQ76zElXdy1wOmQTOE/yVR1Ako+O+NFp0cVZcEW6yUqsrSkrmkYHgniJI/ijTKZw9uQsQ=="],
 
     "@fontsource-variable/sofia-sans-condensed": ["@fontsource-variable/sofia-sans-condensed@5.3.1", "", {}, "sha512-uUc228Mv/w9GJnm5/OIr1EMELAgXkmXTdH8wQwIh7PvD9JXxpznhb8XwuEuz5nbl4CqQKxHeuvQMH0Gb/C+cLg=="],
@@ -418,6 +435,8 @@
 
     "@runify/server": ["@runify/server@workspace:apps/server"],
 
+    "@runify/storage": ["@runify/storage@workspace:packages/storage"],
+
     "@runify/validation": ["@runify/validation@workspace:packages/validation"],
 
     "@runify/web": ["@runify/web@workspace:apps/web"],
@@ -503,6 +522,8 @@
     "commander": ["commander@15.1.0", "", {}, "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="],
 
     "cookie": ["cookie@1.1.1", "", {}, "sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ=="],
+
+    "country-flag-icons": ["country-flag-icons@1.6.20", "", {}, "sha512-py8JiEKzjhYw6HPJ0L7SxLgCYim36UPRTZX43/kqGueUCZLSvnrqAiwW8HtQibur7mdkFQUkjOgdK+o/9FBtaw=="],
 
     "csstype": ["csstype@3.2.4", "", {}, "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="],
 
