@@ -44,6 +44,6 @@ Read in this order:
 
 - Decision: work locally until the PO returns to GitHub (PO, 2026-12-18).
 - Decision: PO delegated gap-fixing and complementary features to the tech lead (2026-12-18).
-- Assumption: CAP-9, CAP-10, CAP-11 fit the wedge; PO confirms.
-- Open question: production SMTP provider and sender domain; epic-release waits on it.
-- Parked for after v1: registration-deadline reminders, catalog bulk import, email notices, share cards, integrations.
+- Decision: CAP-9 to CAP-13 confirmed; v1 accepted on the tech lead's checks (PO, 2026-12-19). Deploy is still open.
+- Decision: mail goes through Resend from email.dioilham.com until runify has its own domain (PO, 2026-12-19).
+- What comes after v1, ranked: [`roadmap.md`](./roadmap.md).
