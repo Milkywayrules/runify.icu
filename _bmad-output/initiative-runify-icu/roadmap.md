@@ -27,13 +27,14 @@ Ranked proposal. The PO decides the cut for v2. "Before" is the rank in the prev
 | 12 | 12 | My race admin | Paid, cost, bib, hotel, transport, gear, who collects the pack; private and optional | Replaces notes and Sheets |
 | 13 | 13 | My files | Private files per race: invoice, registration email, forms. Two days after the race runify asks: delete or keep; it reminds on day 7 and deletes on day 30 without an answer. Both messages state the delete date. No ID cards | Strong value; private files still need careful storage |
 | 14 | 14 | Results and PBs | Finish time, note, link to Strava or Garmin; a large stamp with the time across the race picture | Reason to come back |
-| 15 | 15 | Proper international races | Country filter, country shown, reminders in the race's own time zone | Stored already, not used everywhere |
-| 16 | 16 | Race rules card | Cut-offs, required gear; every field optional | Useful, more data to enter |
-| 17 | 17 | Race week checklist | One list for the last seven days | Partly covered by reminders |
-| 18 | 18 | Alerts by email | Same alerts outside the app | PO: not needed soon |
-| 19 | 19 | Organizer accounts | An organizer edits only their own races | Needs users first |
+| 15 | new | Race memories (idea) | Kept for good on a finished race: certificate, medal, photos, a short story; a medal wall per year | Reason to stay for years; shares private storage with My files |
+| 16 | 15 | Proper international races | Country filter, country shown, reminders in the race's own time zone | Stored already, not used everywhere |
+| 17 | 16 | Race rules card | Cut-offs, required gear; every field optional | Useful, more data to enter |
+| 18 | 17 | Race week checklist | One list for the last seven days | Partly covered by reminders |
+| 19 | 18 | Alerts by email | Same alerts outside the app | PO: not needed soon |
+| 20 | 19 | Organizer accounts | An organizer edits only their own races | Needs users first |
 
-The order did not change in this round; some rows grew. Private notes per saved race are already in v1.
+Only row 15 is new in this round; the rows below it moved down one. Private notes per saved race are already in v1.
 
 Merged: public change history (was 8) becomes part of the audit trail below. Out: bib resale, organizer trust badges.
 
@@ -43,7 +44,7 @@ Merged: public change history (was 8) becomes part of the audit trail below. Out
 | --- | --- | --- |
 | Before real users | Backups with one restore tested, error alerts, uptime alerts | PO |
 | With v2, screen later | Audit trail: who changed what, old and new value, append-only | Super admin: all. Race admin: race changes only |
-| After launch | Activity log: what people did (signed in, saved a race), kept for a limited time | Super admin |
+| After launch | Activity log: what people did (signed in, saved a race), kept 12 months; totals without names are kept for good | Super admin |
 | After launch | Numbers page: sign-ups, saves, active runners, races published | Super admin |
 
 Audit trail and activity log are one submodule, `ops/history`, with one public entry. Other modules only call that entry; nobody else writes or reads its tables. They stay two tables, because the audit trail is kept and the activity log expires.
@@ -52,6 +53,5 @@ Venue map: the admin pastes the "Embed a map" code from Google Maps. We keep onl
 
 ## Waiting on the PO
 
-- A yes or changes on `design-explorations/2026-12-19-combined.html`.
-- How long the activity log keeps who did what.
+- Race memories: which parts, and whether it belongs in v2.
 - Which rows make up v2.

@@ -25,5 +25,5 @@ AGENTS.md is shared with Cursor and holds every project rule. This file only add
 
 ## UI work
 
-- Read `PRODUCT.md` and `DESIGN.md`, then the `impeccable` skill. Phone width (390 px) comes first.
+- Read `PRODUCT.md`, `DESIGN.md` and `EXPERIENCE.md`, then the `impeccable` skill. Phone width (390 px) comes first.
 - Look at the rendered page at 390 and 1280 px, light and dark, before calling it done.

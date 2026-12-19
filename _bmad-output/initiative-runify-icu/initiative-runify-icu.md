@@ -36,9 +36,10 @@ Read in this order:
 
 1. spec — [`spec-runify-icu/spec-runify-icu.md`](./spec-runify-icu/spec-runify-icu.md) and its companions (build contract, wins over the rest)
 2. architecture — [`architecture-runify-icu/architecture-runify-icu.md`](./architecture-runify-icu/architecture-runify-icu.md), [`namespaces.md`](./architecture-runify-icu/namespaces.md)
-3. brief — [`brief-runify-icu/brief-runify-icu.md`](./brief-runify-icu/brief-runify-icu.md), [`addendum.md`](./brief-runify-icu/addendum.md), [`diagrams.md`](./brief-runify-icu/diagrams.md)
-4. breakdown — [`tickets.toml`](./tickets.toml) and the `epic-*` folders
-5. policy — [`ARTIFACT-LIFECYCLE.md`](./ARTIFACT-LIFECYCLE.md); lineage only — [`forge-runify-icu/`](./forge-runify-icu/)
+3. design — [`DESIGN.md`](../../DESIGN.md), [`EXPERIENCE.md`](../../EXPERIENCE.md), [prototype](./design-explorations/2026-12-19-combined.html)
+4. brief — [`brief-runify-icu/brief-runify-icu.md`](./brief-runify-icu/brief-runify-icu.md), [`addendum.md`](./brief-runify-icu/addendum.md), [`diagrams.md`](./brief-runify-icu/diagrams.md)
+5. breakdown — [`tickets.toml`](./tickets.toml) and the `epic-*` folders
+6. policy — [`ARTIFACT-LIFECYCLE.md`](./ARTIFACT-LIFECYCLE.md); lineage only — [`forge-runify-icu/`](./forge-runify-icu/)
 
 ## Notes
 

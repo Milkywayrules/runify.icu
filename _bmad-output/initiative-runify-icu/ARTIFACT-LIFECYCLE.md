@@ -12,6 +12,8 @@ Chat is intake. Durable product and planning truth lives in this folder, and onc
 | `spec-runify-icu/` | `bmad-spec` | **Build contract.** Wins over every file below |
 | `architecture-runify-icu/` | `bmad-architecture` | Boundaries and `AD-*` |
 | `tickets.toml`, `epic-*/` | `bmad-ticket` | What is built and what is next |
+| `DESIGN.md`, `EXPERIENCE.md` (repo root) | `bmad-ux` | How it looks and behaves. At the root, next to `PRODUCT.md`, where design tools look |
+| `design-explorations/` | `bmad-ux` | The approved prototype only |
 | `brief-runify-icu/` | `bmad-product-brief` | Why, scope fence |
 | `forge-runify-icu/` | `bmad-forge-idea` | Lineage only |
 
