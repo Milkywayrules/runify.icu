@@ -32,6 +32,7 @@ Plain, short English. A button says what happens: "Delete 3 files", "Stamp it". 
 - **Sub-points:** a step on the timeline gets them when distances or registration phases have their own dates.
 - **Calendar:** overlapping dates each get their own row. It keeps its month when the screen turns or changes size.
 - **Banner:** a race without a picture gets one from its name, the same one every time. Only admins see the maker, on the create and edit forms: scene, colours, show the name, "Make another".
+- **Sheet:** for a short task that should not leave the page: filters, save a race, add a finish time, add a memory. Bottom sheet on a phone, side drawer on desktop. It has a visible close button and closes with the browser's back button. Long forms get a page; deleting gets a small dialog.
 - **Map:** loads when the runner taps it.
 - **Notes:** private, one per saved race.
 

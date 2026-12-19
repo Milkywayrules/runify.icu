@@ -86,7 +86,25 @@ Flat. A card is a white surface on the grey page, with no shadow and no card ins
 | Calendar | Month grid, bars stacked so overlapping dates can all be read |
 | Year line | January to December, filled dots for finished races, open dots for coming ones |
 | Stamp | Round ink stamp wider than the banner is high, turned about 10 degrees, pressed across a faded banner. Race name, time, distance, date |
+| Sheet | Phone: slides up from the bottom, rounded top corners, at most 90% of the screen high. Desktop: side drawer on the right |
 | Flag | Our own small SVG, with the country name as its label. Never an emoji |
+
+### Built with Mantine
+
+The prototype shows the look to reach, not pixels to copy. Where Mantine's own spacing or behaviour is close enough, Mantine wins. Colours, fonts and corners go in `apps/web/src/lib/theme.ts`, so every component gets them at once.
+
+| Part | Built with |
+| --- | --- |
+| Buttons, fields, cards, switches, menus | Mantine, styled by the theme |
+| Layout and view choice | `SegmentedControl` |
+| Timeline and sub-points | `Timeline`, with our own sub-point list |
+| Header that returns, shortcuts that follow | `use-headroom`, `use-scroll-spy` |
+| Remembered choices | `use-local-storage` |
+| Bottom sheet and side drawer | `Drawer`, `position` bottom or right |
+| Race cards on Home | CSS scroll snap; no carousel package |
+| Banner, stamp, year line, calendar with overlapping bars, flags | Our own components with CSS modules |
+
+There is no second UI library and no Tailwind.
 
 ## Do's and Don'ts
 

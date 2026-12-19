@@ -27,7 +27,7 @@ Ranked proposal. The PO decides the cut for v2. "Before" is the rank in the prev
 | 12 | 12 | My race admin | Paid, cost, bib, hotel, transport, gear, who collects the pack; private and optional | Replaces notes and Sheets |
 | 13 | 13 | My files | Private files per race: invoice, registration email, forms. Two days after the race runify asks: delete or keep; it reminds on day 7 and deletes on day 30 without an answer. Both messages state the delete date. No ID cards | Strong value; private files still need careful storage |
 | 14 | 14 | Results and PBs | Finish time, note, link to Strava or Garmin; a large stamp with the time across the race picture | Reason to come back |
-| 15 | new | Race memories (idea) | Kept for good on a finished race: certificate, medal, photos, a short story; a medal wall per year | Reason to stay for years; shares private storage with My files |
+| 15 | new | Race memories | Kept for good on a finished race: certificate, medal, up to 10 photos, a short story, links to the official results and photo album; then a medal wall | Reason to stay for years; shares private storage with My files |
 | 16 | 15 | Proper international races | Country filter, country shown, reminders in the race's own time zone | Stored already, not used everywhere |
 | 17 | 16 | Race rules card | Cut-offs, required gear; every field optional | Useful, more data to enter |
 | 18 | 17 | Race week checklist | One list for the last seven days | Partly covered by reminders |
@@ -51,7 +51,13 @@ Audit trail and activity log are one submodule, `ops/history`, with one public e
 
 Venue map: the admin pastes the "Embed a map" code from Google Maps. We keep only the Google address inside it and load the map when a runner taps it. No API key.
 
+Later, agreed as good ideas: the same race across years, one year ago today, year in review (not before there is a year of data).
+
+Files and photos live in a private Cloudflare R2 bucket; runners reach them only through our server. Checked 2026-12-19: 10 GB stored is free each month, sending files out is free, and extra storage costs $0.0185 per GB each month (new price, $0.015 for subscriptions started before 2027 until 15 March 2027). Photos are shrunk before they are stored.
+
+Same race across years: an edition gets an optional link to a race series. The admin picks "same race as"; runify only suggests by name and never links alone.
+
 ## Waiting on the PO
 
-- Race memories: which parts, and whether it belongs in v2.
+- Name of the season page once a runner has several years in it.
 - Which rows make up v2.
