@@ -36,20 +36,28 @@ flowchart LR
 | **Leg** | One part of a multisport category | Swim 750 m | `legs` |
 | **Race pack** | What a runner collects before race day: bib, jersey, chip | Collection 4 to 5 June | `race_pack_*` |
 | **Benefits** | What the entry fee includes | Jersey, medal, insurance | `benefits` |
-| **Season** | A runner's private list of saved categories | The My season page | `race/schedule` |
-| **Entry** | One saved category in one season | My Half Marathon in Jakarta | `schedule_entry` |
+| **My races** | A runner's private list of saved categories | The My races page | `race/schedule` |
+| **Season** | One calendar year of My races | 2027 | the year of `start_date` |
+| **Phase** | One part of registration with its own dates and prices | Early bird | `phases` |
+| **Expected month** | When a race without a date should happen | Around July 2028 | `expected_month` |
+| **Banner** | The picture of a race, drawn from its name | | `banner` |
+| **Stamp** | The mark on a race you finished | 2:08:41 | `finish_seconds` |
+| **Registration alert** | Inbox message when a phase opens or is about to close | "Early bird opens tomorrow" | `schedule.registration.alert` |
+| **Import** | Many draft races from one file | | `catalog/import` |
+| **Audit trail** | Permanent record of who changed what in the catalog and platform | | `history` |
+| **Entry** | One saved category in My races | My Half Marathon in Jakarta | `schedule_entry` |
 | **Clash** | Two entries on the same days, or less than 14 days apart | Duathlon 8 Aug, trail 15 Aug | `clashes` |
 | **Change alert** | Inbox message: something about a race you saved changed | "Start date: 5 Jun → 12 Jun" | `catalog.*.updated` |
 | **Reminder** | Inbox message before race day, at 30, 14, 7 and 3 days | "7 days to Jakarta Marathon" | `schedule.race.reminder` |
 | **Suggestion** | A race a runner asks us to add | "Please add Senja 10K" | `race_suggestion` |
-| **Calendar feed** | Private link that shows a season in a calendar app | Google Calendar | `calendar_feed` |
+| **Calendar feed** | Private link that shows My races in a calendar app | Google Calendar | `calendar_feed` |
 
 ## 3. People
 
 | Role | Can | Gets it by | Name in code |
 | --- | --- | --- | --- |
 | **Visitor** | Browse races | Nothing, no account | none |
-| **Runner** | Keep a season, get alerts, suggest races | Signing up | `runner` |
+| **Runner** | Keep My races, get alerts, suggest races | Signing up | `runner` |
 | **Race admin** | Edit the catalog, review suggestions | A super admin ticks a box on the Platform page | `race_admin` |
 | **Super admin** | Give roles, switch sign-ups and suggestions on or off | The first one by script at deploy, others by a super admin | `platform_super_admin` |
 

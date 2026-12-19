@@ -38,6 +38,7 @@ A notification outage **MUST NOT** fail or slow a catalog edit. The internal rou
 | --- | --- | --- | --- |
 | `catalog.category_row.updated` | Any persisted field change on a row, publish state included | `categoryRowId`, `editionId`, `editionTitle`, `editionSlug`, `rowName`, `changes[]` | Active savers of the row |
 | `catalog.event_edition.updated` | Any persisted field change on an edition, status and publish state included | `editionId`, `editionTitle`, `editionSlug`, `changes[]` | Active savers of any row in it, once each |
+| `schedule.registration.alert` | A phase opens tomorrow, opens today, or closes in 3 days | `editionId`, `editionTitle`, `editionSlug`, `phaseName` (empty without phases), `moment` (`opens_tomorrow`, `opens_today`, `closes_soon`), `date` | Active `planned` savers |
 | `race.suggestion.reviewed` | Suggestion accepted or rejected | `suggestionId`, `eventName`, `outcome`, `reviewNote`, `editionSlug` (published only) | The suggesting runner |
 
 `changes[]` is `{field, before, after}` as display-safe strings, so a notice can say what changed. No field filtering in v1. A no-op save emits nothing.

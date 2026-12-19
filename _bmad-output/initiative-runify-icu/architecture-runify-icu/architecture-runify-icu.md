@@ -111,6 +111,17 @@ flowchart TB
 - **Prevents:** Cross-site cookies and CORS; notifications reading auth tables
 - **Rule:** The browser talks only to the web origin; Next rewrites `/api/*` to the server and `/notify/*` to notifications, and **MUST NOT** expose `/internal/*`. Notifications resolves sessions by forwarding the cookie to the server.
 
+### AD-13 — One history module [ADOPTED]
+
+- **Binds:** `apps/server/src/modules/history`, every module that changes shared data
+- **Prevents:** Audit writes scattered over handlers; history that can be edited; a dependency from `race` to `ops`
+- **Rule:** `history` is a leaf: every namespace **MAY** call its `index.ts`, it calls none. Its table is exported only from `@runify/db/history`, which only this module **MAY** import (checked by dependency-cruiser). Callers pass the transaction that made the change. A later activity log joins this module with its own table and a 12-month limit.
+
+### AD-14 — Scheduled work lives with its feature [ADOPTED]
+
+- **Binds:** reminders, registration alerts
+- **Rule:** A pass is a plain function that takes the database and the time, sends each message once through a unique key, and is started by one shared timer.
+
 ## Consistency Conventions
 
 | Concern | Convention |

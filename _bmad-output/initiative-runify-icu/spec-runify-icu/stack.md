@@ -18,6 +18,7 @@ Versions checked 2026-12-18; `package.json` and `bun.lock` are the truth afterwa
 | Auth email | SMTP through `packages/mailer`; without `SMTP_URL` in development, mail is written to `.data/mail/` |
 | Public ids | **UUID v7** in Postgres `uuid` |
 | UI | **Mantine 9**, TanStack Query for server state |
+| Fonts, flags | Figtree and Outfit from Fontsource, served by us; `country-flag-icons` as SVG |
 | Dates, logs | **dayjs**, **pino** |
 | Lint | **Biome** (format + lint), **dependency-cruiser** (boundaries), both under `turbo run lint` |
 | Deploy | Coolify Docker: web (Node), server and notifications (Bun), Postgres; Cloudflare proxied DNS; R2 when blobs arrive |

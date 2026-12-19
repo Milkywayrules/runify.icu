@@ -15,6 +15,7 @@ Logical **namespaces** for the modular monorepo. Physical folders match namespac
 | **race** | `modules/race/{catalog,schedule,suggestions}` | `features/race/{catalog,schedule,suggestions}` | Runner wedge + **race_admin** editorial (catalog CRUD, suggestion review/publish) |
 | **account** | `modules/account/{auth,rbac}` | `features/account/` | Login (better-auth), role checks |
 | **ops** | `modules/ops/platform/` | `features/ops/` | **platform_super_admin** — users, roles, system config; **MUST NOT** own catalog editorial |
+| **history** | `modules/history/` | none yet | Audit trail. A leaf: callable by all, calls none (AD-13) |
 | **notify** | `apps/notifications/` | `features/inbox/` | Inbox UI + delivery app (AD-3); not under `race/` |
 
 Each submodule **MUST** expose a public entry (`index.ts` or `api.ts`). AD-2 applies **inside** `race/` (no deep imports between catalog / schedule / suggestions).

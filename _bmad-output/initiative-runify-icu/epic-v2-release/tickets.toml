@@ -1,0 +1,23 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Review and release candidate"
+description = "Review of the whole change, full checks, upgrade test from v1 data, changelog, tag."
+verify = "All checks green."
+covers = []
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "PO tries it and it goes live"
+description = "Phone check, merge, Coolify."
+verify = "The PO says yes."
+covers = []
+after = [1]
+hitl = true
+risk = "medium"

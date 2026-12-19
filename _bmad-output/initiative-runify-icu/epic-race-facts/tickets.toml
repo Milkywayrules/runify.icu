@@ -1,0 +1,45 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Contracts, schema and migration"
+description = "Zod shapes and columns for phases, prices, pack dates per category, expected month, banner, map, source link and finish time; audit table with its guard trigger."
+verify = "Migration runs on an existing v1 database; contract tests pass."
+covers = ["CAP-18", "CAP-19", "CAP-20", "CAP-22"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Audit trail module"
+description = "The history module, its boundary rule, and calls from catalog, suggestions, roles and settings."
+verify = "Tests show one record per change and that update and delete fail."
+covers = ["CAP-14"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Race facts in the catalog API"
+description = "Phases, derived dates and fees, pack dates, expected month in filter and sort, map address cleaning, one notice per change."
+verify = "API tests."
+covers = ["CAP-18", "CAP-19", "CAP-20"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Finish time"
+description = "Save and clear a finish time from race day on."
+verify = "API tests for rules and status."
+covers = ["CAP-22"]
+after = [1]
+hitl = false
+risk = "low"

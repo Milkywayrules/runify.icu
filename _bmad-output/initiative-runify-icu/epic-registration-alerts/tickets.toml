@@ -1,0 +1,12 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Registration alerts"
+description = "Timed pass, event and message."
+verify = "Tests with a fixed clock, twice in a row, with and without phases."
+covers = ["CAP-21"]
+after = ["8.3"]
+hitl = false
+risk = "medium"

@@ -1,13 +1,19 @@
 ---
 title: runify.icu: what comes after v1
 type: roadmap
-status: proposal, v2 not agreed
+status: v2.0 agreed and in progress
 updated: 2026-12-19
 ---
 
 # What comes after v1
 
-Ranked proposal. The PO decides the cut for v2. "Before" is the rank in the previous proposal.
+"Before" is the rank in the previous proposal.
+
+| Release | Rows |
+| --- | --- |
+| **v2.0** (agreed, in progress) | 1 to 8 without photo uploads, 11 days to train, and the finish time from 14 |
+| **v2.1** | Photo uploads, 13 My files, 15 race memories |
+| **v2.2** | 9 last checked and report a mistake, 10 notices |
 
 ## Features
 
@@ -16,10 +22,10 @@ Ranked proposal. The PO decides the cut for v2. "Before" is the rank in the prev
 | 1 | 1 | Audit trail, recording only | Who changed what on a race, old and new value, append-only; the screen comes later | History cannot be rebuilt, and an AI agent will soon edit many races |
 | 2 | 2 | Fill the catalog fast | An AI agent or a file makes draft races with a source link; the PO reviews and publishes | An empty catalog helps nobody |
 | 3 | 3 | Easier race form | Steps you can jump between, saved as you type, draft any time; country list, city suggestions, map link, checklist for a race pack helper | The PO fills this form most |
-| 4 | 4 | New design with a home page | Home with personal highlights; My season is the one page for saved races; race page with sticky shortcuts, a header that returns on scroll up, and a layout choice on sections that need it | Everything below needs its place |
+| 4 | 4 | New design with a home page | Home with personal highlights; My races is the one page for saved races; race page with sticky shortcuts, a header that returns on scroll up, and a layout choice on sections that need it | Everything below needs its place |
 | 5 | 5 | Race banner and photos | A banner generated from the race name when there is no picture; an admin can pick scene and colours or upload one; small gallery with the source noted | The chosen look depends on it; generated banners need no photo rights |
 | 6 | 6 | Registration phases | Early bird, community, general sale: name, dates, price and quota per phase, per distance; race pack dates per distance, shown as sub-points on the timeline | Alerts need the right dates first |
-| 7 | 7 | Calendar and expected month | All races, My season and each race; race day, race pack per distance and registration as separate bars; "around August" for undated races | Shows clashes, race pack days included |
+| 7 | 7 | Calendar and expected month | All races, My races and each race; race day, race pack per distance and registration as separate bars; "around August" for undated races | Shows clashes, race pack days included |
 | 8 | 8 | Registration alerts | The day before opening, opening day, before closing, per phase | Common in the apps studied |
 | 9 | 9 | Last checked, and report a mistake | "Still correct" button, usable any time, sets the checked time runners see; a "needs checking" list for admins; runners can flag a wrong detail | Trust |
 | 10 | 10 | Notices | Short dated note on a race, sent to everyone who saved it | Important news in one place |
@@ -47,7 +53,7 @@ Merged: public change history (was 8) becomes part of the audit trail below. Out
 | After launch | Activity log: what people did (signed in, saved a race), kept 12 months; totals without names are kept for good | Super admin |
 | After launch | Numbers page: sign-ups, saves, active runners, races published | Super admin |
 
-Audit trail and activity log are one submodule, `ops/history`, with one public entry. Other modules only call that entry; nobody else writes or reads its tables. They stay two tables, because the audit trail is kept and the activity log expires.
+Audit trail and activity log are one submodule, `history`, with one public entry. Other modules only call that entry; nobody else writes or reads its tables. They stay two tables, because the audit trail is kept and the activity log expires.
 
 Venue map: the admin pastes the "Embed a map" code from Google Maps. We keep only the Google address inside it and load the map when a runner taps it. No API key.
 
@@ -59,5 +65,4 @@ Same race across years: an edition gets an optional link to a race series. The a
 
 ## Waiting on the PO
 
-- Name of the season page once a runner has several years in it.
-- Which rows make up v2.
+- Nothing until `v2.0.0-rc.1`.

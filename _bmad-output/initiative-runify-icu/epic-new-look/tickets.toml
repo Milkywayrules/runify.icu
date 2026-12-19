@@ -1,0 +1,34 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Theme and shared parts"
+description = "Theme, fonts, shell, sheet, banner, stamp, calendar, flags, timeline."
+verify = "Unit tests for banner and calendar; rendered in both modes."
+covers = ["CAP-17", "CAP-18", "CAP-20"]
+after = ["8.1"]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Races and race page"
+description = "List, grid, photo and calendar; race page with shortcuts, layout choice, My stuff."
+verify = "e2e and a look."
+covers = ["CAP-17", "CAP-19", "CAP-20"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Home and My races"
+description = "Race cards, facts, year line, year switch, views, finish time and stamp."
+verify = "e2e and a look."
+covers = ["CAP-17", "CAP-20", "CAP-22"]
+after = [1]
+hitl = false
+risk = "high"

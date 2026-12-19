@@ -11,6 +11,8 @@ companions:
   - ../architecture-runify-icu/architecture-runify-icu.md
   - ../architecture-runify-icu/namespaces.md
   - ../brief-runify-icu/diagrams.md
+  - ../../../DESIGN.md
+  - ../../../EXPERIENCE.md
 sources:
   - ../brief-runify-icu/brief-runify-icu.md
   - ../brief-runify-icu/addendum.md
@@ -18,7 +20,9 @@ sources:
 
 > **Canonical contract.** This SPEC and the files in `companions:` are the complete, preservation-validated contract for what to build, test, and validate. Source documents listed in frontmatter are for traceability — consult them only if you need narrative rationale or prose color this contract intentionally omits.
 
-# runify.icu v1 — product spec
+# runify.icu — product spec
+
+CAP-1 to CAP-13 are v1, frozen at tag `v1.0.0-rc.1`. CAP-14 to CAP-22 are v2.0.
 
 ## Why
 
@@ -78,6 +82,42 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **intent:** Runners are reminded as race day approaches, in a tone that fits the moment.
   - **success:** An active `planned` or `registered` entry for a scheduled, published race produces one inbox reminder at 30 (motivate), 14 (keep momentum), 7 (calm and focus) and 3 days (race pack, gear, transport), counted in Asia/Jakarta, never twice for the same date.
 
+- **CAP-14**
+  - **intent:** Every change to the catalog, to roles and to platform switches leaves a permanent record of who changed what.
+  - **success:** Creating, editing, listing, hiding, importing or deleting a race or category, reviewing a suggestion, changing a role and changing a switch each add one record with actor, time, old and new values, in the same transaction; the database refuses to change or remove a record. There is no screen yet.
+
+- **CAP-15**
+  - **intent:** A race admin loads many races at once from a file that an AI agent or a person prepared.
+  - **success:** The admin uploads a JSON file of up to 200 races, sees per race whether it is ready, a possible duplicate or wrong and why, and creates the chosen ones as drafts; nothing is ever published by an import; every imported race keeps its source link; a documented format and a machine-readable schema exist for the agent.
+
+- **CAP-16**
+  - **intent:** Entering a race is easy enough to do often.
+  - **success:** The form is split in steps the admin can open in any order; a draft saves itself while typing and can be left unfinished at any point; a race that is or was listed is saved only on purpose, because savers are told; the country comes from a list with flags, Indonesian provinces and cities from fixed lists.
+
+- **CAP-17**
+  - **intent:** The app looks and behaves as approved in the prototype, with a personal Home.
+  - **success:** Screens follow `DESIGN.md` and `EXPERIENCE.md`; Home shows the runner's next races and what needs doing; My races shows one year at a time with a year switch; light and dark pass a look at 390 and 1280 px.
+
+- **CAP-18**
+  - **intent:** Every race has a picture without anyone uploading one.
+  - **success:** The same race name gives the same banner on every page; an admin can change scene, colours, whether the name shows, or ask for another one, and sees it before saving.
+
+- **CAP-19**
+  - **intent:** A race can describe registration in phases and race pack collection per distance.
+  - **success:** An admin enters phases with name, dates, and price and quota per category, and collection dates per category; the race page shows them as sub-points; the overall registration dates and the lowest and highest fee follow from the phases.
+
+- **CAP-20**
+  - **intent:** Runners see dates on a calendar, and races without an exact date still have a place in the year.
+  - **success:** The race page, My races and Races each offer a month calendar where overlapping race days, race packs and registration phases stay readable; a race can say "around July 2028" and is then sorted and filtered by that month and has no countdown.
+
+- **CAP-21**
+  - **intent:** Runners do not miss a sale for a race they saved.
+  - **success:** A runner with an active `planned` entry gets one inbox message the day before a phase opens, on the day it opens, and 3 days before it closes, counted in Asia/Jakarta, never twice for the same phase, moment and date; a race without phases uses its overall dates.
+
+- **CAP-22**
+  - **intent:** A finished race feels finished.
+  - **success:** From race day on, the runner can save a finish time; the entry becomes `completed` and a large stamp with name, time, distance and date lies across the banner on the race page and in My races; removing the time removes the stamp.
+
 ## Constraints
 
 - **Stack and client contract** are fixed in [`stack.md`](stack.md) and architecture **AD-1**, **AD-7** — Pages Router web, Elysia API, Eden Treaty, Zod-only shared validation, Drizzle + PostgreSQL, better-auth, Bun for API/notification services, Node for Next production.
@@ -86,6 +126,8 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 - **Data model** (**AD-5**): every persistent table **MUST** include audit columns and orthogonal status fields as named in [`entity-status-and-audit.md`](entity-status-and-audit.md); **MUST NOT** overload a single `status` enum across publish, workflow, and hub concerns.
 - **Public ids**: **UUID v7** (RFC 9562) stored as Postgres `uuid` for all externally exposed entity identifiers (**MUST NOT** use int serials or opaque v4-only policy without time order). See [`stack.md`](stack.md).
 - **Schedule integrity**: schedule entries **MUST** reference catalog **category rows** only; **MUST NOT** allow detached free-text races.
+- **History** (**AD-13**): one module owns the audit trail; other modules **MUST** write through its entry and **MUST NOT** touch its table.
+- **Notices:** one change made by an admin **MUST** produce at most one notice per runner, derived fields included.
 - **v1 scope fence** (**AD-8**): **MUST NOT** ship Strava/Garmin/Coros sync, public profile URLs, groups, share-card pipelines, organizer registration/checkout, or coaching features in v1.
 
 ## Non-goals
@@ -95,7 +137,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 - **Official registration or payments** on runify.
 - **Email change notices** (in-app first; email **MAY** follow without changing the event contract). Auth email is in scope.
 - Treating **developer DB seeding** as the primary catalog editorial workflow.
-- **Catalog bulk import** (CSV/JSON, mass load) — v2+; v1 proves value via **one-by-one** in-app curation.
+- In v2.0: photo and file uploads, race memories, notices, "last checked", email alerts, an audit trail screen, an activity log, CSV import.
 
 ## Success signal
 
@@ -106,6 +148,8 @@ A runner adds at least one **catalog category row** to their private schedule, r
 - In-app is the only v1 channel for **change notices**; **auth email** is separate and required (CAP-2).
 - **CAP-9**, **CAP-10**, **CAP-11** are tech-lead additions, confirmed by the PO on 2026-12-19. **CAP-12** and **CAP-13** were requested by the PO the same day.
 - UI copy is English (PO, 2026-12-19); fees default to IDR; default timezone is Asia/Jakarta.
+
+- v2.0 scope: PO, 2026-12-19, registration alerts included. The PO is away until `v2.0.0-rc.1`; smaller choices are the tech lead's and are logged in the memlog.
 
 ## Open Questions
 
