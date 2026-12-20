@@ -4,6 +4,8 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [2.0.0-rc.1] - 2026-12-21
+
 Version 2: a new look, race memories, registration alerts and quick catalog work.
 
 ### Runners
