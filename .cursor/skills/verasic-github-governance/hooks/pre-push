@@ -33,11 +33,14 @@ if [[ -z "$default_branch" ]]; then
   default_branch="main"
 fi
 
-while read -r local_ref local_sha remote_ref remote_sha; do
-  [[ -z "${local_ref:-}" ]] && continue
-  # refs/heads/main -> main
-  target="${local_ref#refs/heads/}"
-  if [[ "$target" == "$default_branch" ]]; then
+# stdin: <local ref> <local sha> <remote ref> <remote sha>
+# only the remote ref decides where a push lands. parse it from the right: the
+# local side can contain spaces (`HEAD@{1 day ago}:main`), the remote side cannot.
+while read -r line; do
+  [[ -z "$line" ]] && continue
+  line="${line% *}"
+  remote_ref="${line##* }"
+  if [[ "$remote_ref" == "refs/heads/$default_branch" ]]; then
     echo "verasic-github-governance: direct push to '$default_branch' blocked — open a PR instead" >&2
     echo "verasic-github-governance: break-glass: VERASIC_GOVERNANCE_BYPASS=1 git push ..." >&2
     exit 1

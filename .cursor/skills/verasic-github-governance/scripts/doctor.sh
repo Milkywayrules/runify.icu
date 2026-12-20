@@ -32,6 +32,26 @@ check_file ".github/workflows/ci.yml" "CI workflow"
 check_file ".github/verasic-governance/hooks/pre-push" "repo-local pre-push hook"
 check_file ".github/verasic-governance/hooks/pre-commit" "repo-local pre-commit hook"
 
+# The repo keeps its own hook copies, so a skill update alone leaves them behind.
+# Warn only: a difference can also be an intentional local edit.
+check_hook_copy() {
+  local name="$1"
+  local copy=".github/verasic-governance/hooks/$name"
+  local shipped="${SKILL_ROOT#"$REPO_ROOT"/}/hooks/$name"
+  [[ -f "$copy" && -f "$shipped" ]] || return 0
+  if cmp -s "$copy" "$shipped"; then
+    echo "doctor: ok — $name hook matches installed skill"
+    return 0
+  fi
+  echo "doctor: WARN — $name hook differs from the installed skill (older copy or local edit)"
+  printf 'doctor:   review: diff %q %q\n' "$copy" "$shipped"
+  printf 'doctor:   update: cp %q %q\n' "$shipped" "$copy"
+  warn+=("$name hook differs")
+}
+
+check_hook_copy pre-push
+check_hook_copy pre-commit
+
 if [[ -f ".github/workflows/ci.yml" ]]; then
   if grep -qE '^[[:space:]]{2}ci:[[:space:]]*$' .github/workflows/ci.yml; then
     echo "doctor: ok — CI job named 'ci'"
