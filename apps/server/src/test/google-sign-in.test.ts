@@ -66,7 +66,13 @@ test("is offered only when it is set up", async () => {
   const off = await h.call("GET", "/api/account/sign-in-options");
   expect(off.body).toEqual({ google: false });
   expect(await (await ask("/api/account/sign-in-options")).json()).toEqual({ google: true });
-  const half = { ...process.env, ...h.env, SERVER_PORT: "1", GOOGLE_CLIENT_ID: "client" };
+  const half: Record<string, string | undefined> = {
+    ...process.env,
+    ...h.env,
+    SERVER_PORT: "1",
+    GOOGLE_CLIENT_ID: "client",
+  };
+  delete half.GOOGLE_CLIENT_SECRET;
   expect(() => loadEnv(half as unknown as Record<string, string>)).toThrow("GOOGLE_CLIENT_SECRET");
 });
 
