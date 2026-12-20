@@ -1,0 +1,24 @@
+schema_version: "1.0"
+research_slug: pdp-solo-indie-app
+generated_at: "2026-12-21T00:00:00Z"
+source_boundary: public-standard
+domain_primary: small-business-id
+domain_secondary: [legal]
+verify_method: "Main agent re-fetched each URL with curl and matched the excerpt in the page text (two-key rule)."
+sources:
+  - {id: S1, tier: T2, fetch_status: verified, url: "https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_27_Tahun_2022", excerpt: "Setiap Orang adalah orang perseorangan atau korporasi. ... tidak berlaku untuk pemrosesan data pribadi oleh orang perseorangan dalam kegiatan pribadi atau rumah tangga", notes: "Transcription of T0 text"}
+  - {id: S2, tier: T1, fetch_status: verified, url: "https://pasal.id/en/peraturan/putusan-mk/puu-mk-108-2022", excerpt: "kecuali jika kegiatan pribadi atau rumah tangga tersebut ternyata disalahgunakan untuk kegiatan profit oriented (e-commerce)"}
+  - {id: S3, tier: T1, fetch_status: verified, url: "https://www.hukumonline.com/berita/a/mk--uu-pdp-lindungi-pemrosesan-data-privat-bersifat-nonkomersil-lt6454b8bc84511", excerpt: "bila kegiatan pribadi atau rumah tangga tersebut ternyata disalahgunakan untuk kegiatan yang bersifat profit oriented (e-commerce)"}
+  - {id: S4, tier: T2, fetch_status: verified, url: "https://meridianhukum.com/peraturan/pp-no-33-tahun-2026", excerpt: "c. kegiatan pemrosesan Data Pribadi yang tidak diperuntukkan bagi publik. ... dapat ditetapkan sampai dengan Rp0,00 (nol rupiah) ... seperti gambar wajah", notes: "PDF mirror carrying LN 2026/88; Pasal 3, 6, 120, 144, 184, 185, 225 and Penjelasan matched"}
+  - {id: S5, tier: T2, fetch_status: verified, url: "https://justisio.com/regulation/indonesia/dbwgcly3epltypka7sebq61yx", excerpt: "kegiatan pemrosesan data pribadi yang tidak diperuntukkan bagi publik"}
+  - {id: S6, tier: T2, fetch_status: verified, url: "https://siplawfirm.id/resources/pp-33-2026-pelindungan-data-pribadi", excerpt: "diundangkan pada 16 juli 2026, terdiri dari 225 pasal ... mulai berlaku enam bulan kemudian, yaitu 16 januari 2027"}
+  - {id: S7, tier: T1, fetch_status: verified, url: "https://katadata.co.id/finansial/makro/6a9979b7c5745/pp-pelindungan-data-pribadi-berlaku-januari-2027-ini-aturan-baru-data-anak", excerpt: "aturan ini berlaku enam bulan sejak diundangkan atau pada 16 januari 2027"}
+  - {id: S8, tier: T2, fetch_status: verified, url: "https://pasal.id/peraturan/uu/uu-no-27-tahun-2022/pasal-4", excerpt: "a. data dan informasi kesehatan; b. data biometrik; c. data genetika; d. catatan kejahatan; e. data anak; f. data keuangan pribadi"}
+  - {id: S9, tier: T2, fetch_status: verified, url: "https://www.hukumonline.com/klinik/a/scan-retina-mata-apakah-melanggar-pelindungan-data-pribadi-lt681b3d6439d61/", excerpt: "memungkinkan identifikasi unik terhadap individu, seperti gambar wajah atau data daktiloskopi"}
+  - {id: S10, tier: T2, fetch_status: verified, url: "https://katadata.co.id/amp/digital/teknologi/69087f20a4786/potensi-sanksi-jika-ambil-foto-pelari-tanpa-izin-dan-diunggah-di-aplikasi-ai", excerpt: "wajah termasuk data pribadi spesifik dalam uu pdp karena dapat mengidentifikasi seseorang secara unik"}
+  - {id: S11, tier: T2, fetch_status: verified, url: "https://gdpr-info.eu/recitals/no-51/", excerpt: "covered by the definition of biometric data only when processed through a specific technical means allowing the unique identification"}
+  - {id: S12, tier: T0, fetch_status: verified, url: "https://peraturan.bpk.go.id/Download/197017/Nomor%205%20Tahun%202020.pdf", excerpt: "PSE Lingkup Privat adalah penyelenggaraan Sistem Elektronik oleh orang, badan usaha, dan masyarakat ... Setiap PSE Lingkup Privat wajib melakukan pendaftaran"}
+  - {id: S13, tier: T1, fetch_status: verified, url: "https://katadata.co.id/digital/teknologi/6aec368e80c97/komdigi-perpres-lembaga-pengawas-pdp-masuk-tahap-final", excerpt: "fungsi perlindungan data pribadi masih dijalankan oleh komdigi sampai lembaga pengawas pdp resmi dibentuk"}
+  - {id: S14, tier: T2, fetch_status: failed, url: "https://teknologi.bisnis.com/read/20260702/101/1985029/komdigi-catat-25-perusahaan-belum-daftar-pse-qatar-airways-hingga-strava", excerpt: "", notes: "403; not cited"}
+  - {id: S15, tier: T2, fetch_status: verified, url: "https://bplawyers.co.id/2026/10/19/pemblokiran-pse-komdigi/", excerpt: "website informatif juga tidak dapat otomatis dinyatakan bebas dari kewajiban pendaftaran"}
+  - {id: S16, tier: T1, fetch_status: failed, url: "https://www.hukumonline.com/berita/a/tantangan-penerapan-sanksi-pidana-dalam-uu-pdp-lt67a3714fb3bcf", excerpt: "", notes: "claimed excerpt not found on the page; not cited"}

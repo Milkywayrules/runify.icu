@@ -1,0 +1,25 @@
+schema_version: "1.0"
+research_slug: race-week-home
+generated_at: "2026-12-21T00:00:00Z"
+source_boundary: public-standard
+domain_primary: general
+domain_secondary: [tech]
+verify_method: "Main agent re-fetched each URL with curl and matched the excerpt in the page text (two-key rule)."
+sources:
+  - {id: S1, tier: T1, fetch_status: verified, url: "https://www.nngroup.com/articles/customization/", excerpt: "users often won't bother to customize the site, even if the system is clear and simple to use"}
+  - {id: S2, tier: T1, fetch_status: verified, url: "https://www.nngroup.com/articles/customization-of-uis-and-products/", excerpt: "it's therefore imperative to retain a good default design"}
+  - {id: S3, tier: T0, fetch_status: verified, url: "https://support.runna.com/en/articles/18490602-your-quick-guide-to-navigating-the-runna-app", excerpt: "merges the Today and Plan tabs into one Home tab", notes: "requires app 9.0.0, rolling out gradually; undated"}
+  - {id: S4, tier: T0, fetch_status: verified, url: "https://support.google.com/googlehealth/answer/14237011", excerpt: "you can add, remove, or rearrange your displayed metrics"}
+  - {id: S5, tier: T1, fetch_status: failed, url: "https://www.androidcentral.com/wearables/fitbit/i-made-the-new-google-health-app-my-own", excerpt: "", notes: "timed out on re-fetch; quote from Skeptic only; not cited"}
+  - {id: S6, tier: T1, fetch_status: verified, url: "https://investortrust.id/lifestyle/30914/ditutup-besok-ini-syarat-pengambilan-race-pack-jakim-2024", excerpt: "perwakilan hanya dapat menggunakan satu surat kuasa untuk mengambil race pack maksimal untuk 3 pelari"}
+  - {id: S7, tier: T0, fetch_status: verified, url: "https://www.bankmandiri.co.id/livin/mandiri-jogja-marathon-2025/syarat-dan-ketentuan", excerpt: "paket perlombaan tidak dapat dikirimkan kepada peserta dan tidak dapat diambil pada saat hari perlombaan"}
+  - {id: S8, tier: T0, fetch_status: verified, url: "https://sbn.maybank.co.id/en/maybank-marathon/tnc", excerpt: "race pack collection may not be represented or delegated to any other party"}
+  - {id: S9, tier: T1, fetch_status: verified, url: "https://www.bola.com/ragam/read/8275568/perputaran-ekonomi-maybank-marathon-2026-diprediksi-bisa-tembus-rp300-miliar", excerpt: "pengambilan race pack tahun ini tidak boleh diwakilkan"}
+  - {id: S10, tier: T1, fetch_status: verified, url: "https://www.hukumonline.com/berita/a/dibuka-pengambilan-race-pack-hukumonline-run-2024-lt66a0e650c2c88/", excerpt: "menunjukkan surat kuasa tanpa materai"}
+  - {id: S11, tier: T0, fetch_status: verified, url: "https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/", excerpt: "deleting all of a website's script-writable storage after seven days of Safari use"}
+  - {id: S12, tier: T0, fetch_status: verified, url: "https://webkit.org/?p=14403", excerpt: "heuristics like whether the website is opened as a Home Screen Web App"}
+  - {id: S13, tier: T0, fetch_status: verified, url: "https://webkit.org/blog/16574/webkit-features-in-safari-18-4/", excerpt: "the screen wake lock api now also works in home screen web apps on ios and ipados 18.4"}
+  - {id: S14, tier: T1, fetch_status: verified, url: "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html", excerpt: "avoid storing any sensitive information in local storage"}
+  - {id: S15, tier: T1, fetch_status: verified, url: "https://nhsdigital.github.io/manage-vaccinations-in-schools/rdoc/next/docs/secure-offline-storage_md.html", excerpt: "storing offline data in plaintext is a no-go"}
+  - {id: S16, tier: T0, fetch_status: verified, url: "https://developers.google.com/maps/documentation/urls/get-started", excerpt: "you don't need a google api key to use maps urls"}
+  - {id: S17, tier: T0, fetch_status: verified, url: "https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=31.71.03.1001", excerpt: "JSON for Kemayoran: 3 days, 3-hourly, 2026-12-21 04:00 to 2026-12-23 04:00", notes: "no key; attribution wording not re-read"}
