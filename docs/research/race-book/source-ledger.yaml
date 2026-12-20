@@ -1,0 +1,23 @@
+schema_version: "1.0"
+research_slug: race-book
+generated_at: "2026-12-21T00:00:00Z"
+source_boundary: public-standard
+domain_primary: general
+domain_secondary: [tech]
+verify_method: "Main agent re-fetched each URL with curl (PDF via ghostscript) and matched the excerpt in the page text (two-key rule)."
+sources:
+  - {id: S1, tier: T2, fetch_status: verified, url: "https://www.mixbook.com/inspiration/how-ai-empowers-creativity", excerpt: "Mixbookers using Auto Create were 57% more likely to complete their book than those who didn't use that tool", notes: "self-selected comparison"}
+  - {id: S2, tier: T2, fetch_status: verified, url: "https://getprintbox.com/blog/smart-creation-transforms-photobook-design/", excerpt: "In 2024, we've seen a 50% higher conversion rate for users who interact with Smart Creation"}
+  - {id: S3, tier: T0, fetch_status: verified, url: "https://raw.githubusercontent.com/chromium/chromium/main/chrome/browser/webshare/share_service_impl.cc", excerpt: "FILE_PATH_LITERAL(\".mp4\") ... FILE_PATH_LITERAL(\".webp\")"}
+  - {id: S4, tier: T0, fetch_status: verified, url: "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/modules/webshare/navigator_share.cc", excerpt: "kMaxSharedFileCount = 10; constexpr uint32_t kMaxSharedFileBytes = 50U * 1024 * 1024"}
+  - {id: S5, tier: T0, fetch_status: verified, url: "https://webkit.org/blog/11353/mediarecorder-api/", excerpt: "Safari currently supports the MP4 file format with H.264 as video codec", notes: "2021"}
+  - {id: S6, tier: T0, fetch_status: verified, url: "https://bugs.webkit.org/show_bug.cgi?id=271002", excerpt: "[iOS] Increase the limit on the canvas size to 8192x8192"}
+  - {id: S7, tier: T0, fetch_status: verified, url: "https://raw.githubusercontent.com/vercel/satori/main/README.md", excerpt: "not** a complete CSS implementation"}
+  - {id: S8, tier: T0, fetch_status: verified, url: "https://bugs.webkit.org/show_bug.cgi?id=299164", excerpt: "the resulting mp4 file", notes: "MP4 truncation, iOS/macOS 26"}
+  - {id: S9, tier: T0, fetch_status: verified, url: "https://bugs.webkit.org/show_bug.cgi?id=261498", excerpt: "Web Share API - Missing apps in the share sheet"}
+  - {id: S10, tier: T0, fetch_status: verified, url: "https://developers.facebook.com/documentation/instagram-platform/sharing-to-stories.md", excerpt: "You can integrate sharing into your Android and iOS apps"}
+  - {id: S11, tier: T0, fetch_status: verified, url: "https://support.strava.com/en-us/articles/17718841", excerpt: "Stickers aren't available on the website"}
+  - {id: S12, tier: T3, fetch_status: verified, url: "https://github.com/Nodlik/StPageFlip/issues/54", excerpt: "Mark this project as abandoned"}
+  - {id: S13, tier: T0, fetch_status: verified, url: "https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions", excerpt: "The transition is a page-flipping animation that respects the prefers-reduced-motion CSS media query"}
+  - {id: S14, tier: T3, fetch_status: verified, url: "https://itunes.apple.com/us/rss/customerreviews/", excerpt: "Popsa 5 stars 2026-12-12: I was able to make my photo book of over 100 photos in less than 10 minutes", notes: "Hunter's raw JSON read; samples of up to 100 reviews per app"}
+  - {id: S15, tier: T0, fetch_status: verified, url: "https://cdn.fotoyu.com/legal/id/terms-of-service.pdf", excerpt: "Anda memiliki hak untuk menggunakan karya seni tersebut sesuai keinginan Anda ... dilarang memposting atau menggunakan karya seni dengan watermark", notes: "undated PDF"}
