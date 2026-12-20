@@ -187,6 +187,20 @@
       "source": "pbakaus/impeccable",
       "sourceType": "github"
     },
+    "verasic-bugbot": {
+      "commit": "86c7f0087cfbefda404815f3016cc183901cd7bd",
+      "computedHash": "078d022f703d5b9081dc6e1aa724238552c077121e22491c6a65ddd144006cc6",
+      "skillPath": "skills/verasic-bugbot/SKILL.md",
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
+    },
+    "verasic-deep-research": {
+      "commit": "86c7f0087cfbefda404815f3016cc183901cd7bd",
+      "computedHash": "e618698eb360ba2dc7bc11cfba15f7f0ebd33aee7bab48aa9f7794a621a11e4f",
+      "skillPath": "skills/verasic-deep-research/SKILL.md",
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
+    },
     "verasic-fusion": {
       "computedHash": "",
       "skillPath": "skills/verasic-fusion/SKILL.md",
@@ -226,6 +240,13 @@
     "verasic-init": {
       "computedHash": "",
       "skillPath": "skills/verasic-init/SKILL.md",
+      "source": "Milkywayrules/verasic-skills",
+      "sourceType": "github"
+    },
+    "verasic-secbot": {
+      "commit": "86c7f0087cfbefda404815f3016cc183901cd7bd",
+      "computedHash": "8c9f7dd538bde0c5f6e6fa5575288cf01f20975c7d9ab03f6be381b2c5fb45b0",
+      "skillPath": "skills/verasic-secbot/SKILL.md",
       "source": "Milkywayrules/verasic-skills",
       "sourceType": "github"
     },
