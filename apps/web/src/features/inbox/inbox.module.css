@@ -1,0 +1,102 @@
+.page {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.period {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: var(--mantine-radius-lg);
+  background: var(--surface);
+}
+.row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding-inline: 14px;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.row:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--mantine-radius-lg);
+}
+.row:is(a, button):hover {
+  background: var(--mantine-color-default-hover);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-block: 13px;
+  border-radius: 9999px;
+  background: var(--page);
+  color: var(--muted);
+}
+.row[data-unread] .icon {
+  background: var(--mantine-primary-color-light);
+  color: var(--course);
+}
+.row[data-topic="race_cancelled"] .icon {
+  background: var(--mantine-color-red-light);
+  color: var(--mantine-color-red-text);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-block: 13px;
+  overflow-wrap: anywhere;
+}
+.list li + li .text {
+  border-top: 1px solid var(--line);
+}
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+.row[data-unread] .title {
+  font-weight: 700;
+}
+.time {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 7px;
+  border-radius: 9999px;
+  background: var(--course);
+}
+.line {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}

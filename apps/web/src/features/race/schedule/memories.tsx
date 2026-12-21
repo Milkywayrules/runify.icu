@@ -2,6 +2,8 @@ import { Anchor, Button, Group, Text, Title } from "@mantine/core";
 import { FILE_LIMITS, type ScheduleEntry } from "@runify/validation";
 import { IconPlus } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
+import { IconLabel } from "@/components/icon-label";
+import { MEANING } from "@/components/meanings";
 import { useToday } from "@/components/use-today";
 import { isRaceDayOrLater } from "./after-race";
 import { confirmDelete } from "./confirm-delete";
@@ -59,7 +61,9 @@ export function Memories({ entry }: { entry: ScheduleEntry }) {
     <>
       <div className={classes.part}>
         <div>
-          <Title order={4}>Memories</Title>
+          <Title order={4}>
+            <IconLabel icon={MEANING.memories}>Memories</IconLabel>
+          </Title>
           <Text size="sm" c="dimmed">
             {some ? "" : "What do you want to keep from this race? "}Only you can see them, and they
             stay until you delete them.

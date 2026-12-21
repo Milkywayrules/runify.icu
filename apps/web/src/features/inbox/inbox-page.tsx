@@ -1,34 +1,35 @@
 import {
-  Badge,
   Button,
   Center,
   Group,
   Loader,
   Pagination,
-  Paper,
-  Stack,
-  Switch,
-  Text,
+  SegmentedControl,
   Title,
   UnstyledButton,
+  VisuallyHidden,
 } from "@mantine/core";
 import type { InboxItem } from "@runify/validation";
+import { IconChecks } from "@tabler/icons-react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import dayjs from "dayjs";
-import relativeTime from "dayjs/plugin/relativeTime";
 import Link from "next/link";
 import { useState } from "react";
 import { EmptyState, ErrorState } from "@/components/states";
 import { notifyApi, unwrap } from "@/lib/api";
+import { byPeriod, shortTime } from "./days";
+import classes from "./inbox.module.css";
 import { inboxKey } from "./keys";
+import { topicIcon } from "./topics";
+import { useUnread } from "./use-unread";
 
-dayjs.extend(relativeTime);
 const PAGE_SIZE = 20;
 
 export function InboxPage() {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const unread = useUnread(true);
 
   const list = useQuery({
     queryKey: [...inboxKey, "list", page, unreadOnly],
@@ -49,32 +50,36 @@ export function InboxPage() {
 
   const data = list.data;
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
-  const hasUnread = data?.items.some((item) => !item.readAt) ?? false;
 
   return (
-    <Stack gap="md" maw={720} mx="auto">
-      <Title order={1} size="h2">
-        Inbox
-      </Title>
-      <Group justify="space-between">
-        <Switch
-          label="Unread only"
-          checked={unreadOnly}
-          onChange={(e) => {
-            setUnreadOnly(e.currentTarget.checked);
-            setPage(1);
-          }}
-        />
-        <Button
-          variant="default"
-          size="xs"
-          onClick={() => markAll.mutate()}
-          loading={markAll.isPending}
-          disabled={!hasUnread}
-        >
-          Mark all as read
-        </Button>
-      </Group>
+    <div className={classes.page}>
+      <div className={classes.head}>
+        <Title order={1}>Inbox</Title>
+        {unread > 0 && (
+          <Button
+            variant="subtle"
+            px="xs"
+            leftSection={<IconChecks size={20} aria-hidden />}
+            onClick={() => markAll.mutate()}
+            loading={markAll.isPending}
+          >
+            Mark all as read
+          </Button>
+        )}
+      </div>
+      <SegmentedControl
+        aria-label="Which messages"
+        fullWidth
+        value={unreadOnly ? "unread" : "all"}
+        onChange={(value) => {
+          setUnreadOnly(value === "unread");
+          setPage(1);
+        }}
+        data={[
+          { value: "all", label: "All" },
+          { value: "unread", label: unread > 0 ? `Unread (${unread})` : "Unread" },
+        ]}
+      />
 
       {list.error && !data ? (
         <ErrorState error={list.error} retry={() => list.refetch()} />
@@ -99,13 +104,18 @@ export function InboxPage() {
           </EmptyState>
         )
       ) : (
-        <Stack gap="xs" component="ul" p={0} m={0} style={{ listStyle: "none" }}>
-          {data.items.map((item) => (
-            <li key={item.id}>
-              <Row item={item} onOpen={() => !item.readAt && markRead.mutate(item.id)} />
-            </li>
-          ))}
-        </Stack>
+        byPeriod(data.items).map(({ period, items }) => (
+          <section key={period} aria-label={period}>
+            <h2 className={classes.period}>{period}</h2>
+            <ul className={classes.list}>
+              {items.map((item) => (
+                <li key={item.id}>
+                  <Message item={item} onOpen={() => !item.readAt && markRead.mutate(item.id)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       )}
 
       {data && pages > 1 && (
@@ -113,54 +123,59 @@ export function InboxPage() {
           <Pagination value={page} onChange={setPage} total={pages} size="sm" siblings={0} />
         </Group>
       )}
-    </Stack>
+    </div>
   );
 }
 
-function Row({ item, onOpen }: { item: InboxItem; onOpen: () => void }) {
+function Message({ item, onOpen }: { item: InboxItem; onOpen: () => void }) {
   const unread = !item.readAt;
-  const body = (
-    <Stack gap={4}>
-      <Group gap="xs" wrap="nowrap" align="flex-start" justify="space-between">
-        <Text fw={unread ? 700 : 500} style={{ overflowWrap: "anywhere" }}>
-          {item.title}
-        </Text>
-        {unread && (
-          <Badge variant="light" size="sm" style={{ flexShrink: 0 }}>
-            New
-          </Badge>
-        )}
-      </Group>
-      {item.lines.map((line) => (
-        <Text key={line} size="sm" c="dimmed" style={{ overflowWrap: "anywhere" }}>
-          {line}
-        </Text>
-      ))}
-      <Text size="xs" c="dimmed" title={dayjs(item.createdAt).format("YYYY-MM-DD HH:mm")}>
-        {dayjs(item.createdAt).fromNow()}
-      </Text>
-    </Stack>
+  const Icon = topicIcon(item.topic);
+  const look = {
+    className: classes.row,
+    "data-unread": unread || undefined,
+    "data-topic": item.topic ?? undefined,
+  };
+  const content = (
+    <>
+      <span className={classes.icon}>
+        <Icon size={21} aria-hidden />
+      </span>
+      <span className={classes.text}>
+        <span className={classes.top}>
+          <span className={classes.title}>{item.title}</span>
+          <time
+            className={classes.time}
+            dateTime={item.createdAt}
+            title={dayjs(item.createdAt).format("D MMM YYYY, HH:mm")}
+          >
+            {shortTime(item.createdAt)}
+            {unread && (
+              <span className={classes.dot}>
+                <VisuallyHidden>Unread</VisuallyHidden>
+              </span>
+            )}
+          </time>
+        </span>
+        {item.lines.map((line) => (
+          <span key={line} className={classes.line}>
+            {line}
+          </span>
+        ))}
+      </span>
+    </>
   );
-  return (
-    <Paper
-      withBorder
-      p="sm"
-      bd={unread ? "2px solid var(--mantine-primary-color-filled)" : undefined}
-    >
-      {item.href ? (
-        <UnstyledButton component={Link} href={item.href} onClick={onOpen} display="block" w="100%">
-          {body}
-        </UnstyledButton>
-      ) : (
-        <Stack gap="xs" align="flex-start">
-          {body}
-          {unread && (
-            <Button size="compact-xs" variant="default" onClick={onOpen}>
-              Mark as read
-            </Button>
-          )}
-        </Stack>
-      )}
-    </Paper>
+  if (item.href)
+    return (
+      <Link href={item.href} onClick={onOpen} {...look}>
+        {content}
+      </Link>
+    );
+  // Nothing to open: a press only marks it as read.
+  return unread ? (
+    <UnstyledButton onClick={onOpen} {...look}>
+      {content}
+    </UnstyledButton>
+  ) : (
+    <div {...look}>{content}</div>
   );
 }

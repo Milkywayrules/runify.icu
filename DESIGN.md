@@ -90,6 +90,8 @@ Flat. A card is a white surface on the grey page, with no shadow and no card ins
 | Race card | Banner, name, date and place, days to train, progress bar, preparation list |
 | Fact tile | Small label, one strong fact. Four on Home, two per row |
 | Shortcuts | Plain text tabs with a line under the current one |
+| Message | Round icon by topic, title, what changed, short time. Unread: bold title, blue icon and a dot. Grouped under Today, This week and Earlier in one white list |
+| Floating button | One per screen, for its main next step, bottom right in reach of the thumb. Always with words. Never covers saving |
 | Section | Title left, layout buttons right when the section offers a choice |
 | Timeline | One line, a dot per step, smaller dots for sub-points. Filled is done, yellow is now, open is coming |
 | Pack days | Under a race pack sub-point, one block per day, filled on the days that distance can collect |
@@ -98,6 +100,10 @@ Flat. A card is a white surface on the grey page, with no shadow and no card ins
 | Stamp | Round ink stamp wider than the banner is high, turned about 10 degrees, pressed across a faded banner. Race name, time, distance, date |
 | Sheet | Phone: slides up from the bottom, rounded top corners, at most 90% of the screen high. Desktop: side drawer on the right |
 | Flag | Our own small SVG, with the country name as its label. Never an emoji |
+
+### Icons
+
+Tabler icons only (`@tabler/icons-react`), drawn in lines. An icon helps to find a row or an action at a glance; the words next to it always say the same. One meaning has one icon everywhere, listed in `apps/web/src/components/meanings.ts`. No icons in running text or on every button.
 
 ### Built with Mantine
 
@@ -122,5 +128,6 @@ There is no second UI library and no Tailwind.
 - Do let the banner be the only loud thing on a screen.
 - Do repeat the finish time as plain text near the stamp.
 - Don't put a stamp on a race that is not finished, or use it as a badge or a button.
-- Don't use capitals for labels, small labels above headings, emoji or decorative icons.
+- Don't use capitals for labels, small labels above headings, or emoji.
+- Don't use an icon that says nothing. See Icons.
 - Don't move anything on its own. Motion answers a press, stays under 400ms, and is off with reduced motion.

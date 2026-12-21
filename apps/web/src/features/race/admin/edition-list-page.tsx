@@ -14,10 +14,12 @@ import {
 } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { type EditionListItem, PUBLISH_STATUSES, type PublishStatus } from "@runify/validation";
+import { IconPlus } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import Link from "next/link";
 import { useState } from "react";
+import { Fab } from "@/components/fab";
 import { RaceBadges } from "@/components/race-badges";
 import { RaceBanner } from "@/components/race-banner";
 import { EmptyState, ErrorState } from "@/components/states";
@@ -72,11 +74,12 @@ export function EditionListPage() {
           <Button component={Link} href="/admin/races/import" variant="default">
             Import from a file
           </Button>
-          <Button component={Link} href="/admin/races/new">
+          <Button component={Link} href="/admin/races/new" visibleFrom="md">
             Add race
           </Button>
         </Group>
       </Group>
+      <Fab floating href="/admin/races/new" label="Add race" icon={IconPlus} />
       <Group align="flex-end" gap="sm">
         <TextInput
           label="Search"

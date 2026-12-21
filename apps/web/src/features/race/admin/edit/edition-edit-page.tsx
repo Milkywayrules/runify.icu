@@ -1,10 +1,12 @@
-import { Anchor, Badge, Button, Center, Group, Loader, Stack, Title } from "@mantine/core";
+import { Anchor, Badge, Center, Group, Loader, Stack, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import type { EditionDetail } from "@runify/validation";
+import { IconArrowRight } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Fab } from "@/components/fab";
 import { ErrorState } from "@/components/states";
 import { api, unwrap } from "@/lib/api";
 import { PUBLISH_LABELS } from "@/lib/format";
@@ -125,26 +127,27 @@ function Editor({ edition, upkeep }: { edition: EditionDetail } & PageProps) {
           allowLeave={allowLeave}
           upkeep={!draft && upkeep?.(edition)}
         />
-        {next && (
-          <Button
-            component={Link}
-            href={stepHref(edition.id, next.id)}
-            shallow
-            variant="default"
-            w="fit-content"
-          >
-            Next: {next.label}
-          </Button>
-        )}
-        {!draft && (
-          <SaveBar
-            id={edition.id}
-            listed={edition.publishStatus === "published"}
-            editor={editor}
-            saving={saving}
-            onSave={() => void save()}
-          />
-        )}
+        {/* Both stay in reach at the bottom of the screen, and the next step never covers saving. */}
+        <div className={classes.dock}>
+          {next && (
+            <Fab
+              href={stepHref(edition.id, next.id)}
+              shallow
+              label={`Next: ${next.label}`}
+              icon={IconArrowRight}
+              iconAfter
+            />
+          )}
+          {!draft && (
+            <SaveBar
+              id={edition.id}
+              listed={edition.publishStatus === "published"}
+              editor={editor}
+              saving={saving}
+              onSave={() => void save()}
+            />
+          )}
+        </div>
       </Stack>
     </div>
   );

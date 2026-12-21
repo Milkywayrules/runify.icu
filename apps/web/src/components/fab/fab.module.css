@@ -1,0 +1,40 @@
+.fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background: var(--course);
+  color: var(--on-course);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--mantine-shadow-md);
+}
+.fab svg {
+  flex: none;
+}
+.fab:hover {
+  filter: brightness(1.08);
+}
+.fab:active {
+  transform: scale(0.98);
+}
+/* On its own on a phone: over the page, above the tab bar. */
+.fab[data-floating] {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(var(--tabs-height) + 16px + env(safe-area-inset-bottom));
+  z-index: 90;
+}
+@media (min-width: 62em) {
+  .fab[data-floating] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab:active {
+    transform: none;
+  }
+}

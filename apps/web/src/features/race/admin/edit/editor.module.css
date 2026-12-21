@@ -41,11 +41,25 @@
 .heading:focus {
   outline: none;
 }
-.bar {
+/* Touches pass between the button and the bar to the form underneath. */
+.dock {
   position: sticky;
   bottom: 12px;
   z-index: 50;
+  display: grid;
+  gap: 10px;
+  justify-items: end;
   margin-top: 8px;
+  pointer-events: none;
+}
+.dock > * {
+  pointer-events: auto;
+}
+.layout :is(input, textarea, button) {
+  scroll-margin-bottom: calc(var(--tabs-height) + 90px);
+}
+.bar {
+  width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--mantine-color-default-border);
   border-radius: var(--mantine-radius-lg);
@@ -54,8 +68,8 @@
 }
 /* Above the phone's tab bar. */
 @media (max-width: 61.99em) {
-  .bar {
-    bottom: calc(var(--tabs-height) + 8px + env(safe-area-inset-bottom));
+  .dock {
+    bottom: calc(var(--tabs-height) + 12px + env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 62em) {

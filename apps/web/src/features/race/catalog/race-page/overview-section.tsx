@@ -1,5 +1,9 @@
 import { Card, Stack, Text } from "@mantine/core";
 import type { EditionDetail } from "@runify/validation";
+import type { Icon } from "@tabler/icons-react";
+import type { ReactNode } from "react";
+import { IconLabel } from "@/components/icon-label";
+import { MEANING } from "@/components/meanings";
 import { RaceLinks } from "@/components/race-links";
 import { RaceNotices } from "@/features/race/trust";
 import { moneyRange } from "@/lib/money";
@@ -38,14 +42,33 @@ export function OverviewSection({ race }: { race: EditionDetail }) {
   const registration = registrationNote(race, today)?.text;
   const facts = (
     [
-      ["Entry", entryFee(race, today)],
+      [MEANING.fee, "Entry", entryFee(race, today)],
       // Next to this label the word would stand there twice.
-      ["Registration", registration && capital(registration.replace(/^Registration /, ""))],
-      ["Race pack", pack && dateRange(pack.from, pack.to, race.startDate?.slice(0, 4))],
-      ["Distances", distanceNames(race.rows.map((row) => row.name))],
-      ["Saved by", race.saves > 0 && `${race.saves} ${race.saves === 1 ? "runner" : "runners"}`],
-    ] as [string, string | null | undefined | false][]
-  ).filter(([, fact]) => fact);
+      [
+        MEANING.registration,
+        "Registration",
+        registration && capital(registration.replace(/^Registration /, "")),
+      ],
+      [
+        MEANING.racePack,
+        "Race pack",
+        pack && dateRange(pack.from, pack.to, race.startDate?.slice(0, 4)),
+      ],
+      [MEANING.distance, "Distances", distanceNames(race.rows.map((row) => row.name))],
+      [
+        MEANING.saved,
+        "Saved by",
+        race.saves > 0 && `${race.saves} ${race.saves === 1 ? "runner" : "runners"}`,
+      ],
+    ] as [Icon, string, string | null | undefined | false][]
+  )
+    .filter(([, , fact]) => fact)
+    .map(([icon, label, fact]): [ReactNode, ReactNode] => [
+      <IconLabel key={label} icon={icon}>
+        {label}
+      </IconLabel>,
+      fact,
+    ]);
   const summary = facts.length > 0 || race.notices.length > 0;
   const details = race.description || race.links.length > 0 || gallery.length > 0;
   return (

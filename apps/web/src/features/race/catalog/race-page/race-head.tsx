@@ -4,6 +4,8 @@ import { IconExternalLink } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { DaysProgress } from "@/components/days-progress";
 import { Flag } from "@/components/flag";
+import { IconLabel } from "@/components/icon-label";
+import { MEANING } from "@/components/meanings";
 import { RaceBanner } from "@/components/race-banner";
 import { StampedBanner } from "@/components/stamp";
 import { SaveRace, stampOf } from "@/features/race/schedule";
@@ -38,14 +40,20 @@ export function RaceHead({ race, entries, loading }: Props) {
           </Badge>
         )}
         <Title order={1}>{race.title}</Title>
-        <p>{off && race.startDate ? <s>{date}</s> : date}</p>
-        <p className={classes.place}>
-          {(place || race.country !== "ID") && <Flag country={race.country} />}
-          {place || "Place not announced yet"}
+        <p>
+          <IconLabel icon={MEANING.date}>{off && race.startDate ? <s>{date}</s> : date}</IconLabel>
         </p>
         <p className={classes.place}>
-          {SPORT_LABELS[race.sport]}
-          {race.organizerName && `, by ${race.organizerName}`}
+          <IconLabel icon={MEANING.place}>
+            {(place || race.country !== "ID") && <Flag country={race.country} />}
+            {place || "Place not announced yet"}
+          </IconLabel>
+        </p>
+        <p className={classes.place}>
+          <IconLabel icon={MEANING.sport}>
+            {SPORT_LABELS[race.sport]}
+            {race.organizerName && `, by ${race.organizerName}`}
+          </IconLabel>
         </p>
         {finished?.finishSeconds != null && (
           <p className={classes.finish}>

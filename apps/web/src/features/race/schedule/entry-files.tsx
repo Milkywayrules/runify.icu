@@ -1,6 +1,8 @@
 import { Button, Switch, Text, Title } from "@mantine/core";
 import { type EntryFile, FILE_LIMITS, type ScheduleEntry } from "@runify/validation";
 import { AskCard } from "@/components/ask-card";
+import { IconLabel } from "@/components/icon-label";
+import { MEANING } from "@/components/meanings";
 import { useToday } from "@/components/use-today";
 import { isOver, papersFate, papersWait } from "./after-race";
 import { confirmDelete } from "./confirm-delete";
@@ -66,7 +68,9 @@ export function EntryFiles({ entry }: { entry: ScheduleEntry }) {
         </AskCard>
       )}
       <div>
-        <Title order={4}>Race papers</Title>
+        <Title order={4}>
+          <IconLabel icon={MEANING.papers}>Race papers</IconLabel>
+        </Title>
         <Text size="sm" c="dimmed">
           {over
             ? "Only you can open them."
