@@ -2,14 +2,14 @@
 title: runify.icu: what comes after v1
 type: roadmap
 status: v2.0 built; the rest is a proposal for the PO
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # What comes after v1
 
 | Release | What it is for | Rows |
 | --- | --- | --- |
-| **v2.0** | Built, in `v2.0.0-rc.2` | Race catalog, new look, alerts, papers, memories, Google sign-in (see [CHANGELOG](../../CHANGELOG.md)) |
+| **v2.0** | Built, in `v2.0.0-rc.3` | Race catalog, new look, alerts, papers, memories, Google sign-in, guide (see [CHANGELOG](../../CHANGELOG.md)) |
 | **v2.1** proposed | Ready for real people | 1 to 3 |
 | **v2.2** proposed | Race week | 4 to 6 |
 | **v3.0** proposed | Race books | 7 to 10 |

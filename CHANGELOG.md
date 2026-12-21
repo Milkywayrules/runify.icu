@@ -4,6 +4,10 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [2.0.0-rc.3] - 2026-12-22
+
+A friendlier start, a new inbox and several distances of one race.
+
 ### Runners
 
 - Running two distances of the same race is fine: runify no longer calls it a clash, names the distance when it asks how it was, and lists the race pack days of each.
