@@ -18,6 +18,8 @@ cd "$REPO_ROOT"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=lefthook-lib.sh
+source "$SCRIPT_DIR/lefthook-lib.sh"
 
 POSTURE="unknown"
 POSTURE_REASON=""
@@ -112,17 +114,9 @@ if [[ -f ".github/workflows/ci.yml" ]]; then
   grep -qE '^[[:space:]]{2}ci:[[:space:]]*$' .github/workflows/ci.yml || soft_missing+=("ci job name")
 fi
 
-lefthook_file=""
-for f in lefthook.yml .lefthook.yml; do
-  [[ -f "$f" ]] && lefthook_file="$f" && break
-done
+lefthook_file="$(gov_lefthook_config || true)"
 if [[ -n "$lefthook_file" ]]; then
-  if grep -q '\.github/verasic-governance/hooks/pre-push' "$lefthook_file" \
-     && grep -q '\.github/verasic-governance/hooks/pre-commit' "$lefthook_file"; then
-    :
-  else
-    soft_missing+=("lefthook governance hooks")
-  fi
+  gov_config_mentions_pre_push "$lefthook_file" || soft_missing+=("lefthook governance hooks")
 else
   hp="$(git config core.hooksPath 2>/dev/null || true)"
   if [[ "$hp" != *verasic-governance/hooks* && "$hp" != *verasic-github-governance/hooks* ]]; then

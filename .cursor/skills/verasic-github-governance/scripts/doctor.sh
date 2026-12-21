@@ -13,6 +13,8 @@ cd "$REPO_ROOT"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=lefthook-lib.sh
+source "$SCRIPT_DIR/lefthook-lib.sh"
 
 missing=()
 warn=()
@@ -32,6 +34,26 @@ check_file ".github/workflows/ci.yml" "CI workflow"
 check_file ".github/verasic-governance/hooks/pre-push" "repo-local pre-push hook"
 check_file ".github/verasic-governance/hooks/pre-commit" "repo-local pre-commit hook"
 
+# The repo keeps its own hook copies, so a skill update alone leaves them behind.
+# Warn only: a difference can also be an intentional local edit.
+check_hook_copy() {
+  local name="$1"
+  local copy=".github/verasic-governance/hooks/$name"
+  local shipped="${SKILL_ROOT#"$REPO_ROOT"/}/hooks/$name"
+  [[ -f "$copy" && -f "$shipped" ]] || return 0
+  if cmp -s "$copy" "$shipped"; then
+    echo "doctor: ok — $name hook matches installed skill"
+    return 0
+  fi
+  echo "doctor: WARN — $name hook differs from the installed skill (older copy or local edit)"
+  printf 'doctor:   review: diff %q %q\n' "$copy" "$shipped"
+  printf 'doctor:   update: cp %q %q\n' "$shipped" "$copy"
+  warn+=("$name hook differs")
+}
+
+check_hook_copy pre-push
+check_hook_copy pre-commit
+
 if [[ -f ".github/workflows/ci.yml" ]]; then
   if grep -qE '^[[:space:]]{2}ci:[[:space:]]*$' .github/workflows/ci.yml; then
     echo "doctor: ok — CI job named 'ci'"
@@ -41,45 +63,24 @@ if [[ -f ".github/workflows/ci.yml" ]]; then
   fi
 fi
 
-# Hooks wired?
-hooks_ok=0
-lefthook_file=""
-for f in lefthook.yml .lefthook.yml; do
-  [[ -f "$f" ]] && lefthook_file="$f" && break
-done
-if [[ -n "$lefthook_file" ]]; then
-  if grep -q '\.github/verasic-governance/hooks/pre-push' "$lefthook_file" \
-     && grep -q '\.github/verasic-governance/hooks/pre-commit' "$lefthook_file"; then
-    echo "doctor: ok — lefthook references repo-local governance hooks ($lefthook_file)"
-    hooks_ok=1
-    if ! grep -qE 'use_stdin:[[:space:]]*true' "$lefthook_file"; then
-      echo "doctor: WARN — governance pre-push reads git stdin; set use_stdin: true on governance-pre-push"
-      warn+=("lefthook pre-push use_stdin")
-    fi
-  elif grep -q 'verasic-github-governance/hooks/' "$lefthook_file"; then
-    echo "doctor: MISSING — lefthook still references skill-local governance hooks (re-run bootstrap-repo.sh --force)"
-    missing+=("lefthook repo-local hooks")
+# Is a push to the default branch really blocked? Follow the path git takes: the
+# installed hook, then what lefthook would run. Config text alone proves nothing.
+not_active() {
+  echo "doctor: MISSING — pushes to the default branch are not blocked: $1"
+  missing+=("active pre-push hook")
+}
+
+if [[ -f "$GOV_REPO_HOOK" ]]; then
+  if reason="$(gov_pre_push_inactive)"; then
+    not_active "$reason"
   else
-    echo "doctor: MISSING — lefthook missing repo-local governance hook commands"
-    missing+=("lefthook governance hooks")
+    echo "doctor: ok — $reason"
   fi
-  if command -v lefthook >/dev/null 2>&1; then
-    if [[ -f ".git/hooks/pre-push" || -f ".git/hooks/pre-commit" ]]; then
-      echo "doctor: ok — lefthook install appears present"
-    else
-      echo "doctor: WARN — run 'lefthook install'"
-      warn+=("lefthook install")
-    fi
-  fi
-else
-  hp="$(git config core.hooksPath 2>/dev/null || true)"
-  if [[ "$hp" == *verasic-governance/hooks* || "$hp" == *verasic-github-governance/hooks* ]]; then
-    echo "doctor: ok — core.hooksPath governance ($hp)"
-    hooks_ok=1
-  else
-    echo "doctor: MISSING — hooks not wired (lefthook or core.hooksPath)"
-    missing+=("hooks wired")
-  fi
+fi
+
+if git remote get-url origin >/dev/null 2>&1 && ! git symbolic-ref --quiet refs/remotes/origin/HEAD >/dev/null; then
+  echo "doctor: WARN — origin/HEAD is not set, so only main and master are protected (run: git remote set-head origin -a)"
+  warn+=("origin/HEAD not set")
 fi
 
 # Plan-gated / hard apply (informational — detect-posture is source of truth)
