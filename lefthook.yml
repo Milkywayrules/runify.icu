@@ -11,9 +11,9 @@ pre-commit:
       run: bunx biome check --no-errors-on-unmatched {staged_files}
 
 pre-push:
-  commands:
-    governance-pre-push:
-      run: bash .github/verasic-governance/hooks/pre-push {1}
+  scripts:
+    "verasic-governance":
+      runner: bash
       use_stdin: true
 
 # commit-msg wired by wire-hooks.sh when verasic-git-commits-convention is present:
