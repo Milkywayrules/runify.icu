@@ -7,6 +7,18 @@ const PAID = new Set(["planned", "registered", "completed", "dnf"]);
 const titleOf = (e: ScheduleEntry) => `${e.edition.title} – ${e.row.name}`;
 const lastDayOf = (e: ScheduleEntry) => e.edition.endDate ?? e.edition.startDate ?? "";
 
+/** One entry per race: a runner may run several distances of it, and that is never a clash. */
+function onePerRace(entries: ScheduleEntry[]) {
+  const races = new Map<string, ScheduleEntry>();
+  const isAhead = (e: ScheduleEntry) =>
+    e.runnerStatus === "planned" || e.runnerStatus === "registered";
+  for (const e of entries) {
+    const kept = races.get(e.edition.id);
+    if (!kept || (!isAhead(kept) && isAhead(e))) races.set(e.edition.id, e);
+  }
+  return [...races.values()];
+}
+
 /** The season hub's numbers. Pure: pass `today` as a calendar date in Asia/Jakarta. */
 export function computeSeasonSummary(all: ScheduleEntry[], today: string): SeasonSummary {
   const active = all.filter((e) => e.hubVisibility === "active");
@@ -32,9 +44,10 @@ export function computeSeasonSummary(all: ScheduleEntry[], today: string): Seaso
 
   // Sorted by start, so after the adjacent pair only overlaps can still clash.
   const clashes: SeasonSummary["clashes"] = [];
-  upcoming.forEach((a, i) => {
-    for (let j = i + 1; j < upcoming.length; j++) {
-      const b = upcoming[j] as ScheduleEntry;
+  const races = onePerRace(upcoming);
+  races.forEach((a, i) => {
+    for (let j = i + 1; j < races.length; j++) {
+      const b = races[j] as ScheduleEntry;
       const gapDays = daysBetween(lastDayOf(a), b.edition.startDate ?? "");
       if (gapDays <= 0) clashes.push({ entryIds: [a.id, b.id], kind: "overlap", gapDays: 0 });
       else {

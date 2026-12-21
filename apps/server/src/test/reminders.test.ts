@@ -124,6 +124,33 @@ describe("sending once", () => {
     expect(await reminders()).toHaveLength(1);
   });
 
+  test("saved categories with their own collection days are named in one reminder", async () => {
+    const who = await people(h);
+    const made = await publishedEdition(h, who.admin.cookie, { startDate: inDays(3) }, [
+      { name: "5K", distanceMeters: 5_000, racePackStartsOn: inDays(1), racePackEndsOn: inDays(1) },
+      {
+        name: "10K",
+        distanceMeters: 10_000,
+        racePackStartsOn: inDays(2),
+        racePackEndsOn: inDays(2),
+      },
+    ]);
+    for (const row of made.rows)
+      await h.call("POST", "/api/race/schedule", {
+        cookie: who.runner.cookie,
+        body: { categoryRowId: row.id },
+      });
+    expect(await send()).toBe(1);
+    const sent = await reminders();
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.payload).toMatchObject({
+      packDays: [
+        { rowName: "5K", startsOn: inDays(1), endsOn: inDays(1) },
+        { rowName: "10K", startsOn: inDays(2), endsOn: inDays(2) },
+      ],
+    });
+  });
+
   test("one event per race and stage lists every runner", async () => {
     const { made, row } = await savedRace(7);
     const other = await h.signIn("other@example.com");

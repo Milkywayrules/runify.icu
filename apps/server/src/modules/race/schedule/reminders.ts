@@ -8,12 +8,26 @@ import {
 } from "@runify/db";
 import { REMINDER_STAGES } from "@runify/events";
 import { recordEvent } from "@runify/events/outbox";
-import { and, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { addDays, daysBetween, hourInJakarta, todayInJakarta } from "../../../lib/dates";
 
 type Stage = (typeof REMINDER_STAGES)[number];
 
 const FIRST_HOUR = 7;
+
+type PackDay = { rowName: string; startsOn: string | null; endsOn: string | null };
+type Saved = { rowName: string; racePackStartsOn: string | null; racePackEndsOn: string | null };
+
+/** Collection days by distance. Empty when all of a runner's distances share the same days. */
+function packDaysOf(saved: Saved[]): PackDay[] {
+  const days = new Set(saved.map((s) => `${s.racePackStartsOn}:${s.racePackEndsOn}`));
+  if (days.size < 2) return [];
+  return saved.map((s) => ({
+    rowName: s.rowName,
+    startsOn: s.racePackStartsOn,
+    endsOn: s.racePackEndsOn,
+  }));
+}
 
 /** A stage fires on its day and the day after, so one day of downtime loses nothing. */
 export function stageFor(daysUntil: number): Stage | null {
@@ -30,10 +44,11 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
   const horizon = addDays(today, Math.max(...REMINDER_STAGES));
 
   const candidates = await db
-    .selectDistinct({
+    .select({
       userId: scheduleEntry.userId,
       editionId: eventEdition.id,
       title: eventEdition.title,
+      rowName: categoryRow.name,
       startDate: eventEdition.startDate,
       // A category with its own collection dates replaces the race's dates as a pair.
       racePackStartsOn: sql<
@@ -59,25 +74,46 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
         gte(eventEdition.startDate, today),
         lte(eventEdition.startDate, horizon),
       ),
-    );
+    )
+    .orderBy(asc(categoryRow.distanceMeters), asc(categoryRow.name));
+
+  // A runner with several distances of one race gets one reminder that covers all of them.
+  const perRunner = new Map<string, typeof candidates>();
+  for (const c of candidates) {
+    const key = `${c.userId}:${c.editionId}`;
+    perRunner.set(key, [...(perRunner.get(key) ?? []), c]);
+  }
 
   const groups = new Map<
     string,
-    { first: (typeof candidates)[number]; stage: Stage; days: number; users: string[] }
+    {
+      first: (typeof candidates)[number];
+      packDays: PackDay[];
+      stage: Stage;
+      days: number;
+      users: string[];
+    }
   >();
-  for (const c of candidates) {
-    if (!c.startDate) continue;
-    const days = daysBetween(today, c.startDate);
+  for (const saved of perRunner.values()) {
+    const first = saved[0];
+    if (!first?.startDate) continue;
+    const days = daysBetween(today, first.startDate);
     const stage = stageFor(days);
     if (stage === null) continue;
-    const key = [c.editionId, stage, c.racePackStartsOn, c.racePackEndsOn].join(":");
-    const group = groups.get(key) ?? { first: c, stage, days, users: [] };
-    group.users.push(c.userId);
+    const packDays = packDaysOf(saved);
+    const key = JSON.stringify([
+      first.editionId,
+      first.racePackStartsOn,
+      first.racePackEndsOn,
+      packDays,
+    ]);
+    const group = groups.get(key) ?? { first, packDays, stage, days, users: [] };
+    group.users.push(first.userId);
     groups.set(key, group);
   }
 
   let reminded = 0;
-  for (const { first, stage, days, users } of groups.values()) {
+  for (const { first, packDays, stage, days, users } of groups.values()) {
     const startDate = first.startDate as string;
     reminded += await db.transaction(async (tx) => {
       const inserted = await tx
@@ -103,6 +139,7 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
                 venue: first.racePackVenue,
               }
             : null,
+          ...(packDays.length > 0 ? { packDays } : {}),
         },
       });
       return inserted.length;

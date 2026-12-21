@@ -1,9 +1,11 @@
 import { type DomainEvent, EVENT_STATUS_FIELD, type FieldChange } from "@runify/events";
+import type { InboxTopic } from "@runify/validation";
 
 type Reminder = Extract<DomainEvent, { type: "schedule.race.reminder" }>["payload"];
 type ReminderStage = Reminder["stage"];
 type AfterRace = Extract<DomainEvent, { type: "schedule.race.after" }>["payload"];
 type RacePack = Reminder["racePack"];
+type PackDays = NonNullable<Reminder["packDays"]>;
 
 export interface Rendered {
   title: string;
@@ -28,19 +30,31 @@ const shortDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`),
   );
 
+const daysText = ({ startsOn, endsOn }: { startsOn: string | null; endsOn: string | null }) =>
+  !startsOn
+    ? null
+    : endsOn && endsOn !== startsOn
+      ? `${shortDate(startsOn)} to ${shortDate(endsOn)}`
+      : shortDate(startsOn);
+
+/** "Race pack collection at Hall A: 5K on 13 Aug, 10K on 14 Aug." */
+function packDaysLine(days: PackDays, venue: string | null): string {
+  const each = days.map((d) => {
+    const when = daysText(d);
+    return when ? `${d.rowName} on ${when}` : `${d.rowName} not announced yet`;
+  });
+  return `Race pack collection${venue ? ` at ${venue}` : ""}: ${each.join(", ")}.`;
+}
+
 function racePackLine(pack: RacePack | null): string {
   if (!pack || (!pack.startsOn && !pack.venue))
     return "Check the organizer's page for race pack collection.";
-  const when = pack.startsOn
-    ? pack.endsOn && pack.endsOn !== pack.startsOn
-      ? `${shortDate(pack.startsOn)} to ${shortDate(pack.endsOn)}`
-      : shortDate(pack.startsOn)
-    : null;
+  const when = daysText(pack);
   const where = pack.venue ? `at ${pack.venue}` : null;
   return `Race pack collection: ${[when, where].filter(Boolean).join(" ")}.`;
 }
 
-const reminderLines = (stage: ReminderStage, pack: RacePack | null): string[] => {
+const reminderLines = (stage: ReminderStage, pack: RacePack | null, days?: PackDays): string[] => {
   switch (stage) {
     case 30:
       return [
@@ -58,7 +72,10 @@ const reminderLines = (stage: ReminderStage, pack: RacePack | null): string[] =>
         "The work is done. Trust it.",
       ];
     case 3:
-      return [racePackLine(pack), "Lay out your gear and plan your transport to the start."];
+      return [
+        days?.length ? packDaysLine(days, pack?.venue ?? null) : racePackLine(pack),
+        "Lay out your gear and plan your transport to the start.",
+      ];
   }
 };
 
@@ -87,13 +104,32 @@ function afterRaceLines({ step, missing, fileCount, deletesOn }: AfterRace): str
   ];
 }
 
+const TOPICS: Record<DomainEvent["type"], InboxTopic> = {
+  "catalog.event_edition.updated": "race_changed",
+  "catalog.category_row.updated": "race_changed",
+  "schedule.race.reminder": "reminder",
+  "schedule.registration.alert": "registration",
+  "catalog.notice.posted": "news",
+  "schedule.race.after": "memories",
+  "race.report.closed": "answer",
+  "race.suggestion.reviewed": "answer",
+};
+const CANCELLED = " is cancelled";
+
+/** Read from a stored message, which keeps its event type but not the event. */
+export function topicOf(type: string, title: string): InboxTopic | null {
+  if (type === "catalog.event_edition.updated" && title.endsWith(CANCELLED))
+    return "race_cancelled";
+  return TOPICS[type as DomainEvent["type"]] ?? null;
+}
+
 /** Pure: the same event always renders the same message. */
 export function render(event: DomainEvent): Rendered {
   switch (event.type) {
     case "catalog.event_edition.updated": {
       const { editionTitle, changes } = event.payload;
       return {
-        title: isCancelled(changes) ? `${editionTitle} is cancelled` : `${editionTitle} changed`,
+        title: isCancelled(changes) ? `${editionTitle}${CANCELLED}` : `${editionTitle} changed`,
         lines: changes.map(describe),
         href: HUB,
       };
@@ -107,11 +143,11 @@ export function render(event: DomainEvent): Rendered {
       };
     }
     case "schedule.race.reminder": {
-      const { editionTitle, stage, daysUntil, racePack } = event.payload;
+      const { editionTitle, stage, daysUntil, racePack, packDays } = event.payload;
       return {
         title:
           daysUntil === 1 ? `1 day to ${editionTitle}` : `${daysUntil} days to ${editionTitle}`,
-        lines: reminderLines(stage, racePack),
+        lines: reminderLines(stage, racePack, packDays),
         href: HUB,
       };
     }
@@ -138,11 +174,12 @@ export function render(event: DomainEvent): Rendered {
       return { title: `News about ${editionTitle}`, lines: [text], href: `/races/${editionSlug}` };
     }
     case "schedule.race.after": {
-      const { editionTitle, entryId, step } = event.payload;
+      const { editionTitle, rowName, entryId, step } = event.payload;
+      const race = rowName ? `${editionTitle} ${rowName}` : editionTitle;
       const title = {
-        ask: `How was ${editionTitle}?`,
-        remind: `Your ${editionTitle} memories`,
-        deleted: `${editionTitle}: race papers deleted`,
+        ask: `How was ${race}?`,
+        remind: `Your ${race} memories`,
+        deleted: `${race}: race papers deleted`,
       }[step];
       return { title, lines: afterRaceLines(event.payload), href: `${HUB}?race=${entryId}` };
     }

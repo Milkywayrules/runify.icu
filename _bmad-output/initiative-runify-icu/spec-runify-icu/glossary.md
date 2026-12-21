@@ -52,7 +52,7 @@ flowchart LR
 | **Checked** | When an admin last confirmed the details | | `checked_at` |
 | **Audit trail** | Permanent record of who changed what in the catalog and platform | | `history` |
 | **Entry** | One saved category in My races | My Half Marathon in Jakarta | `schedule_entry` |
-| **Clash** | Two entries on the same days, or less than 14 days apart | Duathlon 8 Aug, trail 15 Aug | `clashes` |
+| **Clash** | Two different races on the same days, or less than 14 days apart. Two distances of one race are never a clash | Duathlon 8 Aug, trail 15 Aug | `clashes` |
 | **Change alert** | Inbox message: something about a race you saved changed | "Start date: 5 Jun → 12 Jun" | `catalog.*.updated` |
 | **Reminder** | Inbox message before race day, at 30, 14, 7 and 3 days | "7 days to Jakarta Marathon" | `schedule.race.reminder` |
 | **Suggestion** | A race a runner asks us to add | "Please add Senja 10K" | `race_suggestion` |

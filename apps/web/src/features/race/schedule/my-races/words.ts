@@ -27,12 +27,6 @@ type Clash = SeasonSummary["clashes"][number];
 export function clashText(clash: Clash, entries: ScheduleEntry[], today: string, year: number) {
   const [a, b] = clash.entryIds.map((id) => entries.find((entry) => entry.id === id));
   if (!a || !b || !isOnCalendar(a, today) || !isOnCalendar(b, today)) return null;
-  if (a.edition.id === b.edition.id)
-    return {
-      first: a,
-      title: `Two distances of ${a.edition.title}`,
-      text: `You saved ${a.row.name} and ${b.row.name}. Keep the one you will run.`,
-    };
   return {
     first: a,
     title:

@@ -100,6 +100,19 @@ describe("next race", () => {
 });
 
 describe("clashes", () => {
+  test("two distances of one race never clash, and count once against another race", () => {
+    const saturday = entry({ start: "2027-04-03", end: "2027-04-04", name: "10K" });
+    const sunday = entry({ start: "2027-04-03", end: "2027-04-04", name: "Half" });
+    sunday.edition = saturday.edition;
+    expect(summary([saturday, sunday]).clashes).toEqual([]);
+    const other = entry({ start: "2027-04-10" });
+    expect(summary([saturday, sunday, other]).clashes).toEqual([
+      { entryIds: [saturday.id, other.id], kind: "tight", gapDays: 6 },
+    ]);
+    saturday.runnerStatus = "completed";
+    expect(summary([saturday, sunday, other]).clashes[0]?.entryIds[0]).toBe(sunday.id);
+  });
+
   test("flags overlaps and gaps under 14 days between adjacent races, in order", () => {
     const a = entry({ start: "2027-04-01", end: "2027-04-03" });
     const b = entry({ start: "2027-04-03" });

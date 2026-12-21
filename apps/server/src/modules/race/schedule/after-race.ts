@@ -10,7 +10,7 @@ import {
 } from "@runify/db";
 import type { AFTER_RACE_MISSING } from "@runify/events";
 import { recordEvent } from "@runify/events/outbox";
-import { and, eq, exists, gte, inArray, lt, ne, notExists, or, sql } from "drizzle-orm";
+import { and, count, eq, exists, gte, inArray, lt, ne, notExists, or, sql } from "drizzle-orm";
 import { addDays, daysBetween, hourInJakarta, todayInJakarta } from "../../../lib/dates";
 import { discardPapers, filesOf } from "../files/public";
 
@@ -86,7 +86,13 @@ async function nextStep(tx: Executor, entryId: string, today: string, now: Date)
     .for("update");
   if (!entry || entry.runnerStatus === "skipped") return false;
   const [race] = await tx
-    .select({ title: eventEdition.title, status: eventEdition.eventStatus, lastDay })
+    .select({
+      editionId: eventEdition.id,
+      title: eventEdition.title,
+      rowName: categoryRow.name,
+      status: eventEdition.eventStatus,
+      lastDay,
+    })
     .from(categoryRow)
     .innerJoin(eventEdition, eq(eventEdition.id, categoryRow.editionId))
     .where(eq(categoryRow.id, entry.categoryRowId));
@@ -106,6 +112,18 @@ async function nextStep(tx: Executor, entryId: string, today: string, now: Date)
     deletesOn: string | null,
   ) => {
     if (missing.length === 0 && fileCount === 0) return false;
+    // Two distances of one race give two messages, so each one says which it is about.
+    const [saved] = await tx
+      .select({ n: count() })
+      .from(scheduleEntry)
+      .innerJoin(categoryRow, eq(categoryRow.id, scheduleEntry.categoryRowId))
+      .where(
+        and(
+          eq(scheduleEntry.userId, entry.userId),
+          ne(scheduleEntry.runnerStatus, "skipped"),
+          eq(categoryRow.editionId, race.editionId),
+        ),
+      );
     await tx
       .insert(afterRaceStep)
       .values({ entryId, step: name, doneOn: today, createdAt: now })
@@ -114,7 +132,15 @@ async function nextStep(tx: Executor, entryId: string, today: string, now: Date)
       type: "schedule.race.after",
       actorUserId: SYSTEM_ACTOR_ID,
       affectedUserIds: [entry.userId],
-      payload: { entryId, editionTitle: race.title, step: name, missing, fileCount, deletesOn },
+      payload: {
+        entryId,
+        editionTitle: race.title,
+        ...((saved?.n ?? 0) > 1 ? { rowName: race.rowName } : {}),
+        step: name,
+        missing,
+        fileCount,
+        deletesOn,
+      },
     });
     return true;
   };

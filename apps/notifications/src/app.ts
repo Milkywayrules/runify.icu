@@ -8,7 +8,7 @@ import type { Database } from "./db";
 import type { Env } from "./env";
 import { AppError, type SessionResolver, sessionUnavailable } from "./lib";
 import { inboxItem } from "./schema";
-import { render } from "./templates";
+import { render, topicOf } from "./templates";
 
 export interface Deps {
   env: Env;
@@ -28,6 +28,7 @@ export function createApp(deps: Deps) {
 
   const toItem = (row: typeof inboxItem.$inferSelect): InboxItem => ({
     id: row.id,
+    topic: topicOf(row.type, row.title),
     title: row.title,
     lines: row.lines,
     href: row.href,

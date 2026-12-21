@@ -66,6 +66,16 @@ export const RaceReminder = envelope(
         venue: z.string().nullable(),
       })
       .nullable(),
+    /** Only when the runner saved distances that collect on different days. */
+    packDays: z
+      .array(
+        z.object({
+          rowName: z.string(),
+          startsOn: z.iso.date().nullable(),
+          endsOn: z.iso.date().nullable(),
+        }),
+      )
+      .optional(),
   }),
 );
 
@@ -103,6 +113,8 @@ export const AfterRace = envelope(
   z.object({
     entryId: z.uuid(),
     editionTitle: z.string(),
+    /** Only when the runner saved more than one distance of this race. */
+    rowName: z.string().optional(),
     step: z.enum(AFTER_RACE_STEPS),
     missing: z.array(z.enum(AFTER_RACE_MISSING)),
     /** Race papers that will be deleted, or were. */

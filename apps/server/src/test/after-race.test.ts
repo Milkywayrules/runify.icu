@@ -72,6 +72,24 @@ describe("asking", () => {
     });
   });
 
+  test("names the distance only when the runner saved more than one of the race", async () => {
+    const { admin, runner } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, { startDate: RACE_DAY }, [
+      { name: "5K" },
+      { name: "10K" },
+    ]);
+    const save = (n: number, cookie: string) =>
+      h.call("POST", "/api/race/schedule", {
+        cookie,
+        body: { categoryRowId: (made.rows[n] as CategoryRow).id },
+      });
+    const other = await h.signIn("other@example.com");
+    await Promise.all([save(0, runner.cookie), save(1, runner.cookie), save(0, other.cookie)]);
+    await run(1);
+    const names = (await messages()).map((m) => m.rowName ?? "none").sort();
+    expect(names).toEqual(["10K", "5K", "none"]);
+  });
+
   test("two passes at once ask once", async () => {
     await finishedRace();
     await Promise.all([run(1), run(1), run(1)]);
