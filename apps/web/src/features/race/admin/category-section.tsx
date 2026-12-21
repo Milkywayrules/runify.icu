@@ -2,6 +2,7 @@ import { Alert, Button, Group, Paper, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import type { CategoryRow, EditionDetail } from "@runify/validation";
 import { useMutation } from "@tanstack/react-query";
+import dayjs from "dayjs";
 import { useState } from "react";
 import { RaceLinks } from "@/components/race-links";
 import { api, unwrap } from "@/lib/api";
@@ -26,6 +27,7 @@ function summary(row: CategoryRow) {
         ? formatDistance(row.distanceMeters)
         : null,
     formatFee(row),
+    row.raceDate ? dayjs(row.raceDate).format("ddd D MMM") : null,
     row.startTime ? `Starts ${row.startTime}` : null,
     row.cutoffMinutes ? `Cut-off ${hoursAndMinutes(row.cutoffMinutes)}` : null,
     row.racePackStartsOn

@@ -1,8 +1,22 @@
-import type { ScheduleEntry } from "@runify/validation";
+import { raceDaysOf, type ScheduleEntry } from "@runify/validation";
 import dayjs from "dayjs";
 import { formatDay } from "@/lib/format";
 
 type Race = Pick<ScheduleEntry["edition"], "startDate" | "endDate" | "eventStatus">;
+
+/** The race as one distance sees it: its own race day, or every day of the race. */
+export function daysRace({ edition, row }: Pick<ScheduleEntry, "edition" | "row">): Race {
+  const days = raceDaysOf(edition, row);
+  return {
+    eventStatus: edition.eventStatus,
+    startDate: days?.start ?? null,
+    endDate: days?.end ?? null,
+  };
+}
+
+type Saved = { edition: Race; row?: Pick<ScheduleEntry["row"], "raceDate"> };
+const raceOf = (entry: Saved): Race =>
+  entry.row ? daysRace(entry as Pick<ScheduleEntry, "edition" | "row">) : entry.edition;
 
 /** True from race day on. A cancelled or postponed race was not run. */
 export const isRaceDayOrLater = (race: Race, today: string | null) =>
@@ -19,10 +33,10 @@ export function isOver(race: Race, today: string | null) {
 
 /** The race is over and nobody has said yet what happens to its papers. */
 export const papersWait = (
-  entry: Pick<ScheduleEntry, "runnerStatus" | "keepFiles" | "files"> & { edition: Race },
+  entry: Pick<ScheduleEntry, "runnerStatus" | "keepFiles" | "files"> & Saved,
   today: string | null,
 ) =>
-  isOver(entry.edition, today) &&
+  isOver(raceOf(entry), today) &&
   entry.runnerStatus !== "skipped" &&
   !entry.keepFiles &&
   entry.files.some((file) => file.kind === "paper");
@@ -31,10 +45,10 @@ const DELETED_AFTER_DAYS = 30;
 
 /** What happens to the papers, in one line. `kept` means no timer runs, so there is nothing to choose. */
 export function papersFate(
-  entry: Pick<ScheduleEntry, "runnerStatus" | "keepFiles"> & { edition: Race },
+  entry: Pick<ScheduleEntry, "runnerStatus" | "keepFiles"> & Saved,
   today: string,
 ): { text: string; kept: boolean } {
-  const { edition } = entry;
+  const edition = raceOf(entry);
   const stay = "These files stay until you delete them.";
   if (entry.runnerStatus === "skipped" || edition.eventStatus === "cancelled")
     return { text: stay, kept: true };
@@ -68,14 +82,15 @@ export function toAddress(text: string) {
 
 /** Everything the stamp shows, for StampedBanner. Null without a finish time. */
 export function stampOf({ finishSeconds, edition, row, picture }: ScheduleEntry) {
-  if (finishSeconds === null || !edition.startDate) return null;
+  const days = raceDaysOf(edition, row);
+  if (finishSeconds === null || !days) return null;
   return {
     title: edition.title,
     finishTime: finishSeconds,
     distance: row.distanceMeters
       ? `${Number((row.distanceMeters / 1000).toFixed(1))} km`
       : row.name,
-    date: edition.startDate,
+    date: days.start,
     sport: edition.sport,
     banner: edition.banner,
     picture,

@@ -454,7 +454,7 @@ test("a runner's files together have a limit, and replacing one frees its room",
 
   const refused = await upload(runner.cookie, entry.id, "photo");
   expect(refused.status).toBe(409);
-  expect(refused.body.error.message).toContain("500 MB");
+  expect(refused.body.error.message).toContain("200 MB");
   // The refused bytes are cleaned up, not left behind.
   expect(await queue()).toHaveLength(1);
   await pass();

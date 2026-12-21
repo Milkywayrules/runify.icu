@@ -124,7 +124,7 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
 
 - **CAP-24**
   - **intent:** A runner keeps the papers of a race with the race, only as long as needed.
-  - **success:** The owner of an entry, and nobody else, adds, opens and deletes up to 10 files (PDF, JPEG, PNG, WebP, 10 MB each, 500 MB for all files of one runner); the day after the race one message asks for what is still empty and what to do with the files; "keep" stops the questions; without an answer a reminder comes on day 7 and the files are deleted on day 30, with the date named in both messages. From the day after the race no papers can be added. The papers stand first in My stuff while the race is ahead and while the question waits for an answer, and last after that.
+  - **success:** The owner of an entry, and nobody else, adds, opens and deletes up to 10 files (PDF, JPEG, PNG, WebP, 10 MB each, 200 MB for all files of one runner); the day after the race one message asks for what is still empty and what to do with the files; "keep" stops the questions; without an answer a reminder comes on day 7 and the files are deleted on day 30, with the date named in both messages. From the day after the race no papers can be added. The papers stand first in My stuff while the race is ahead and while the question waits for an answer, and last after that.
 
 - **CAP-25**
   - **intent:** A finished race keeps its memories for good.

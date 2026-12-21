@@ -1,4 +1,4 @@
-import type { EditionDetail } from "@runify/validation";
+import { type EditionDetail, ownRaceDay } from "@runify/validation";
 import dayjs from "dayjs";
 import type { TimelinePoint, TimelineStep } from "@/components/race-timeline";
 import { moneyRange } from "@/lib/money";
@@ -81,11 +81,19 @@ export function packSpan(race: Race): DaySpan | null {
   return from && to ? { from, to } : null;
 }
 
-export function startTimes(rows: Race["rows"]) {
-  const timed = rows
-    .filter((row) => row.startTime)
-    .sort((a, b) => (a.startTime as string).localeCompare(b.startTime as string))
-    .map((row) => ({ name: row.name, value: row.startTime as string }));
+/** Start of each distance: its own day on a race over several days, and its start time. */
+export function startTimes(race: Pick<Race, "rows" | "startDate" | "endDate">) {
+  const timed = race.rows
+    .map((row) => {
+      const day = ownRaceDay(race, row);
+      return { row, day, sort: `${day ?? ""} ${row.startTime ?? "~"}` };
+    })
+    .filter(({ row, day }) => row.startTime || day)
+    .sort((a, b) => a.sort.localeCompare(b.sort))
+    .map(({ row, day }) => ({
+      name: row.name,
+      value: [day && dayjs(day).format("ddd D MMM"), row.startTime].filter(Boolean).join(", "),
+    }));
   return groupNames(timed, (time) => time);
 }
 
@@ -164,7 +172,7 @@ export function raceSteps(race: Race, today = jakartaToday()): Step[] {
           ? dayjs(race.startDate).format("dddd D MMMM")
           : (dateRange(race.startDate, race.endDate, year, "MMMM") ?? raceDateText(race)),
       state: raceState,
-      points: startTimes(race.rows).map(({ label, value }) => ({
+      points: startTimes(race).map(({ label, value }) => ({
         id: label,
         title: label,
         text: value,

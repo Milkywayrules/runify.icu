@@ -150,6 +150,36 @@ describe("registration phases", () => {
   });
 });
 
+describe("race day per distance", () => {
+  test("must be one of the race's days, and its change tells savers once", async () => {
+    const { admin, runner } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, {
+      startDate: "2099-08-15",
+      endDate: "2099-08-16",
+    });
+    const row = made.rows[0] as { id: string };
+    await h.call("POST", "/api/race/schedule", {
+      cookie: runner.cookie,
+      body: { categoryRowId: row.id },
+    });
+    const outside = await h.call<{ error: { fields: Record<string, string> } }>(
+      "PATCH",
+      adminPath(`/rows/${row.id}`),
+      { cookie: admin.cookie, body: { raceDate: "2099-08-17" } },
+    );
+    expect(outside.status).toBe(400);
+    expect(outside.body.error.fields.raceDate).toBe("Must be one of the race's days");
+    const set = await h.call<EditionDetail>("PATCH", adminPath(`/rows/${row.id}`), {
+      cookie: admin.cookie,
+      body: { raceDate: "2099-08-16" },
+    });
+    expect(set.body.rows[0]?.raceDate).toBe("2099-08-16");
+    const told = (await recorded(h)).filter((e) => e.type === "catalog.category_row.updated");
+    expect(told).toHaveLength(1);
+    expect(JSON.stringify(told[0]?.payload)).toContain("Race day");
+  });
+});
+
 describe("expected month", () => {
   test("finds and sorts a race without a date, and goes once the date is known", async () => {
     const { admin } = await people(h);

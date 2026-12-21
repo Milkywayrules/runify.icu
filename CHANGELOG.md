@@ -4,6 +4,15 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Runners
+
+- A race over several days can say which day each distance is run. Countdowns, reminders, the calendar and the questions after the race follow that day.
+- All your files together can take up to 200 MB.
+
+### Race admins
+
+- Pick the race day of each distance when a race takes more days.
+
 ## [2.0.0-rc.3] - 2026-12-22
 
 A friendlier start, a new inbox and several distances of one race.

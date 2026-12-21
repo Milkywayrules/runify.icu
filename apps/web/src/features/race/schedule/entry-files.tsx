@@ -4,7 +4,7 @@ import { AskCard } from "@/components/ask-card";
 import { IconLabel } from "@/components/icon-label";
 import { MEANING } from "@/components/meanings";
 import { useToday } from "@/components/use-today";
-import { isOver, papersFate, papersWait } from "./after-race";
+import { daysRace, isOver, papersFate, papersWait } from "./after-race";
 import { confirmDelete } from "./confirm-delete";
 import { formatSize, roomFor } from "./file-rules";
 import classes from "./my-stuff.module.css";
@@ -31,7 +31,7 @@ export function EntryFiles({ entry }: { entry: ScheduleEntry }) {
   const papers = entry.files.filter((file) => file.kind === "paper");
   const room = roomFor(entry.files, "paper");
   const fate = today && papersFate(entry, today);
-  const over = isOver(entry.edition, today);
+  const over = isOver(daysRace(entry), today);
   if (over && papers.length === 0) return null;
 
   const askDelete = (file: EntryFile) =>

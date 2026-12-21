@@ -7,6 +7,7 @@ import {
   IMAGE_TYPES,
   MAX_RUNNER_BYTES,
   type Medal,
+  raceDaysOf,
 } from "@runify/validation";
 import { and, asc, desc, eq, isNotNull, sql, sum } from "drizzle-orm";
 import { AppError, notFound } from "../../../lib/errors";
@@ -35,6 +36,7 @@ async function assertRoom(tx: Executor, userId: string, { entryId, kind }: Uploa
     .select({
       startDate: eventEdition.startDate,
       endDate: eventEdition.endDate,
+      raceDate: categoryRow.raceDate,
       eventStatus: eventEdition.eventStatus,
     })
     .from(scheduleEntry)
@@ -43,8 +45,10 @@ async function assertRoom(tx: Executor, userId: string, { entryId, kind }: Uploa
     .where(and(eq(scheduleEntry.id, entryId), eq(scheduleEntry.userId, userId)))
     .for("update", { of: scheduleEntry });
   if (!entry) throw notFound("Schedule entry");
-  if (kind === "paper") assertNotOver(entry);
-  else assertFromRaceDay(entry.startDate);
+  const days = raceDaysOf(entry, entry);
+  const race = { startDate: days?.start ?? null, endDate: days?.end ?? null };
+  if (kind === "paper") assertNotOver({ ...race, eventStatus: entry.eventStatus });
+  else assertFromRaceDay(race.startDate);
   if (isSingle(kind)) return;
   const count = await tx.$count(
     entryFile,

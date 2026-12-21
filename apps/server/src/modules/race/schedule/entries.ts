@@ -1,5 +1,6 @@
 import { categoryRow, type Database, type Executor, eventEdition, scheduleEntry } from "@runify/db";
 import type { EntryFile, HubVisibility, ScheduleEntry, UpdateEntry } from "@runify/validation";
+import { raceDaysOf } from "@runify/validation";
 import { and, asc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { AppError, notFound } from "../../../lib/errors";
 import { present } from "../../../lib/patch";
@@ -134,8 +135,8 @@ export async function updateEntry(db: Database, userId: string, id: string, patc
   const set = present(patch);
   const keepsake = set.finishSeconds || set.story || set.resultsUrl || set.photosUrl;
   if (keepsake) {
-    const { edition } = await ownEntry(db, userId, id);
-    assertFromRaceDay(edition.startDate);
+    const { edition, row } = await ownEntry(db, userId, id);
+    assertFromRaceDay(raceDaysOf(edition, row)?.start ?? null);
     if (set.finishSeconds && edition.eventStatus !== "scheduled")
       throw new AppError(
         "conflict",

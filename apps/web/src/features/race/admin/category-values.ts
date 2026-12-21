@@ -25,6 +25,7 @@ export interface CategoryValues {
   feeMin: number | string;
   feeMax: number | string;
   currency: string;
+  raceDate: string | null;
   startTime: string;
   cutoffHours: number | string;
   cutoffMinutes: number | string;
@@ -58,6 +59,7 @@ export const emptyCategory = (): CategoryValues => ({
   feeMin: "",
   feeMax: "",
   currency: "IDR",
+  raceDate: null,
   startTime: "",
   cutoffHours: "",
   cutoffMinutes: "",
@@ -79,6 +81,7 @@ export const categoryToValues = (row: CategoryRow, sport: Sport): CategoryValues
   feeMin: row.feeMin ?? "",
   feeMax: row.feeMax ?? "",
   currency: row.currency,
+  raceDate: row.raceDate,
   startTime: row.startTime ?? "",
   cutoffHours: row.cutoffMinutes ? Math.floor(row.cutoffMinutes / 60) : "",
   cutoffMinutes: row.cutoffMinutes ? row.cutoffMinutes % 60 : "",
@@ -124,6 +127,7 @@ export function categoryPayload(
     feeMin: amount(v.feeMin),
     feeMax: amount(v.feeMax),
     currency: v.currency.trim().toUpperCase(),
+    raceDate: v.raceDate || null,
     startTime: v.startTime || null,
     cutoffMinutes: hasCutoff
       ? Number(v.cutoffHours || 0) * 60 + Number(v.cutoffMinutes || 0)
@@ -137,15 +141,23 @@ export function categoryPayload(
   return { payload, errors };
 }
 
-export function validateCategory(v: CategoryValues, sport: Sport): Record<string, string> {
+export function validateCategory(
+  v: CategoryValues,
+  sport: Sport,
+  race?: { startDate: string | null; endDate: string | null },
+): Record<string, string> {
   const { payload, errors } = categoryPayload(v, sport);
   const parsed = CreateCategoryRow.safeParse(payload);
-  const problems = categoryRowProblems({
-    feeMin: payload.feeMin ?? null,
-    feeMax: payload.feeMax ?? null,
-    racePackStartsOn: payload.racePackStartsOn,
-    racePackEndsOn: payload.racePackEndsOn,
-  });
+  const problems = categoryRowProblems(
+    {
+      feeMin: payload.feeMin ?? null,
+      feeMax: payload.feeMax ?? null,
+      raceDate: payload.raceDate,
+      racePackStartsOn: payload.racePackStartsOn,
+      racePackEndsOn: payload.racePackEndsOn,
+    },
+    race,
+  );
   const found = parsed.success ? {} : renameFields(fieldErrors(parsed.error), CATEGORY_FIELD_NAMES);
   for (const key of Object.keys(found))
     if (key.startsWith("benefits.")) {

@@ -10,6 +10,7 @@ import { REMINDER_STAGES } from "@runify/events";
 import { recordEvent } from "@runify/events/outbox";
 import { and, asc, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { addDays, daysBetween, hourInJakarta, todayInJakarta } from "../../../lib/dates";
+import { firstDay } from "./days";
 
 type Stage = (typeof REMINDER_STAGES)[number];
 
@@ -49,7 +50,7 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
       editionId: eventEdition.id,
       title: eventEdition.title,
       rowName: categoryRow.name,
-      startDate: eventEdition.startDate,
+      startDate: firstDay,
       // A category with its own collection dates replaces the race's dates as a pair.
       racePackStartsOn: sql<
         string | null
@@ -71,13 +72,13 @@ export async function sendDueReminders(db: Database, now = new Date()): Promise<
         eq(eventEdition.publishStatus, "published"),
         isNull(eventEdition.deletedAt),
         eq(eventEdition.eventStatus, "scheduled"),
-        gte(eventEdition.startDate, today),
-        lte(eventEdition.startDate, horizon),
+        gte(firstDay, today),
+        lte(firstDay, horizon),
       ),
     )
-    .orderBy(asc(categoryRow.distanceMeters), asc(categoryRow.name));
+    .orderBy(asc(firstDay), asc(categoryRow.distanceMeters), asc(categoryRow.name));
 
-  // A runner with several distances of one race gets one reminder that covers all of them.
+  // A runner with several distances of one race gets one reminder, counted to the first of them.
   const perRunner = new Map<string, typeof candidates>();
   for (const c of candidates) {
     const key = `${c.userId}:${c.editionId}`;

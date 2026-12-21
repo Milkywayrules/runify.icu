@@ -159,7 +159,7 @@ async function createRace(tx: Executor, actorId: string, race: ImportRace) {
   );
   const rows = [];
   for (const category of categories)
-    rows.push(await insertRow(tx, actorId, edition.id, category, "import"));
+    rows.push(await insertRow(tx, actorId, edition.id, category, "import", edition));
   if (phases.some((p) => p.prices?.length)) {
     const byName = new Map(rows.map((r) => [r.name.toLowerCase(), r.id]));
     const priced = edition.phases.map((phase, i) => ({

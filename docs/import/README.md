@@ -85,7 +85,7 @@ Required: `title`, `sport`, `sourceUrl`. Everything else may be left out. Unknow
 
 A phase: `name` and `opensOn` are required; `closesOn` is optional; `prices` is a list of `{category, fee, quota}` where `category` is the **name** of one of this race's categories, `fee` is whole rupiah and `quota` is a number of places. A category has one price per phase. The fee range of a category then follows from its phase prices.
 
-A category: `name` is required. Optional: `distanceMeters`, `legs` (list of `{discipline: swim|bike|run, distanceMeters}`; the distance is their sum), `feeMin`, `feeMax` (whole rupiah, `feeMax` not below `feeMin`), `currency` (three letters), `startTime` (`HH:mm`), `cutoffMinutes`, `description`, `benefits` (list of short texts), `links`, `racePackStartsOn`, `racePackEndsOn`.
+A category: `name` is required. Optional: `distanceMeters`, `legs` (list of `{discipline: swim|bike|run, distanceMeters}`; the distance is their sum), `feeMin`, `feeMax` (whole rupiah, `feeMax` not below `feeMin`), `currency` (three letters), `raceDate` (`YYYY-MM-DD`, only for a race over several days: the one day this distance is run), `startTime` (`HH:mm`), `cutoffMinutes`, `description`, `benefits` (list of short texts), `links`, `racePackStartsOn`, `racePackEndsOn`.
 
 ## Rules
 

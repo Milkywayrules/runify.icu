@@ -8,11 +8,11 @@ import { type EntriesProps, stateOf } from "./entry-list";
 import { EntryDate, EntryWords } from "./entry-words";
 import classes from "./my-races.module.css";
 import { countdownOf, whenOf } from "./words";
-import { daysBetween } from "./year";
+import { daysBetween, firstDayOf } from "./year";
 
 /** Days until race day, and how many there were when the race was saved. */
 export function trainingDays(entry: ScheduleEntry, today: string) {
-  const day = entry.edition.startDate ?? today;
+  const day = firstDayOf(entry) ?? today;
   return {
     days: Math.max(0, daysBetween(today, day)),
     span: Math.max(0, daysBetween(entry.createdAt.slice(0, 10), day)),

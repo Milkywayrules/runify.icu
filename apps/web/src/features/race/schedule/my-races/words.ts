@@ -1,20 +1,22 @@
 import type { ScheduleEntry, SeasonSummary } from "@runify/validation";
 import dayjs from "dayjs";
 import { formatDates } from "@/lib/format";
-import { daysBetween, isOnCalendar } from "./year";
+import { daysBetween, daysOf, firstDayOf, isOnCalendar } from "./year";
 
 /** "Sun 24 Oct"; the year is added only when it is not the one given. */
-export function whenOf({ edition }: ScheduleEntry, year?: number) {
-  if (edition.startDate)
-    return formatDates(edition.startDate, edition.endDate).replace(` ${year}`, "");
+export function whenOf(entry: ScheduleEntry, year?: number) {
+  const { edition } = entry;
+  const days = daysOf(entry);
+  if (days) return formatDates(days.start, days.end).replace(` ${year}`, "");
   if (edition.expectedMonth) return `Around ${dayjs(edition.expectedMonth).format("MMMM YYYY")}`;
   return "No date yet";
 }
 
 /** "62 days", or null when the date does not hold or has passed. */
 export function countdownOf(entry: ScheduleEntry, today: string) {
-  if (!entry.edition.startDate || !isOnCalendar(entry, today)) return null;
-  const days = daysBetween(today, entry.edition.startDate);
+  const first = firstDayOf(entry);
+  if (!first || !isOnCalendar(entry, today)) return null;
+  const days = daysBetween(today, first);
   if (days < 0) return "Now";
   return days === 0 ? "Today" : days === 1 ? "Tomorrow" : `${days} days`;
 }

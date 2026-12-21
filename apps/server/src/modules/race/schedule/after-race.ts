@@ -13,6 +13,7 @@ import { recordEvent } from "@runify/events/outbox";
 import { and, count, eq, exists, gte, inArray, lt, ne, notExists, or, sql } from "drizzle-orm";
 import { addDays, daysBetween, hourInJakarta, todayInJakarta } from "../../../lib/dates";
 import { discardPapers, filesOf } from "../files/public";
+import { lastDay } from "./days";
 
 type Missing = (typeof AFTER_RACE_MISSING)[number];
 
@@ -22,8 +23,6 @@ const ASK_FOR_MEMORIES_DAYS = 14;
 /** Day 1, 7 and 30 after the race. Later steps count from the step before, so nothing goes early. */
 const REMIND_AFTER_ASK = 6;
 const DELETE_AFTER_REMIND = 23;
-
-const lastDay = sql<string>`coalesce(${eventEdition.endDate}, ${eventEdition.startDate})`;
 
 /**
  * The questions after a race, and the deletion of its papers. Papers are only deleted when the

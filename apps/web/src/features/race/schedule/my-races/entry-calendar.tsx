@@ -2,21 +2,22 @@ import type { ScheduleEntry } from "@runify/validation";
 import { useState } from "react";
 import { type CalendarItem, MonthCalendar } from "@/components/month-calendar";
 import type { EntriesProps } from "./entry-list";
-import { racePackOf, stageOf } from "./year";
+import { daysOf, firstDayOf, racePackOf, stageOf } from "./year";
 
 function itemsOf(entries: ScheduleEntry[], today: string, onOpen: EntriesProps["onOpen"]) {
   const items = new Map<string, CalendarItem>();
   for (const entry of entries) {
     const { edition, row } = entry;
-    if (!edition.startDate || edition.eventStatus !== "scheduled") continue;
+    const days = daysOf(entry);
+    if (!days || edition.eventStatus !== "scheduled") continue;
     const twice = entries.some((e) => e.id !== entry.id && e.edition.id === edition.id);
     const name = twice ? `${row.name}, ${edition.title}` : edition.title;
     const onSelect = () => onOpen(entry);
     items.set(entry.id, {
       id: entry.id,
       label: name,
-      start: edition.startDate,
-      end: edition.endDate ?? edition.startDate,
+      start: days.start,
+      end: days.end,
       tone: "race",
       onSelect,
     });
@@ -43,7 +44,7 @@ export function EntryCalendar({ entries, today, year, onOpen }: EntriesProps) {
     const current = today.slice(0, 7);
     if (current.startsWith(String(year))) return current;
     const first = entries.find((entry) => stageOf(entry, today) === "coming") ?? entries[0];
-    return first?.edition.startDate?.slice(0, 7) ?? `${year}-01`;
+    return (first && firstDayOf(first))?.slice(0, 7) ?? `${year}-01`;
   });
   return (
     <MonthCalendar

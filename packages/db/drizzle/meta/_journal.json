@@ -29,6 +29,13 @@
       "when": 1797691617450,
       "tag": "0003_nebulous_leper_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797891107849,
+      "tag": "0004_brief_gargoyle",
+      "breakpoints": true
     }
   ]
 }

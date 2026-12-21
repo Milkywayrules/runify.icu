@@ -1,7 +1,7 @@
 import { Button, Group, Text } from "@mantine/core";
 import type { ScheduleEntry } from "@runify/validation";
 import { useToday } from "@/components/use-today";
-import { isOver, papersWait } from "./after-race";
+import { daysRace, isOver, papersWait } from "./after-race";
 import { confirmDelete } from "./confirm-delete";
 import { EntryFiles } from "./entry-files";
 import { EntryNotes } from "./entry-notes";
@@ -18,7 +18,7 @@ import { useDeleteEntry, useUpdateEntry } from "./use-entries";
  */
 export function EntryParts({ entry, showStamp }: { entry: ScheduleEntry; showStamp?: boolean }) {
   const today = useToday();
-  const papersFirst = !isOver(entry.edition, today) || papersWait(entry, today);
+  const papersFirst = !isOver(daysRace(entry), today) || papersWait(entry, today);
   return (
     <div className={classes.parts}>
       {papersFirst && <EntryFiles entry={entry} />}

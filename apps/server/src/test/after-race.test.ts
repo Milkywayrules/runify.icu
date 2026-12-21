@@ -90,6 +90,25 @@ describe("asking", () => {
     expect(names).toEqual(["10K", "5K", "none"]);
   });
 
+  test("a distance run on the first day of a two-day race is asked about the next day", async () => {
+    const { admin, runner } = await people(h);
+    const made = await publishedEdition(
+      h,
+      admin.cookie,
+      { startDate: RACE_DAY, endDate: addDays(RACE_DAY, 1) },
+      [{ name: "10K", raceDate: RACE_DAY }, { name: "Half" }],
+    );
+    for (const row of made.rows)
+      await h.call("POST", "/api/race/schedule", {
+        cookie: runner.cookie,
+        body: { categoryRowId: (row as CategoryRow).id },
+      });
+    await run(1);
+    expect((await messages()).map((m) => m.rowName)).toEqual(["10K"]);
+    await run(2);
+    expect((await messages()).map((m) => m.rowName).sort()).toEqual(["10K", "Half"]);
+  });
+
   test("two passes at once ask once", async () => {
     await finishedRace();
     await Promise.all([run(1), run(1), run(1)]);

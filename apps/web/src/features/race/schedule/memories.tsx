@@ -5,7 +5,7 @@ import { type ReactNode, useState } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { MEANING } from "@/components/meanings";
 import { useToday } from "@/components/use-today";
-import { isRaceDayOrLater } from "./after-race";
+import { daysRace, isRaceDayOrLater } from "./after-race";
 import { confirmDelete } from "./confirm-delete";
 import { isImage } from "./file-rules";
 import { isText, type MemoryKind, MemorySheet } from "./memory-sheet";
@@ -42,7 +42,7 @@ export function Memories({ entry }: { entry: ScheduleEntry }) {
     isText(kind) ? entry[kind] !== null : filesOf(kind).length > 0;
 
   const some = OFFERS.some(({ kind }) => has(kind));
-  const raced = isRaceDayOrLater(entry.edition, today) && entry.runnerStatus !== "skipped";
+  const raced = isRaceDayOrLater(daysRace(entry), today) && entry.runnerStatus !== "skipped";
   if (!some && !raced) return null;
   const missing = raced ? OFFERS.filter(({ kind }) => !has(kind)) : [];
 

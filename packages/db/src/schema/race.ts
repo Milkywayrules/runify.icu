@@ -95,6 +95,8 @@ export const categoryRow = pgTable(
     feeMin: integer("fee_min"),
     feeMax: integer("fee_max"),
     currency: text("currency").notNull().default("IDR"),
+    /** For a race over several days: the one day this distance is run. */
+    raceDate: date("race_date"),
     startTime: text("start_time"),
     cutoffMinutes: integer("cutoff_minutes"),
     description: text("description"),

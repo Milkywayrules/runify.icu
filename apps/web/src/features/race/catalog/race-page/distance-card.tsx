@@ -1,5 +1,6 @@
 import { Card, Text, Title } from "@mantine/core";
-import type { CategoryRow, EditionDetail } from "@runify/validation";
+import { type CategoryRow, type EditionDetail, ownRaceDay } from "@runify/validation";
+import dayjs from "dayjs";
 import { Legs } from "@/components/legs";
 import { RaceLinks } from "@/components/race-links";
 import { formatDistance } from "@/lib/format";
@@ -29,8 +30,10 @@ export function DistanceCard({
   const current = race.eventStatus === "cancelled" ? undefined : currentPhase(phases, today);
   const price = priceNow(race, row, today);
   const sale = saleNote(race, row.id, today);
+  const day = ownRaceDay(race, row);
   const facts = [
     row.legs.length === 0 && row.distanceMeters !== null && formatDistance(row.distanceMeters),
+    day && dayjs(day).format("dddd D MMM"),
     row.startTime && `starts ${row.startTime}`,
     row.cutoffMinutes !== null && `cut-off ${cutoff(row.cutoffMinutes)}`,
   ]

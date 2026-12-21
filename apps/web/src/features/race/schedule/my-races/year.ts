@@ -1,13 +1,18 @@
-import type { ScheduleEntry } from "@runify/validation";
+import { raceDaysOf, type ScheduleEntry } from "@runify/validation";
 import dayjs from "dayjs";
 
 /** Everything here is pure: pass `today` as a calendar date in Asia/Jakarta. */
 
 export const daysBetween = (from: string, to: string) => dayjs(to).diff(dayjs(from), "day");
 
-export const lastDayOf = ({ edition }: ScheduleEntry) => edition.endDate ?? edition.startDate;
-export const yearOf = ({ edition }: ScheduleEntry) =>
-  edition.startDate ? Number(edition.startDate.slice(0, 4)) : null;
+/** The days of this distance: its own race day, or every day of the race. */
+export const daysOf = ({ edition, row }: ScheduleEntry) => raceDaysOf(edition, row);
+export const firstDayOf = (entry: ScheduleEntry) => daysOf(entry)?.start ?? null;
+export const lastDayOf = (entry: ScheduleEntry) => daysOf(entry)?.end ?? null;
+export const yearOf = (entry: ScheduleEntry) => {
+  const first = firstDayOf(entry);
+  return first ? Number(first.slice(0, 4)) : null;
+};
 
 export type Stage = "coming" | "done" | "off";
 /** `off` is a race the runner did not run. A postponed race keeps coming, whatever its old date. */
@@ -21,7 +26,7 @@ export function stageOf(entry: ScheduleEntry, today: string): Stage {
 
 /** Coming, on a date that still holds. */
 export const isOnCalendar = (entry: ScheduleEntry, today: string) =>
-  entry.edition.startDate !== null &&
+  firstDayOf(entry) !== null &&
   entry.edition.eventStatus === "scheduled" &&
   stageOf(entry, today) === "coming";
 
@@ -42,7 +47,7 @@ export function defaultYear(entries: ScheduleEntry[], today: string) {
 }
 
 const byDate = (a: ScheduleEntry, b: ScheduleEntry) =>
-  (a.edition.startDate ?? "9999").localeCompare(b.edition.startDate ?? "9999") ||
+  (firstDayOf(a) ?? "9999").localeCompare(firstDayOf(b) ?? "9999") ||
   (a.edition.expectedMonth ?? "9999").localeCompare(b.edition.expectedMonth ?? "9999") ||
   a.createdAt.localeCompare(b.createdAt);
 
@@ -65,7 +70,7 @@ export function splitYear(entries: ScheduleEntry[], year: number, today: string)
 export function byMonth(entries: ScheduleEntry[]) {
   const months = new Map<string, ScheduleEntry[]>();
   for (const entry of entries) {
-    const month = entry.edition.startDate?.slice(0, 7) ?? "";
+    const month = firstDayOf(entry)?.slice(0, 7) ?? "";
     months.set(month, [...(months.get(month) ?? []), entry]);
   }
   return [...months];

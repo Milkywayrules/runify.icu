@@ -15,6 +15,7 @@ function entry(
     fee?: [number | null, number | null];
     currency?: string;
     name?: string;
+    raceDate?: string;
   } = {},
 ): ScheduleEntry {
   const id = `e${++n}`;
@@ -41,6 +42,7 @@ function entry(
       feeMin: over.fee?.[0] ?? null,
       feeMax: over.fee?.[1] ?? null,
       currency: over.currency ?? "IDR",
+      raceDate: over.raceDate ?? null,
       startTime: null,
       cutoffMinutes: null,
       racePackStartsOn: null,
@@ -96,6 +98,19 @@ describe("next race", () => {
     expect(summary(entries).next?.title).toContain("Half");
     expect(summary([entry({ start: TODAY })]).next?.daysUntil).toBe(0);
     expect(summary([]).next).toBeNull();
+  });
+});
+
+describe("race day per distance", () => {
+  test("a distance with its own day counts to that day, and never clashes with its race", () => {
+    const sunday = entry({ start: "2027-04-03", end: "2027-04-04", raceDate: "2027-04-04" });
+    expect(summary([sunday]).next).toMatchObject({ date: "2027-04-04" });
+    const other = entry({ start: "2027-04-17" });
+    expect(summary([sunday, other]).clashes).toEqual([
+      { entryIds: [sunday.id, other.id], kind: "tight", gapDays: 13 },
+    ]);
+    const moved = entry({ start: "2027-05-01", raceDate: "2027-04-04" });
+    expect(summary([moved]).next).toMatchObject({ date: "2027-05-01" });
   });
 });
 

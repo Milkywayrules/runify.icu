@@ -25,6 +25,7 @@ import {
   deadlinesOf,
   defaultYear,
   feesOf,
+  firstDayOf,
   splitYear,
   stageOf,
   yearOf,
@@ -128,11 +129,11 @@ function Year({ year, today, entries, archived, clashes, onOpen }: YearProps) {
           <YearLine
             year={year}
             races={all.flatMap((entry) =>
-              entry.edition.startDate && !off.includes(entry)
+              firstDayOf(entry) && !off.includes(entry)
                 ? [
                     {
                       id: entry.id,
-                      date: entry.edition.startDate,
+                      date: firstDayOf(entry) as string,
                       title: entry.edition.title,
                       finished: stageOf(entry, today) === "done" && entry.runnerStatus !== "dnf",
                     },

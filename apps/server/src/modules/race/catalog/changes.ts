@@ -116,6 +116,7 @@ const rowSpecs: Spec<RowRecord>[] = [
   { label: "Distance", raw: (r) => r.distanceMeters, show: (r) => distance(r.distanceMeters) },
   { label: "Legs", raw: (r) => r.legs, show: (r) => legs(r.legs) },
   { label: "Fee", raw: (r) => [r.feeMin, r.feeMax, r.currency], show: fee },
+  plain("Race day", (r) => r.raceDate),
   plain("Start time", (r) => r.startTime),
   {
     label: "Cut-off",

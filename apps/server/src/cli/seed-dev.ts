@@ -188,10 +188,11 @@ const SAMPLES: Sample[] = [
       {
         name: "21K",
         distanceMeters: 21_000,
+        raceDate: "2027-08-16",
         feeMin: 600_000,
         benefits: ["Race jersey", "Finisher medal", "Insurance", "Photo"],
       },
-      { name: "10K", distanceMeters: 10_000, feeMin: 400_000 },
+      { name: "10K", distanceMeters: 10_000, raceDate: "2027-08-15", feeMin: 400_000 },
     ],
   },
   {

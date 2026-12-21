@@ -21,6 +21,7 @@ import { notifications } from "@mantine/notifications";
 import { type CategoryRow, DISCIPLINES, type EditionDetail, phaseFees } from "@runify/validation";
 import { IconArrowDown, IconArrowUp, IconTrash } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
+import dayjs from "dayjs";
 import { api, RequestError, unwrap } from "@/lib/api";
 import { formatFee } from "@/lib/format";
 import {
@@ -55,6 +56,16 @@ const DISCIPLINE_OPTIONS = DISCIPLINES.map((value) => ({
   label: value === "swim" ? "Swim" : value === "bike" ? "Bike" : "Run",
 }));
 
+/** Each day of a race over several days, to pick one for a distance. */
+function raceDays({ startDate, endDate }: EditionDetail) {
+  if (!startDate || !endDate || endDate <= startDate) return [];
+  const count = Math.min(dayjs(endDate).diff(dayjs(startDate), "day") + 1, 31);
+  return Array.from({ length: count }, (_, i) => {
+    const day = dayjs(startDate).add(i, "day");
+    return { value: day.format("YYYY-MM-DD"), label: day.format("dddd D MMMM") };
+  });
+}
+
 interface Props {
   edition: EditionDetail;
   /** The category being edited, or null to add one. */
@@ -66,12 +77,13 @@ interface Props {
 export function CategoryModal({ edition, row, apply, onClose }: Props) {
   const narrow = useMediaQuery("(max-width: 48em)");
   const multisport = MULTISPORT.includes(edition.sport);
+  const days = raceDays(edition);
   const baseline = row
     ? categoryToValues(row, edition.sport)
     : { ...emptyCategory(), layout: multisport ? ("legs" as const) : ("single" as const) };
   const form = useForm({
     initialValues: baseline,
-    validate: (values) => validateCategory(values, edition.sport),
+    validate: (values) => validateCategory(values, edition.sport, edition),
   });
 
   const save = useMutation({
@@ -292,6 +304,17 @@ export function CategoryModal({ edition, row, apply, onClose }: Props) {
             />
           </SimpleGrid>
 
+          {days.length > 1 && (
+            <Select
+              label="Race day"
+              description="The race takes more days. Pick the day this distance is run."
+              inputWrapperOrder={["label", "input", "description", "error"]}
+              placeholder="Every day of the race"
+              clearable
+              data={days}
+              {...form.getInputProps("raceDate")}
+            />
+          )}
           <SimpleGrid cols={{ base: 1, xs: 2 }}>
             <TimeInput label="Start time" {...form.getInputProps("startTime")} />
             <Group gap="xs" align="flex-start" wrap="nowrap">

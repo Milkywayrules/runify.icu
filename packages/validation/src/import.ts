@@ -164,12 +164,16 @@ export function importProblems(raw: unknown): {
   );
   rows.forEach((row, i) => {
     for (const [key, message] of Object.entries(
-      categoryRowProblems({
-        feeMin: row.feeMin ?? null,
-        feeMax: row.feeMax ?? null,
-        racePackStartsOn: row.racePackStartsOn,
-        racePackEndsOn: row.racePackEndsOn,
-      }),
+      categoryRowProblems(
+        {
+          feeMin: row.feeMin ?? null,
+          feeMax: row.feeMax ?? null,
+          raceDate: row.raceDate,
+          racePackStartsOn: row.racePackStartsOn,
+          racePackEndsOn: row.racePackEndsOn,
+        },
+        { startDate: race.startDate ?? null, endDate: race.endDate ?? null },
+      ),
     ))
       found[`categories.${i}.${key}`] = message;
   });

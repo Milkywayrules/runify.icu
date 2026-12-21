@@ -60,7 +60,7 @@ async function save(
   // Phase prices decide the fee range, whatever the caller sent.
   const priced = { ...values, ...phaseFees(edition.phases, before.id) };
   const next = { ...before, ...priced };
-  assertNoProblems(categoryRowProblems(next));
+  assertNoProblems(categoryRowProblems(next, edition));
   const derived = next.legs.length > 0 ? { ...priced, distanceMeters: sumOf(next.legs) } : priced;
   const after = { ...before, ...derived };
   if (Object.keys(changesBetween(before, after)).length === 0) return detailOf(tx, edition);
@@ -88,14 +88,19 @@ export async function insertRow(
   editionId: string,
   input: CreateCategoryRow,
   source?: AuditSource,
+  race?: { startDate: string | null; endDate: string | null },
 ): Promise<RowRecord> {
   assertNoProblems(
-    categoryRowProblems({
-      feeMin: input.feeMin ?? null,
-      feeMax: input.feeMax ?? null,
-      racePackStartsOn: input.racePackStartsOn,
-      racePackEndsOn: input.racePackEndsOn,
-    }),
+    categoryRowProblems(
+      {
+        feeMin: input.feeMin ?? null,
+        feeMax: input.feeMax ?? null,
+        raceDate: input.raceDate,
+        racePackStartsOn: input.racePackStartsOn,
+        racePackEndsOn: input.racePackEndsOn,
+      },
+      race,
+    ),
   );
   const legs = input.legs ?? [];
   const [created] = await tx
@@ -121,7 +126,7 @@ export function createRow(
 ) {
   return db.transaction(async (tx) => {
     const edition = await lockEdition(tx, editionId);
-    await insertRow(tx, actorId, editionId, input);
+    await insertRow(tx, actorId, editionId, input, undefined, edition);
     return detailOf(tx, edition);
   });
 }

@@ -1,5 +1,6 @@
 import { Button, Group, Radio, Stack, Text } from "@mantine/core";
-import type { CategoryRow, EditionDetail } from "@runify/validation";
+import { type CategoryRow, type EditionDetail, ownRaceDay } from "@runify/validation";
+import dayjs from "dayjs";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useId, useState } from "react";
@@ -11,13 +12,18 @@ import { say } from "./notify";
 import { useMyEntries, useSaveEntry } from "./use-entries";
 
 interface Props {
-  edition: Pick<EditionDetail, "id" | "eventStatus" | "rows">;
+  edition: Pick<EditionDetail, "id" | "eventStatus" | "rows" | "startDate" | "endDate">;
 }
 
-const facts = (row: CategoryRow) =>
-  [moneyRange([row.feeMin, row.feeMax], row.currency), row.startTime && `Starts ${row.startTime}`]
-    .filter(Boolean)
-    .join(" · ") || "Price and start time not announced yet";
+const facts = (row: CategoryRow, edition: Props["edition"]) => {
+  const day = ownRaceDay(edition, row);
+  const start = [day && dayjs(day).format("ddd D MMM"), row.startTime].filter(Boolean).join(", ");
+  return (
+    [moneyRange([row.feeMin, row.feeMax], row.currency), start && `Starts ${start}`]
+      .filter(Boolean)
+      .join(" · ") || "Price and start time not announced yet"
+  );
+};
 
 /** Saves a race to My races. Asks for the distance only when there is a choice. */
 export function SaveRace({ edition }: Props) {
@@ -100,7 +106,7 @@ export function SaveRace({ edition }: Props) {
                       {row.name}
                     </Text>
                     <Text span display="block" size="sm" c="dimmed">
-                      {facts(row)}
+                      {facts(row, edition)}
                     </Text>
                     {archived(row) && (
                       <Text span display="block" size="sm" c="dimmed">

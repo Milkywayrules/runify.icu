@@ -48,6 +48,7 @@ export const toCategoryRow = (r: RowRecord): CategoryRow => ({
   feeMin: r.feeMin,
   feeMax: r.feeMax,
   currency: r.currency,
+  raceDate: r.raceDate,
   startTime: r.startTime,
   cutoffMinutes: r.cutoffMinutes,
   description: r.description,

@@ -4,7 +4,7 @@ import { type FormEvent, useState } from "react";
 import { StampedBanner } from "@/components/stamp";
 import { useToday } from "@/components/use-today";
 import { formatFinishTime, parseFinishTime } from "@/lib/format";
-import { isRaceDayOrLater, stampOf, typeTime } from "./after-race";
+import { daysRace, isRaceDayOrLater, stampOf, typeTime } from "./after-race";
 import classes from "./my-stuff.module.css";
 import { sayWithUndo } from "./notify";
 import { useUpdateEntry } from "./use-entries";
@@ -26,7 +26,7 @@ export function FinishTime({ entry, showStamp = true }: Props) {
   const stamp = stampOf(entry);
 
   const raced =
-    isRaceDayOrLater(entry.edition, today) &&
+    isRaceDayOrLater(daysRace(entry), today) &&
     entry.runnerStatus !== "dnf" &&
     entry.runnerStatus !== "skipped";
   if (!stamp && !raced) return null;

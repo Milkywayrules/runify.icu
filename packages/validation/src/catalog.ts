@@ -175,6 +175,8 @@ export const CategoryRowFields = z.object({
   feeMin: z.number().int().min(0).max(1_000_000_000).nullable(),
   feeMax: z.number().int().min(0).max(1_000_000_000).nullable(),
   currency: z.string().trim().toUpperCase().length(3),
+  /** For a race over several days: the one day this distance is run. Null: every day of the race. */
+  raceDate: CalendarDate.nullable(),
   startTime: z
     .string()
     .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:mm")
@@ -187,13 +189,23 @@ export const CategoryRowFields = z.object({
   racePackStartsOn: CalendarDate.nullable(),
   racePackEndsOn: CalendarDate.nullable(),
 });
-export function categoryRowProblems(row: {
-  feeMin: number | null;
-  feeMax: number | null;
-  racePackStartsOn?: string | null;
-  racePackEndsOn?: string | null;
-}): Record<string, string> {
+export function categoryRowProblems(
+  row: {
+    feeMin: number | null;
+    feeMax: number | null;
+    raceDate?: string | null;
+    racePackStartsOn?: string | null;
+    racePackEndsOn?: string | null;
+  },
+  /** The race's own days, to check the race day of the distance against. */
+  race?: { startDate: string | null; endDate: string | null },
+): Record<string, string> {
   const problems: Record<string, string> = {};
+  if (row.raceDate && race) {
+    if (!race.startDate) problems.raceDate = "Set the race's date first";
+    else if (row.raceDate < race.startDate || row.raceDate > (race.endDate ?? race.startDate))
+      problems.raceDate = "Must be one of the race's days";
+  }
   if (row.feeMin !== null && row.feeMax !== null && row.feeMax < row.feeMin)
     problems.feeMax = "Must be at least the lowest fee";
   if (row.racePackEndsOn && !row.racePackStartsOn)
@@ -201,6 +213,31 @@ export function categoryRowProblems(row: {
   if (row.racePackStartsOn && row.racePackEndsOn && row.racePackEndsOn < row.racePackStartsOn)
     problems.racePackEndsOn = "Must be on or after the collection start";
   return problems;
+}
+
+/**
+ * The days one distance is run: its own race day, or every day of the race. A race day that no
+ * longer falls within the race, after the race moved, is ignored until an admin fixes it.
+ */
+export function raceDaysOf(
+  edition: { startDate: string | null; endDate: string | null },
+  row: { raceDate?: string | null },
+): { start: string; end: string } | null {
+  const { startDate: start } = edition;
+  if (!start) return null;
+  const end = edition.endDate ?? start;
+  const day = row.raceDate;
+  return day && day >= start && day <= end ? { start: day, end: day } : { start, end };
+}
+
+/** The distance's own race day, only when the race has more days to choose from. */
+export function ownRaceDay(
+  edition: { startDate: string | null; endDate: string | null },
+  row: { raceDate?: string | null },
+): string | null {
+  if (!edition.endDate || edition.endDate === edition.startDate) return null;
+  const days = raceDaysOf(edition, row);
+  return days && days.start === days.end ? days.start : null;
 }
 
 /** Overall registration window and fee range that follow from the phases. */

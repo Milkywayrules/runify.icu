@@ -1,0 +1,1 @@
+ALTER TABLE "category_row" ADD COLUMN "race_date" date;

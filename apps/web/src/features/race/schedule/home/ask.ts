@@ -1,7 +1,7 @@
 import type { ScheduleEntry, SeasonSummary } from "@runify/validation";
 import { papersWait } from "../after-race";
 import { clashText } from "../my-races/words";
-import { daysBetween, isOnCalendar, lastDayOf, stageOf } from "../my-races/year";
+import { daysBetween, firstDayOf, isOnCalendar, lastDayOf, stageOf } from "../my-races/year";
 
 const CLOSING_DAYS = 7;
 /** After this long without a finish time, Home stops asking. */
@@ -67,7 +67,7 @@ export function nextRaces(entries: ScheduleEntry[], today: string) {
   );
   const order = (entry: ScheduleEntry) =>
     isOnCalendar(entry, today)
-      ? `0${entry.edition.startDate}`
+      ? `0${firstDayOf(entry)}`
       : `1${entry.edition.expectedMonth ?? "9999"}`;
   return coming.sort((a, b) => order(a).localeCompare(order(b))).slice(0, 5);
 }
