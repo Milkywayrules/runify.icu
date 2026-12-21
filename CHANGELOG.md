@@ -4,6 +4,10 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [2.0.0-rc.4] - 2026-12-22
+
+Each distance can have its own race day.
+
 ### Runners
 
 - A race over several days can say which day each distance is run. Countdowns, reminders, the calendar and the questions after the race follow that day.
