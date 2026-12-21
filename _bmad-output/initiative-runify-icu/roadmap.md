@@ -9,7 +9,7 @@ updated: 2026-12-21
 
 | Release | What it is for | Rows |
 | --- | --- | --- |
-| **v2.0** | Built, in `v2.0.0-rc.1` | Race catalog, new look, alerts, papers, memories, Google sign-in (see [CHANGELOG](../../CHANGELOG.md)) |
+| **v2.0** | Built, in `v2.0.0-rc.2` | Race catalog, new look, alerts, papers, memories, Google sign-in (see [CHANGELOG](../../CHANGELOG.md)) |
 | **v2.1** proposed | Ready for real people | 1 to 3 |
 | **v2.2** proposed | Race week | 4 to 6 |
 | **v3.0** proposed | Race books | 7 to 10 |
