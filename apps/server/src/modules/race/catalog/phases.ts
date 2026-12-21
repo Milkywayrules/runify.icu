@@ -28,16 +28,20 @@ export function assertPhaseRows(phases: Phase[], rows: Pick<RowRecord, "id">[]) 
 /**
  * Copies the fee range of the phases to the categories. Quiet on purpose: the race change already
  * tells savers about the new prices, and one change must give one notice.
+ * A range that came from `before` goes when the phases no longer price the category. With no phases
+ * left it stays, like the registration dates: both are the admin's to edit again.
  */
 export async function syncFees(
   tx: Executor,
   actorId: string,
   edition: EditionRecord,
   rows: RowRecord[],
-  source?: AuditSource,
+  { before = [], source }: { before?: Phase[]; source?: AuditSource } = {},
 ) {
   for (const row of rows) {
-    const fees = phaseFees(edition.phases, row.id);
+    const unpriced = edition.phases.length > 0 && phaseFees(before, row.id) !== null;
+    const fees =
+      phaseFees(edition.phases, row.id) ?? (unpriced ? { feeMin: null, feeMax: null } : null);
     if (!fees || (fees.feeMin === row.feeMin && fees.feeMax === row.feeMax)) continue;
     await tx
       .update(categoryRow)

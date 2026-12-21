@@ -185,7 +185,7 @@ async function createRace(tx: Executor, actorId: string, race: ImportRace) {
       before: edition,
       after,
     });
-    await syncFees(tx, actorId, after, rows, "import");
+    await syncFees(tx, actorId, after, rows, { source: "import" });
   }
   return { id: edition.id, title: edition.title };
 }

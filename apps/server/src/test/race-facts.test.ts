@@ -77,6 +77,38 @@ describe("registration phases", () => {
     ]);
   });
 
+  test("a price taken out of every phase leaves the category too", async () => {
+    const { admin, runner } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, {}, [TEN, { ...HALF, feeMin: 175_000 }]);
+    const [ten, half] = made.rows as [CategoryRow, CategoryRow];
+    await save(runner.cookie, ten.id);
+    // The half marathon has no price in the phases, so its hand-typed fee is left alone.
+    await patch(admin.cookie, made.id, { phases: phases([ten]) });
+    const before = (await recorded(h)).length;
+
+    const cleared = phases([ten]).map((p) => ({
+      ...p,
+      prices: p.prices.map((price) => ({ ...price, fee: null })),
+    }));
+    const saved = await patch(admin.cookie, made.id, { phases: cleared });
+    const fees = saved.body.rows.map((r) => [r.id, r.feeMin, r.feeMax]);
+    expect(fees).toContainEqual([ten.id, null, null]);
+    expect(fees).toContainEqual([half.id, 175_000, null]);
+    expect((await recorded(h)).slice(before)).toHaveLength(1);
+    expect((await trail(ten.id)).at(-1)?.changes).toEqual({
+      feeMin: { before: 100_000, after: null },
+      feeMax: { before: 150_000, after: null },
+    });
+  });
+
+  test("without phases the fee range is the admin's again, and keeps its last value", async () => {
+    const { admin } = await people(h);
+    const made = await publishedEdition(h, admin.cookie, {}, [TEN]);
+    await patch(admin.cookie, made.id, { phases: phases(made.rows) });
+    const saved = await patch(admin.cookie, made.id, { phases: [] });
+    expect(saved.body.rows.map((r) => [r.feeMin, r.feeMax])).toEqual([[100_000, 150_000]]);
+  });
+
   test("prices of a category that is not listed stay private", async () => {
     const { admin } = await people(h);
     const made = await publishedEdition(h, admin.cookie, {}, [TEN, HALF]);

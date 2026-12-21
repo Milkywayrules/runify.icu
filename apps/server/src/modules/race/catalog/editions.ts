@@ -91,7 +91,7 @@ export function updateEdition(db: Database, actorId: string, id: string, patch: 
     if (!after) throw new Error("edition vanished while locked");
     assertGates(after, rows);
     await recordAudit(tx, { ...audited(actorId, "updated", id), before, after });
-    if (asked.phases) await syncFees(tx, actorId, after, rows);
+    if (asked.phases) await syncFees(tx, actorId, after, rows, { before: before.phases });
     await announceEdition(tx, actorId, before, after);
     return detailOf(tx, after);
   });
