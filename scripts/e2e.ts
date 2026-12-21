@@ -296,6 +296,7 @@ async function journey() {
         await button(runner, RACE).click();
         await button(runner, "Archive").click();
         await button(runner, "Close").click();
+        await runner.getByRole("dialog").waitFor({ state: "hidden" });
         await runner.getByRole("link", { name: "Archived races (1)" }).click();
         await button(runner, "Delete").click();
         await button(runner, "Delete for good").click();
