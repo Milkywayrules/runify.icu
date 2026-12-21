@@ -129,6 +129,17 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.message svg {
+  flex: none;
+  color: var(--muted);
+}
+.message[data-unread] svg {
+  color: var(--course);
+}
+.messageTitle {
+  flex: 1;
+  min-width: 0;
+}
 .message[data-unread] {
   font-weight: 700;
 }

@@ -5,11 +5,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { AskCard } from "@/components/ask-card";
 import { FactTile, FactTiles } from "@/components/fact-tile";
+import { MEANING } from "@/components/meanings";
 import { ErrorState } from "@/components/states";
 import { useMe } from "@/features/account";
-import { useLatestMessages } from "@/features/inbox";
+import { StartHere } from "@/features/guide";
+import { topicIcon, useLatestMessages } from "@/features/inbox";
 import { formatFinishTime, formatMoney } from "@/lib/format";
 import { jakartaToday } from "@/lib/today";
+import { useCalendarFeed } from "../calendar-feed";
 import { EntrySheet } from "../my-races/entry-sheet";
 import { useSeason } from "../my-races/use-season";
 import { dayIn } from "../my-races/words";
@@ -22,7 +25,8 @@ import {
   stageOf,
   yearOf,
 } from "../my-races/year";
-import { mostUrgent, nextRaces } from "./ask";
+import { mostUrgent, nextRaces, raceName } from "./ask";
+import { startGoals } from "./goals";
 import classes from "./home.module.css";
 import { ComingUp, Landing } from "./landing";
 import { NextRaceCard } from "./next-race-card";
@@ -50,7 +54,8 @@ const Loading = () => (
 );
 
 function Runner({ races }: Pick<HomeProps, "races">) {
-  const { active, clashes } = useSeason();
+  const { active, archived, clashes } = useSeason();
+  const feed = useCalendarFeed();
   const [openId, setOpenId] = useState<string | null>(null);
   const today = jakartaToday();
   const entries = active.data;
@@ -84,6 +89,9 @@ function Runner({ races }: Pick<HomeProps, "races">) {
         </div>
       )}
       <div className={classes.below}>
+        {archived.data && feed.data && (
+          <StartHere goals={startGoals([...entries, ...archived.data], feed.data.path !== null)} />
+        )}
         {ask?.kind === "closing" && (
           <AskCard
             title={`Registration closes ${dayIn(ask.days)}`}
@@ -94,12 +102,12 @@ function Runner({ races }: Pick<HomeProps, "races">) {
                 : []),
             ]}
           >
-            {ask.entry.edition.title} is still planned.
+            {raceName(ask.entry, entries)} is still planned.
           </AskCard>
         )}
         {ask?.kind === "finish" && (
           <AskCard
-            title={`How was ${ask.entry.edition.title}?`}
+            title={`How was ${raceName(ask.entry, entries)}?`}
             actions={[{ label: "Add finish time", onClick: openEntry }]}
           >
             Add your time and get your stamp.
@@ -107,7 +115,7 @@ function Runner({ races }: Pick<HomeProps, "races">) {
         )}
         {ask?.kind === "papers" && (
           <AskCard
-            title={`Keep your papers of ${ask.entry.edition.title}?`}
+            title={`Keep your papers of ${raceName(ask.entry, entries)}?`}
             actions={[{ label: "Choose", onClick: openEntry }]}
           >
             The race is over. Without an answer they are deleted.
@@ -149,18 +157,21 @@ function Facts({ entries, today }: { entries: ScheduleEntry[]; today: string }) 
     <div className={classes.facts}>
       <FactTiles>
         <FactTile
+          icon={MEANING.season}
           label={today.startsWith(String(year)) ? "This year" : `In ${year}`}
           value={`${finished.length} done`}
           detail={`${coming.length} to go`}
           href={`/my-races?year=${year}`}
         />
         <FactTile
+          icon={MEANING.finishTime}
           label="Last finish"
           value={last?.finishSeconds ? formatFinishTime(last.finishSeconds) : "None yet"}
           detail={last?.edition.title}
           href={last && `/my-races?race=${last.id}`}
         />
         <FactTile
+          icon={MEANING.registration}
           label="Closing soon"
           value={
             closing
@@ -170,6 +181,7 @@ function Facts({ entries, today }: { entries: ScheduleEntry[]; today: string }) 
           href={closing && `/my-races?race=${closing.entry.id}`}
         />
         <FactTile
+          icon={MEANING.fee}
           label={`Entry fees ${year}`}
           value={fees.map((fee) => formatMoney(fee.total, fee.currency)).join(" and ") || "None"}
           detail={fees.length > 0 && "Lowest listed prices"}
@@ -185,22 +197,26 @@ function Latest() {
   return (
     <section aria-label="Latest from your inbox">
       <ul className={classes.messages}>
-        {messages.map((message) => (
-          <li key={message.id}>
-            <Link
-              href="/inbox"
-              className={classes.message}
-              data-unread={message.readAt === null || undefined}
-            >
-              {message.title}
-              {message.readAt === null && (
-                <Text span c="course" fw={700} flex="none">
-                  New
-                </Text>
-              )}
-            </Link>
-          </li>
-        ))}
+        {messages.map((message) => {
+          const Icon = topicIcon(message.topic);
+          return (
+            <li key={message.id}>
+              <Link
+                href="/inbox"
+                className={classes.message}
+                data-unread={message.readAt === null || undefined}
+              >
+                <Icon size={20} aria-hidden />
+                <span className={classes.messageTitle}>{message.title}</span>
+                {message.readAt === null && (
+                  <Text span c="course" fw={700} flex="none">
+                    New
+                  </Text>
+                )}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

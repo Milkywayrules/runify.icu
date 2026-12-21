@@ -22,6 +22,9 @@ export function Landing({ races }: { races: EditionListItem[] }) {
           <Button component={Link} href="/sign-in" size="md" variant="default">
             Sign in
           </Button>
+          <Anchor component={Link} href="/guide" className={classes.all} px="xs">
+            How it works
+          </Anchor>
         </Group>
       </Stack>
       {races.length > 0 && <ComingUp races={races} />}

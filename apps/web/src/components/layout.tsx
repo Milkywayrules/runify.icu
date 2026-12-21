@@ -13,10 +13,17 @@ import {
   IconArrowLeft,
   IconCalendarEvent,
   IconChevronDown,
+  IconHelpCircle,
   IconHome,
   IconInbox,
+  IconListCheck,
   IconLogin2,
+  IconLogout,
+  IconPencil,
   IconSearch,
+  IconSend,
+  IconSettings,
+  IconShieldCheck,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { NextPage } from "next";
@@ -53,14 +60,21 @@ const MEMBER_LINKS: Item[] = [
 ];
 const VISITOR_LINKS: Item[] = [
   { href: "/races", label: "Races", icon: IconSearch },
+  { href: "/guide", label: "Guide", icon: IconHelpCircle },
   { href: "/sign-in", label: "Sign in", icon: IconLogin2 },
 ];
-const ACCOUNT_LINKS: { href: string; label: string; role: Role }[] = [
-  { href: "/suggest", label: "Suggest a race", role: "runner" },
-  { href: "/admin/races", label: "Manage races", role: "race_admin" },
-  { href: "/admin/suggestions", label: "Review suggestions", role: "race_admin" },
-  { href: "/admin/checks", label: "To check", role: "race_admin" },
-  { href: "/ops", label: "Platform", role: "platform_super_admin" },
+const ACCOUNT_LINKS: Item[] = [
+  { href: "/suggest", label: "Suggest a race", icon: IconSend, role: "runner" },
+  { href: "/admin/races", label: "Manage races", icon: IconPencil, role: "race_admin" },
+  {
+    href: "/admin/suggestions",
+    label: "Review suggestions",
+    icon: IconListCheck,
+    role: "race_admin",
+  },
+  { href: "/admin/checks", label: "To check", icon: IconShieldCheck, role: "race_admin" },
+  { href: "/ops", label: "Platform", icon: IconSettings, role: "platform_super_admin" },
+  { href: "/guide", label: "How runify works", icon: IconHelpCircle },
 ];
 
 export function Layout({
@@ -188,8 +202,13 @@ function AccountMenu({
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{email}</Menu.Label>
-        {ACCOUNT_LINKS.filter((item) => has(item.role)).map((item) => (
-          <Menu.Item key={item.href} component={Link} href={item.href}>
+        {ACCOUNT_LINKS.filter((item) => !item.role || has(item.role)).map((item) => (
+          <Menu.Item
+            key={item.href}
+            component={Link}
+            href={item.href}
+            leftSection={<item.icon size={20} aria-hidden />}
+          >
             {item.label}
           </Menu.Item>
         ))}
@@ -206,7 +225,9 @@ function AccountMenu({
           ]}
         />
         <Menu.Divider />
-        <Menu.Item onClick={signOut}>Sign out</Menu.Item>
+        <Menu.Item onClick={signOut} leftSection={<IconLogout size={20} aria-hidden />}>
+          Sign out
+        </Menu.Item>
       </Menu.Dropdown>
     </Menu>
   );

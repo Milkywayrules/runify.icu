@@ -138,6 +138,10 @@ Multi-race planners lose time to scattered discovery and spreadsheet calendars b
   - **intent:** Runners can tell how fresh the details are and help correct them.
   - **success:** "Still correct" sets the checked time that the race page shows and sends no notice; admins see listed, upcoming races ordered by the oldest check; a signed-in runner reports a mistake with a short text; an admin closes it as fixed or not a mistake, and the runner is told.
 
+- **CAP-28**
+  - **intent:** People can learn what runify does, in their own time, and again whenever they want.
+  - **success:** Home shows a runner a start list ticked off by what they really did, which can be skipped and brought back; a short tour goes through each feature and can be left at any step; a public guide page explains the same features in text and is reachable from the account menu. The tour never opens by itself.
+
 ## Constraints
 
 - **Stack and client contract** are fixed in [`stack.md`](stack.md) and architecture **AD-1**, **AD-7** — Pages Router web, Elysia API, Eden Treaty, Zod-only shared validation, Drizzle + PostgreSQL, better-auth, Bun for API/notification services, Node for Next production.

@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import type { ScheduleEntry } from "@runify/validation";
-import { mostUrgent, nextRaces } from "./ask";
+import { mostUrgent, nextRaces, raceName } from "./ask";
+import { startGoals } from "./goals";
 import { todosOf } from "./todo";
 
 const TODAY = "2026-12-19";
@@ -114,4 +115,22 @@ test("lists what is left, and nothing when all is done", () => {
   expect(texts(entry("2027-02-01", { registrationClosesOn: "2026-12-18" }))).toEqual([
     "- Registration has closed",
   ]);
+});
+
+test("the start list follows what the runner really did", () => {
+  const none = startGoals([], false);
+  expect(none.map((goal) => goal.done)).toEqual([false, false, false, false]);
+  expect(none[1]?.href).toBe("/races");
+  const saved = entry("2027-03-01");
+  expect(startGoals([saved], true).map((goal) => goal.done)).toEqual([true, false, false, true]);
+  const files = [{ id: "1", kind: "paper" }] as ScheduleEntry["files"];
+  const ready = entry("2027-03-01", {}, { runnerStatus: "registered", files });
+  expect(startGoals([saved, ready], true).every((goal) => goal.done)).toBe(true);
+});
+
+test("a race is named with its distance only next to another distance of it", () => {
+  const saturday = entry("2027-03-01", { id: "jrf", title: "JRF" });
+  const sunday = entry("2027-03-01", { id: "jrf", title: "JRF" });
+  expect(raceName(saturday, [saturday, entry("2027-04-01")])).toBe("JRF");
+  expect(raceName(saturday, [saturday, sunday])).toBe("JRF 10K");
 });

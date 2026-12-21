@@ -2,7 +2,10 @@ import { Anchor, Card, Stack, Text, Title } from "@mantine/core";
 import type { ScheduleEntry } from "@runify/validation";
 import dayjs from "dayjs";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import { IconLabel } from "@/components/icon-label";
+import { MEANING } from "@/components/meanings";
 import { formatMoney } from "@/lib/format";
 import { CalendarFeedSheet } from "../calendar-feed";
 import classes from "./my-races.module.css";
@@ -19,7 +22,18 @@ interface Props {
 }
 
 export function SeasonFacts({ year, today, coming, deadlines, fees, archived }: Props) {
+  const router = useRouter();
   const [feed, setFeed] = useState(false);
+  // The start list on Home leads here. The question leaves the address before the sheet opens,
+  // because the sheet adds its own step to the browser history.
+  const asked = Boolean(router.query.calendar);
+  useEffect(() => {
+    if (!asked) return;
+    const { calendar: _, ...query } = router.query;
+    router
+      .replace({ query }, undefined, { shallow: true, scroll: false })
+      .then(() => setFeed(true));
+  }, [asked, router]);
   const next = coming.find((entry) => isOnCalendar(entry, today));
   return (
     <Stack component="section" gap="xs" aria-labelledby="facts">
@@ -67,13 +81,15 @@ export function SeasonFacts({ year, today, coming, deadlines, fees, archived }: 
       )}
       <div className={classes.more}>
         <Anchor component="button" type="button" onClick={() => setFeed(true)}>
-          Calendar link
+          <IconLabel icon={MEANING.date}>Calendar link</IconLabel>
         </Anchor>
         <Anchor component={Link} href="/medals">
-          Medals
+          <IconLabel icon={MEANING.medal}>Medals</IconLabel>
         </Anchor>
         <Anchor component={Link} href="/my-races?archived=1">
-          {archived > 0 ? `Archived races (${archived})` : "Archived races"}
+          <IconLabel icon={MEANING.archive}>
+            {archived > 0 ? `Archived races (${archived})` : "Archived races"}
+          </IconLabel>
         </Anchor>
       </div>
       <CalendarFeedSheet opened={feed} onClose={() => setFeed(false)} />

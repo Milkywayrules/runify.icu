@@ -4,6 +4,17 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Runners
+
+- Running two distances of the same race is fine: runify no longer calls it a clash, names the distance when it asks how it was, and lists the race pack days of each.
+- A new inbox: grouped by day, with an icon for what each message is about.
+- New here? Home has a short start list, and "How runify works" in the menu has a tour and a guide. Skip it, or take it again any time.
+- Icons on the race page, Home and the menu make things easier to find.
+
+### Race admins
+
+- "Next" stays in reach on every step of the race form, and on a phone so does "Add race".
+
 ## [2.0.0-rc.2] - 2026-12-22
 
 Fixes from the review of the first candidate.

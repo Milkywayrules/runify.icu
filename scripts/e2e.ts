@@ -134,6 +134,13 @@ async function journey() {
         await runner.goto(await mailLink(RUNNER.email, since));
         await button(runner, RUNNER.name).waitFor();
         await see(runner, "Which race will be your first?");
+        await see(runner, "0 of 4 done");
+        await button(runner, "Show me around").click();
+        await button(runner, "Next").click();
+        await runner.getByRole("heading", { name: "Hear about changes" }).waitFor();
+        await button(runner, "Back").click();
+        await button(runner, "Skip").click();
+        await runner.getByRole("dialog").waitFor({ state: "hidden" });
       },
     ],
     [

@@ -8,6 +8,9 @@ import { ErrorState } from "@/components/states";
 import { api, unwrap } from "@/lib/api";
 import { feedKey } from "./keys";
 
+export const useCalendarFeed = () =>
+  useQuery({ queryKey: feedKey, queryFn: () => unwrap(api.race.schedule.feed.get()) });
+
 export function CalendarFeedSheet({ opened, onClose }: { opened: boolean; onClose: () => void }) {
   return (
     <Sheet opened={opened} onClose={onClose} title="Calendar link">
@@ -18,10 +21,7 @@ export function CalendarFeedSheet({ opened, onClose }: { opened: boolean; onClos
 
 function CalendarFeedPanel() {
   const queryClient = useQueryClient();
-  const feed = useQuery({
-    queryKey: feedKey,
-    queryFn: () => unwrap(api.race.schedule.feed.get()),
-  });
+  const feed = useCalendarFeed();
   const done = (message: string) => (next: CalendarFeed) => {
     queryClient.setQueryData(feedKey, next);
     notifications.show({ message, color: "course" });

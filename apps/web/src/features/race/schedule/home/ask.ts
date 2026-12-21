@@ -54,6 +54,12 @@ export function mostUrgent(
   return null;
 }
 
+/** The race, with its distance when the runner saved more than one distance of it. */
+export const raceName = ({ edition, row }: ScheduleEntry, entries: ScheduleEntry[]) =>
+  entries.filter((other) => other.edition.id === edition.id).length > 1
+    ? `${edition.title} ${row.name}`
+    : edition.title;
+
 /** Races for the cards on Home: those with a date first, then the rest, without cancelled ones. */
 export function nextRaces(entries: ScheduleEntry[], today: string) {
   const coming = entries.filter(

@@ -33,6 +33,9 @@ Plain, short English. A button says what happens: "Delete 3 files", "Stamp it". 
 - **Calendar:** overlapping dates each get their own row. It keeps its month when the screen turns or changes size.
 - **Banner:** a race without a picture gets one from its name, the same one every time. Only admins see the maker, on the create and edit forms: scene, colours, show the name, "Make another".
 - **Sheet:** for a short task that should not leave the page: filters, save a race, add a finish time, add a memory. Bottom sheet on a phone, side drawer on desktop. It has a visible close button and closes with the browser's back button. Long forms get a page; deleting gets a small dialog.
+- **Next step while editing a race:** a floating "Next" stays at the bottom of the screen on every step. The bar with unsaved changes sits under it, never behind it.
+- **Start list:** on Home until its four steps are done or it is skipped. The guide page can bring it back.
+- **Tour:** a sheet with one feature per step, Back, Next and Skip. It opens only on request, from the start list or the guide page.
 - **Map:** loads when the runner taps it.
 - **Notes:** private, one per saved race.
 
@@ -43,6 +46,7 @@ Plain, short English. A button says what happens: "Delete 3 files", "Stamp it". 
 | Nothing saved | Home invites them to find a race |
 | No exact date | "Around July 2028", no countdown |
 | Cancelled or postponed | The word on the race, date struck through, no countdown |
+| Several distances of one race | Each is its own entry with its own papers, time and medal. No clash. Messages and Home name the distance |
 | Finished, no time yet | A field for the time and "Stamp it" |
 | Finished with a time | The stamp across the banner |
 | Race papers | First in My stuff while the race is ahead and while "Keep your race papers?" is open, last after that. Nothing can be added once the race is over. One message the day after the race asks for the time, the memories and what to do with the papers. Without an answer: reminder on day 7, deleted on day 30 |

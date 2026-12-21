@@ -95,3 +95,10 @@ slug = "epic-trust"
 title = "Runners can trust the details"
 covers = ["CAP-26", "CAP-27"]
 after = [{ epic = 8, needs = "the race facts" }]
+
+[[epic]]
+id = 15
+slug = "epic-guide"
+title = "New runners find their way"
+covers = ["CAP-28"]
+after = [{ epic = 9, needs = "the new look" }]

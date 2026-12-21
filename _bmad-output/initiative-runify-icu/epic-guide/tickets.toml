@@ -1,0 +1,12 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Start list, tour and guide page"
+description = "One list of topics feeds the tour and the guide; Home derives the start list from saved races."
+verify = "Unit test of the start list; the end-to-end journey opens and skips the tour."
+covers = ["CAP-28"]
+after = ["9.1"]
+hitl = false
+risk = "low"
