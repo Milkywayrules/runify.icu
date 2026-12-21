@@ -4,9 +4,17 @@ What changed for people who use or run runify. Format: [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [2.0.0-rc.2] - 2026-12-22
+
+Fixes from the review of the first candidate.
+
 ### Runners
 
 - All your files together can take up to 500 MB.
+
+### Race admins
+
+- A price taken out of every registration phase no longer stays on the race page.
 
 ## [2.0.0-rc.1] - 2026-12-21
 
