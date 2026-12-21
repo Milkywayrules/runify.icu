@@ -43,6 +43,8 @@ export const FILE_LIMITS: Record<FileKind, number> = {
   photo: 10,
 };
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+/** All files of one runner together, so one account cannot fill the storage. */
+export const MAX_RUNNER_BYTES = 500 * 1024 * 1024;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const FILE_TYPES = [...IMAGE_TYPES, "application/pdf"] as const;
 export interface EntryFile {

@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
-import { eventEdition, storageCleanup } from "@runify/db";
+import { entryFile, eventEdition, storageCleanup } from "@runify/db";
 import { auditTrail } from "@runify/db/history";
 import type { Storage } from "@runify/storage";
 import {
@@ -9,6 +9,7 @@ import {
   FILE_LIMITS,
   MAX_FILE_BYTES,
   MAX_GALLERY_PHOTOS,
+  MAX_RUNNER_BYTES,
   type Medal,
   type RacePhoto,
   type ScheduleEntry,
@@ -440,6 +441,27 @@ describe("cleanup", () => {
     expect((await queue()).map((q) => q.storageKey)).toEqual(["files/stuck", "files/later"]);
     expect((await pass()).deleted).toBe(1);
   });
+});
+
+test("a runner's files together have a limit, and replacing one frees its room", async () => {
+  const { runner, entry } = await scene();
+  const medal = await upload(runner.cookie, entry.id, "medal");
+  expect(medal.status).toBe(200);
+  await h.db
+    .update(entryFile)
+    .set({ size: MAX_RUNNER_BYTES })
+    .where(eq(entryFile.id, medal.body.id));
+
+  const refused = await upload(runner.cookie, entry.id, "photo");
+  expect(refused.status).toBe(409);
+  expect(refused.body.error.message).toContain("500 MB");
+  // The refused bytes are cleaned up, not left behind.
+  expect(await queue()).toHaveLength(1);
+  await pass();
+  expect(await queue()).toHaveLength(0);
+
+  expect((await upload(runner.cookie, entry.id, "medal")).status).toBe(200);
+  expect((await upload(runner.cookie, entry.id, "photo")).status).toBe(200);
 });
 
 test("medals: the caller's own, newest race first", async () => {

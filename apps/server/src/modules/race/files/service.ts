@@ -5,9 +5,10 @@ import {
   FILE_TYPES,
   type FileKind,
   IMAGE_TYPES,
+  MAX_RUNNER_BYTES,
   type Medal,
 } from "@runify/validation";
-import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, sql, sum } from "drizzle-orm";
 import { AppError, notFound } from "../../../lib/errors";
 import { assertFromRaceDay, assertNotOver } from "../../../lib/race-day";
 import { checkFile, cleanName } from "./check";
@@ -70,6 +71,7 @@ export async function addFile(deps: FileDeps, userId: string, upload: Upload): P
         replaced.map((f) => f.storageKey),
       );
     }
+    await assertQuota(tx, userId, checked.bytes.length);
     const [saved] = await tx
       .insert(entryFile)
       .values({
@@ -89,6 +91,20 @@ export async function addFile(deps: FileDeps, userId: string, upload: Upload): P
     if (!saved) throw new Error("insert returned no row");
     return toEntryFile(saved);
   });
+}
+
+/** Throws when the runner's files would pass their total. Locks out the runner's other uploads. */
+async function assertQuota(tx: Executor, userId: string, size: number) {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${userId}, 2))`);
+  const [used] = await tx
+    .select({ bytes: sum(entryFile.size) })
+    .from(entryFile)
+    .where(eq(entryFile.userId, userId));
+  if (Number(used?.bytes ?? 0) + size > MAX_RUNNER_BYTES)
+    throw new AppError(
+      "conflict",
+      `Your files are at the limit of ${MAX_RUNNER_BYTES / 1024 / 1024} MB. Delete some to add more`,
+    );
 }
 
 const own = (userId: string, id: string) => and(eq(entryFile.id, id), eq(entryFile.userId, userId));
