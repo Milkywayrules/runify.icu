@@ -1,0 +1,1201 @@
+# Source ledger for the runify.icu premium-UI research (Skeptic pass, verified)
+# Follows templates/source-ledger.yaml. Every excerpt below was machine-checked against the text fetched on accessed_date (whitespace-normalised substring match);
+# rows with 'derived' in notes are structured JSON read by a script. claim_ids starting with R link to items in 'Recommendations for runify'.
+schema_version: "1.0"
+research_slug: runify-premium-ui-motion-and-tours
+generated_at: "2026-12-22T00:00:00Z"
+source_boundary: public-standard
+domain_primary: technical
+domain_secondary: [accessibility, ux]
+sources:
+  - id: S1
+    url: "https://www.nngroup.com/articles/animation-duration/"
+    title: "Executing UX Animations: Duration and Motion Characteristics"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "In most cases, a range of 100–400 ms is appropriate, with 400ms being a very slow animation, to be used only for big movements across large screens. … a popup window may take 300ms to appear, but only 200 or 250ms to disappear … Ease-in and ease-in-out are sometimes used for elements leaving the screen, but that sort of easing curve can feel unresponsive"
+    excerpt_word_count: 64
+    author: "Page Laubheimer, Nielsen Norman Group"
+    published_date: "2020-02-09"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Page also says 100-500 ms in general and ~100 ms for simple feedback; 500 ms 'a real drag'. Research-org advice, not a controlled experiment."
+    claim_ids: ["C1", "C2", "C2b"]
+  - id: S2
+    url: "https://carbondesignsystem.com/elements/motion/overview/"
+    title: "Motion overview, IBM Carbon Design System"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Micro-interactions such as button and toggle 70ms … Expansion, system communication, toast 240ms … Large expansion, important system notifications 400ms … Reserve expressive motion for occasional, important moments … Exit easing cubic-bezier(0.2, 0, 1, 0.9)"
+    excerpt_word_count: 35
+    author: "IBM"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Vendor design system (desktop-heavy enterprise). Exit curve is an accelerate curve."
+    claim_ids: ["C1", "C2b"]
+  - id: S3
+    url: "https://raw.githubusercontent.com/material-components/material-components-android/master/docs/theming/Motion.md"
+    title: "Motion theming, Material Components Android (M3 tokens)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "In general, duration should increase as the area/traversal of an animation increases. … `cubic-bezier: 0.2, 0, 0, 1` … `cubic-bezier: 0.3, 0, 1, 1` … **Duration (incoming)** | `motionDurationShort2` | `getDuration`<br/>`setDuration` | `150ms` … **Duration (outgoing)** | `motionDurationShort1` | `getDuration`<br/>`setDuration` | `75ms`"
+    excerpt_word_count: 42
+    author: "Google"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Used because m3.material.io is JS-rendered and returns nothing to curl. Doc is internally loose: the token table says Short2=100ms, the fade-through table lists Short2 as 150ms. Fade-through is the exit-faster-than-enter evidence."
+    claim_ids: ["C1", "C2"]
+  - id: S4
+    url: "https://animations.dev/learn/animation-theory/the-easing-blueprint"
+    title: "The easing blueprint (Emil Kowalski)"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "A scale of 0.97 on the :active pseudo-class with a 150ms transition should do the job. … ease-in on the left feels much slower"
+    excerpt_word_count: 24
+    author: "Emil Kowalski"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Practitioner demonstration, no measurement. Only source for 0.97 / 150 ms."
+    claim_ids: ["C3", "C2b"]
+  - id: S5
+    url: "https://emilkowal.ski/ui/7-practical-animation-tips"
+    title: "7 Practical Animation Tips"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "UI animations should generally stay under 300ms … A scale of 0.97 on the :active pseudo-class should do the job … Try animating from a higher initial scale instead (0.9+)"
+    excerpt_word_count: 30
+    author: "Emil Kowalski"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Same author as S4: counts as one origin for convergence."
+    claim_ids: ["C1", "C3"]
+  - id: S6
+    url: "https://emilkowal.ski/ui/great-animations"
+    title: "Great Animations"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Your animations should also usually be shorter than 300ms. … A good tip here is to never animate keyboard initiated actions."
+    excerpt_word_count: 21
+    author: "Emil Kowalski"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Same origin as S4/S5."
+    claim_ids: ["C1"]
+  - id: S7
+    url: "https://emilkowal.ski/ui/building-a-drawer-component"
+    title: "Building a Drawer Component (Vaul)"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: ".drawer { transition : transform 0.5 s cubic-bezier ( 0.32 , 0.72 , 0 , 1 ); } … you don't need to drag until a certain point to close the drawer, you can just flick it"
+    excerpt_word_count: 37
+    author: "Emil Kowalski"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "A shipping sheet uses 500 ms, above the project's 400 ms cap."
+    claim_ids: ["C1", "R3"]
+  - id: S8
+    url: "https://nextjs.org/docs/app/guides/view-transitions"
+    title: "Designing view transitions, Next.js docs"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "The exit is fast (150ms). The enter fade is slower (210ms) and delayed until the exit completes … View transitions work in the App Router with no configuration. … does not trigger these animations … ::view-transition { pointer-events: none; } … @media (prefers-reduced-motion: reduce) { ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important;"
+    excerpt_word_count: 52
+    author: "Vercel / Next.js"
+    published_date: "2026-11-16 (page footer, per Hunter)"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "App Router only. Its own CSS uses ease-in on the exit fade and a blur(3px) keyframe. Excerpt 3: the page says 'Browser history navigation' as a link; matching text taken from the page body."
+    claim_ids: ["C2", "C2b", "C5", "C14"]
+  - id: S9
+    url: "https://www.nngroup.com/articles/mobile-app-onboarding/"
+    title: "Mobile-App Onboarding: An Analysis of Components and Techniques"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "we recommend professionals avoid creating app onboarding whenever possible and instead spend your resources making the UI more usable … it’s often more effective to train users by showing them tips in context instead of presenting them with a tutorial"
+    excerpt_word_count: 40
+    author: "Alita Kendrick, Nielsen Norman Group"
+    published_date: "2020-06-21"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Native mobile apps; the underlying study was on deck-of-cards tutorials."
+    claim_ids: ["C11"]
+  - id: S10
+    url: "https://www.nngroup.com/articles/onboarding-tutorials/"
+    title: "Onboarding Tutorials vs. Contextual Help"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Tutorials interrupt users, don’t necessarily improve task performance, and are quickly forgotten."
+    excerpt_word_count: 12
+    author: "Page Laubheimer, Nielsen Norman Group"
+    published_date: "2023-02-12"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Summary line read in the fetched page."
+    claim_ids: ["C11"]
+  - id: S11
+    url: "https://www.nngroup.com/articles/mobile-instructional-overlay/"
+    title: "Instructional Overlays and Coach Marks for Mobile Apps"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "users tend to dismiss them quickly and do not read thoroughly … Bombarding users with frequent hint screens causes them to dismiss hints more quickly"
+    excerpt_word_count: 25
+    author: "Aurora Harley, Nielsen Norman Group"
+    published_date: "2014-02-16"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Old (2014) but the only NN/g page that names coach marks."
+    claim_ids: ["C11"]
+  - id: S12
+    url: "https://www.nngroup.com/articles/skeleton-screens/"
+    title: "Skeleton Screens 101"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "If a page takes less than 1 second to load, skeleton screens or spinners aren’t necessary … Skeleton screens (with the exception of frame-display ones) are better when the full screen is loading … animations of this sort can potentially be distracting , annoying, or even create accessibility problems for some users … this skeleton screen is essentially equivalent to a spinner"
+    excerpt_word_count: 62
+    author: "Samhita Tankala, Nielsen Norman Group"
+    published_date: "2023-06-04"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Guidance is reasoned from heuristics; the page cites no experiment."
+    claim_ids: ["C9", "C16"]
+  - id: S13
+    url: "https://dspace.library.uu.nl/bitstream/handle/1874/431886/3552327.3552329.pdf?sequence=1"
+    title: "Time for a change: Reducing perceived waiting time by making it more active (van Nimwegen & van Rijn, ECCE 2022)"
+    tier: T1
+    fetch_status: snippet-only
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "[11] and [4] suggest that skeleton screens are perceived faster and easier to navigate"
+    excerpt_word_count: 14
+    author: "Christof van Nimwegen, Emiel van Rijn"
+    published_date: "2022-10"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Peer-reviewed, n=410 between-subjects, about waiting activity, not skeleton vs spinner. Used only for the literature summary, which names Mejtoft et al. 2018 (title confirmed via Crossref). Mejtoft's own full text NOT read. PDF text extracted by decompressing streams, spaces were lost, so the excerpt is matched with spaces removed."
+    claim_ids: ["C9"]
+  - id: S14
+    url: "https://www.chameleon.io/blog/product-tour-benchmarks-highlights"
+    title: "What We Learned Analyzing 15 Million Product Tour Interactions"
+    tier: T3
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Progress indicators improve tour completion rate by 12% and decrease the rate at which a tour is dismissed by 20% … Self-serve tours see a 123% higher completion rate"
+    excerpt_word_count: 29
+    author: "Chameleon"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Vendor benchmark. Page undated (older report); average completion given as 61%."
+    claim_ids: ["C10"]
+  - id: S15
+    url: "https://www.chameleon.io/blog/mastering-product-tours"
+    title: "Mastering product tours (Chameleon 2025 Benchmark Report)"
+    tier: T3
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "3-step tours = 72% completion rate … 4-step tours = 74% … 7+ steps? Only 16% make it to the end … Click-triggered product tours have a 67% completion rate … a sad 31% for tours triggered after a set delay"
+    excerpt_word_count: 41
+    author: "Chameleon"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Vendor marketing page citing its 2025 report. Definition of 'completion' and sample not on the page."
+    claim_ids: ["C10"]
+  - id: S16
+    url: "https://www.chameleon.io/benchmark-report-24"
+    title: "Chameleon Benchmark Report 2024"
+    tier: T3
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "64% tour completion rate when launched by choice … 33.5% average completion rate for all product tours … We saw five-step tours fall steeply to a 21.6% completion rate … We analyzed data from Jan 1st, 2023 to Dec 31st, 2023"
+    excerpt_word_count: 41
+    author: "Chameleon"
+    published_date: "2024"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Vendor data, 2023 sample. Not comparable to S15 (5-step 21.6% here vs 3-4 step 72-74% there)."
+    claim_ids: ["C10"]
+  - id: S17
+    url: "https://www.appcues.com/product-adoption-academy/value-first-onboarding"
+    title: "Value-first onboarding (Appcues)"
+    tier: T3
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Contextual walkthroughs, which trigger when a user reaches a relevant moment, almost always beat a forced tour on first login."
+    excerpt_word_count: 20
+    author: "Appcues"
+    published_date: "2026-11-06 (per Practitioner)"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Vendor opinion, no data on page."
+    claim_ids: ["C10", "C11"]
+  - id: S18
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+    title: "Understanding SC 2.3.3 Animation from Interactions (AAA)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Motion animation triggered by interaction can be disabled, unless the animation is essential to the functionality or the information being conveyed."
+    excerpt_word_count: 21
+    author: "W3C"
+    published_date: "WCAG 2.2"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Level AAA: not required for AA conformance."
+    claim_ids: ["C8"]
+  - id: S19
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+    title: "Understanding SC 2.2.2 Pause, Stop, Hide (A)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "starts automatically, (2) lasts more than five seconds, and (3) is presented in parallel with other content"
+    excerpt_word_count: 17
+    author: "W3C"
+    published_date: "WCAG 2.2"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "A short press response is not 'moving content that starts automatically'."
+    claim_ids: ["C8"]
+  - id: S20
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+    title: "Understanding SC 2.5.7 Dragging Movements (AA)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "All functionality that uses a dragging movement for operation can be achieved by a single pointer without dragging"
+    excerpt_word_count: 18
+    author: "W3C"
+    published_date: "WCAG 2.2"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C8", "R3"]
+  - id: S21
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+    title: "Understanding SC 2.2.1 Timing Adjustable (A)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "a web application such as an email client provides notification of new email arriving with a temporary message (such as a 'toast' message) in the lower right-hand side of the interface, and the message disappears after 5 seconds."
+    excerpt_word_count: 38
+    author: "W3C"
+    published_date: "WCAG 2.2"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: ["S22"]
+    notes: "Exception applies when the information is available another way (inbox)."
+    claim_ids: ["C8", "C15"]
+  - id: S22
+    url: "https://adrianroselli.com/2020/01/defining-toast-messages.html"
+    title: "Defining 'Toast' Messages"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "If you follow the pattern where they go away after a few seconds, then you are in violation. … ensuring the messages never go away until a user dismisses them"
+    excerpt_word_count: 30
+    author: "Adrian Roselli"
+    published_date: "2020-01-14 (updated 2026-08-21)"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: ["S21"]
+    notes: "Expert accessibility opinion; stricter than the W3C example in S21."
+    claim_ids: ["C15"]
+  - id: S23
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style"
+    title: "@starting-style, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Baseline 2024 Newly available Since August 2024, this feature works across the latest devices and browser versions."
+    excerpt_word_count: 17
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C6"]
+  - id: S24
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/transition-behavior"
+    title: "transition-behavior, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Limited availability This feature is not Baseline because it does not work in some of the most widely-used browsers."
+    excerpt_word_count: 19
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Cause is Firefox: see S25."
+    claim_ids: ["C6"]
+  - id: S25
+    url: "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/transition-behavior.json"
+    title: "MDN browser-compat-data: transition-behavior"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "transitionable_display: firefox version_added=false; chrome 117; safari 18. allow-discrete: firefox 129, safari 17.4. @starting-style: chrome 117, firefox 129, safari 17.5."
+    excerpt_word_count: 19
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Structured JSON read with a script; excerpt is a derived readout, not page prose. Shows why MDN says 'Limited': animating display with allow-discrete is not in Firefox."
+    claim_ids: ["C6"]
+  - id: S26
+    url: "https://raw.githubusercontent.com/Fyrd/caniuse/main/features-json/view-transitions.json"
+    title: "Can I use data: View Transitions API (single-document)"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Chrome 111, Safari 18.0 (iOS 18.0), Firefox 144; global usage 93.33%"
+    excerpt_word_count: 11
+    author: "caniuse"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Structured JSON read with a script (caniuse data.json 'updated' stamp 1797490937, about Dec 2026). Excerpt is a derived readout."
+    claim_ids: ["C4"]
+  - id: S27
+    url: "https://raw.githubusercontent.com/Fyrd/caniuse/main/features-json/vibration.json"
+    title: "Can I use data: Vibration API"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Safari/iOS: no support in any version listed (to iOS 27.3); Firefox yes 11-128, no from 129; Chrome yes from 30; global usage 79.39%"
+    excerpt_word_count: 23
+    author: "caniuse"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Structured JSON read with a script. Excerpt is a derived readout."
+    claim_ids: ["C7"]
+  - id: S28
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API"
+    title: "Vibration API, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Limited availability This feature is not Baseline because it does not work in some of the most widely-used browsers."
+    excerpt_word_count: 19
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C7"]
+  - id: S29
+    url: "https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available"
+    title: "Same-document view transitions have become Baseline Newly available"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Published: Oct 16, 2025 Celebration: This web feature is now available"
+    excerpt_word_count: 11
+    author: "Bramus, web.dev"
+    published_date: "2025-10-16"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C4"]
+  - id: S30
+    url: "https://developer.chrome.com/docs/web-platform/view-transitions/same-document"
+    title: "Same-document view transitions, Chrome for Developers"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Note: view-transition-name must be unique. If two rendered elements have the same view-transition-name at the same time, the transition will be skipped. … During this time, the page is frozen, so delays here should be kept to a minimum."
+    excerpt_word_count: 39
+    author: "Chrome DevRel"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Also says reduced motion preference 'doesn't mean the user wants no motion'."
+    claim_ids: ["C4", "C5"]
+  - id: S31
+    url: "https://nextjs.org/docs/pages/api-reference/components/link"
+    title: "Link component (Pages Router), Next.js docs"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "**Prefetching is only enabled in production**."
+    excerpt_word_count: 6
+    author: "Vercel / Next.js"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Pages Router page has an empty 'transitionTypes' heading and no view-transition guide (the /docs/pages/guides/view-transitions URL returns 404, checked 2026-12-22)."
+    claim_ids: ["C5", "C16"]
+  - id: S32
+    url: "file:///home/dio--ubuntu/dio/_koding/project/verasic-lab/runify.icu/node_modules/.bun/next@16.5.3+d867ff188b18f9f4/node_modules/next/dist/client/index.js"
+    title: "Next.js 16.5.3 Pages Router client (installed source)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "const startTransition = _react.default.startTransition; startTransition(()=>{ reactRoot.render(reactEl); });"
+    excerpt_word_count: 7
+    author: "Vercel"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Local read of the installed package (version 16.5.3). Shows each Pages Router re-render after hydration runs inside React.startTransition. Whether <ViewTransition> then animates a route change is NOT tested."
+    claim_ids: ["C5"]
+  - id: S33
+    url: "https://react.dev/reference/react/ViewTransition"
+    title: "<ViewTransition>, React docs (v19.3)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "React automatically calls startViewTransition itself behind the scenes so you should never do that yourself. … only updates wrapped in a Transition , <Suspense> , or useDeferredValue activate ViewTransition."
+    excerpt_word_count: 29
+    author: "React team"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "npm dist-tag 'latest' for react is 19.3.1 (read 2026-12-22); project pins ^19.3.1."
+    claim_ids: ["C5"]
+  - id: S34
+    url: "https://github.com/noamr/use-view-transitions"
+    title: "use-view-transitions (README + npm metadata)"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "any asynchronous work would be rendered after the transition is complete"
+    excerpt_word_count: 11
+    author: "noamr"
+    published_date: "npm last modified 2023-08-22 (v1.0.16)"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "README read raw. Package unmaintained since 2023; React 19.3 makes it largely moot."
+    claim_ids: ["C5"]
+  - id: S35
+    url: "file:///home/dio--ubuntu/dio/_koding/project/verasic-lab/runify.icu/node_modules/.bun/@mantine+core@9.9.1+b0f103cfe05e4605/node_modules/@mantine/core/esm/core/MantineProvider/default-theme.mjs"
+    title: "@mantine/core 9.9.1 default theme (installed source)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "respectReducedMotion: false,"
+    excerpt_word_count: 2
+    author: "Mantine"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: ["S36"]
+    notes: "Also read: esm/components/Transition/use-transition.mjs (duration 0 when theme.respectReducedMotion && useReducedMotion), Collapse.mjs, FloatingIndicator.mjs, and styles/global.css ([data-respect-reduced-motion] [data-reduce-motion] { transition: none; animation: none; }, used by Spoiler, Switch, Burger)."
+    claim_ids: ["C13"]
+  - id: S36
+    url: "https://mantine.dev/core/transition/"
+    title: "Transition, Mantine docs"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "const theme = createTheme({ respectReducedMotion: true, // default });"
+    excerpt_word_count: 9
+    author: "Mantine"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: ["S35", "S37"]
+    notes: "CONTESTED. Contradicts S35: the '// default' comment on this page is wrong for v9.9.1 (code default is false). The theme-object docs say 'false by default'."
+    claim_ids: ["C13"]
+  - id: S37
+    url: "https://mantine.dev/theming/theme-object/"
+    title: "Theme object, Mantine docs"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Determines whether user OS settings to reduce motion should be respected; `false` by default"
+    excerpt_word_count: 14
+    author: "Mantine"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: ["S36"]
+    notes: "Agrees with S35."
+    claim_ids: ["C13"]
+  - id: S38
+    url: "file:///home/dio--ubuntu/dio/_koding/project/verasic-lab/runify.icu/node_modules/.bun/@mantine+notifications@9.9.1+8f235e0b0ce5546f/node_modules/@mantine/notifications/esm/NotificationContainer.mjs"
+    title: "@mantine/notifications 9.9.1 (installed source)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "role: notificationProps.role || others.role || \"alert\" … hoveredRef.current || focusedRef.current || pausedRef.current"
+    excerpt_word_count: 12
+    author: "Mantine"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Toasts pause auto-close on hover AND focus; default role is alert unless overridden by the 'role' prop."
+    claim_ids: ["C15"]
+  - id: S39
+    url: "https://github.com/nilbuild/driver.js"
+    title: "driver.js (repo page; repo moved from kamranahmedse/driver.js)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Accessible : keyboard control, focus management and screen reader announcements … MIT licensed : free for personal and commercial use"
+    excerpt_word_count: 20
+    author: "nilbuild / kamranahmedse"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "npm driver.js 1.14.0 MIT, zero dependencies (npm registry, read by script). Own measure on the npm tarball: dist/driver.js.mjs 46,994 B raw, 15,065 B gzip -9; driver.css 7,539 B raw, 1,913 B gzip. Dist scan: aria-live polite region, popover gets tabindex=-1 and focus; no role=dialog, no aria-modal, no focus trap."
+    claim_ids: ["C12", "C12b"]
+  - id: S40
+    url: "https://driverjs.com/docs/configuration"
+    title: "driver.js configuration docs"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Animate between steps. (default: true) … (default: 400) … Scroll smoothly to the highlighted element. (default: false) … Pulse. Off for users who prefer reduced motion. (default: true)"
+    excerpt_word_count: 28
+    author: "driver.js"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Reduced motion is documented only for hint beacons. The tour fade in driver.css (0.4 s, .driver-fade) has no prefers-reduced-motion override (own read of dist/driver.css); only the nudge animation does."
+    claim_ids: ["C12", "C12b"]
+  - id: S41
+    url: "https://github.com/gilbarbara/react-joyride"
+    title: "react-joyride (repo page)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Accessible: Focus trapping, keyboard navigation, and ARIA support … Broad compatibility: React 16.8+ through React 19"
+    excerpt_word_count: 16
+    author: "gilbarbara"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "npm react-joyride 3.2.0 MIT, peer React 16.8-19, 10 runtime deps incl. @floating-ui/react-dom (npm registry). Own measure: dist/index.mjs 85,380 B raw, 20,187 B gzip -9 (deps not included). Dist scan: role=alertdialog, aria-modal, Tab-cycling focus trap present. Last npm publish 2026-07-09."
+    claim_ids: ["C12", "C12b"]
+  - id: S42
+    url: "https://github.com/shipshapecode/shepherd"
+    title: "Shepherd.js (repo page, README) and LICENSE.md"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Shepherd.js is dual-licensed under AGPL-3.0 and a Commercial License. … Commercial license required for commercial products and revenue-generating companies"
+    excerpt_word_count: 19
+    author: "shipshapecode"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "npm shepherd.js 16.0.0, license AGPL-3.0. LICENSE.md raw read says the same."
+    claim_ids: ["C12"]
+  - id: S43
+    url: "https://motion.dev/docs/react-reduce-bundle-size"
+    title: "Motion for React: reduce bundle size"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "bringing its initial load to around 33kb … you can bring this down significantly, to just over 5kb for the initial render … mini (3.3kb) and hybrid (23kb)"
+    excerpt_word_count: 28
+    author: "Motion"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Vendor numbers, not independently measured. Layout/drag features load on demand."
+    claim_ids: ["C17"]
+  - id: S44
+    url: "https://auto-animate.formkit.com/"
+    title: "AutoAnimate (FormKit)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "AutoAnimate respects a user’s prefers-reduced-motion setting and will automatic disable if the user has indicated they want reduced motion."
+    excerpt_word_count: 19
+    author: "FormKit"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Own measure on npm @formkit/auto-animate 0.11.0 (MIT): index.min.js 11,227 B raw, 4,320 B gzip -9."
+    claim_ids: ["C17"]
+  - id: S45
+    url: "https://developer.chrome.com/blog/animated-blur/"
+    title: "Animating a blur"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "As of now, we can't make animating a blur work efficiently. … Always test your web apps on mobile devices. Desktop machines tend to have deceptively powerful GPUs."
+    excerpt_word_count: 28
+    author: "Chrome DevRel"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Undated article (about 2019); still hosted by Chrome. Applies to blur() filter animation."
+    claim_ids: ["C14"]
+  - id: S46
+    url: "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count"
+    title: "Stick to compositor-only properties and manage layer count"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Non-composited animations require more work and can appear janky (not smooth) on low-end phones or when performance-heavy tasks are running on the main thread. … Today there are only two properties for which that is true - transform s and opacity"
+    excerpt_word_count: 41
+    author: "Paul Lewis, web.dev"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Older article; the 'only two properties' rule is a safe floor, not a current browser limit."
+    claim_ids: ["C14"]
+  - id: S47
+    url: "https://web.dev/articles/optimizing-content-efficiency-javascript-startup-optimization"
+    title: "JavaScript Start-up Optimization"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "There is a 2–5x difference in time to parse/compile code between the fastest phones on the market and average phones"
+    excerpt_word_count: 20
+    author: "web.dev"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Pre-2020 data; direction still valid, numbers dated."
+    claim_ids: ["C14", "C17"]
+  - id: S48
+    url: "https://pubmed.ncbi.nlm.nih.gov/19468085/"
+    title: "Disorders of balance and vestibular function in US adults (Agrawal et al., 2009)"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "From 2001 through 2004, 35.4% of US adults aged 40 years and older (69 million Americans) had vestibular dysfunction."
+    excerpt_word_count: 19
+    author: "Agrawal et al., Arch Intern Med"
+    published_date: "2009"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Read via NCBI efetch XML for PMID 19468085. Measures balance-test dysfunction, not UI-motion sensitivity."
+    claim_ids: ["C18"]
+  - id: S49
+    url: "https://www.joshwcomeau.com/react/prefers-reduced-motion/"
+    title: "Accessible Animations in React"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Not all animations include motion. For example, an element fading in and out is safe to use for everyone."
+    excerpt_word_count: 19
+    author: "Josh W. Comeau"
+    published_date: "2020-05-04 (updated 2026-04-29)"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Practitioner opinion; consistent with S50 and S51."
+    claim_ids: ["C13", "C8"]
+  - id: S50
+    url: "https://web.dev/articles/prefers-reduced-motion"
+    title: "prefers-reduced-motion: Sometimes less movement is better"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "parallax scrolling animations can cause vestibular disorders"
+    excerpt_word_count: 7
+    author: "Thomas Steiner, web.dev"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C8"]
+  - id: S51
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+    title: "prefers-reduced-motion, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Baseline Widely available This feature is well established and works across many devices and browser versions. It’s been available across browsers since January 2020."
+    excerpt_word_count: 24
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C8"]
+  - id: S52
+    url: "https://vercel.com/design/guidelines"
+    title: "Web Interface Guidelines, Vercel"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "add a short show-delay (~150–300 ms) & a minimum visible time (~300–500 ms) to avoid flicker on fast responses … Prefer CSS, avoid main-thread JS-driven animations when possible. Preference: CSS > Web Animations API > JavaScript libraries … Interruptible. Animations are cancelable by user input. … Never transition: all . … Set touch-action: manipulation . … Require confirmation or provide Undo with a safe window."
+    excerpt_word_count: 65
+    author: "Vercel"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Company style guide; no data."
+    claim_ids: ["C16", "C17", "C1"]
+  - id: S53
+    url: "https://www.nngroup.com/articles/response-times-3-important-limits/"
+    title: "Response Times: The 3 Important Limits"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "0.1 second is about the limit for having the user feel that the system is reacting instantaneously"
+    excerpt_word_count: 17
+    author: "Jakob Nielsen, Nielsen Norman Group"
+    published_date: "1993 (page updated)"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C16"]
+  - id: S54
+    url: "https://www.nngroup.com/articles/progress-indicators/"
+    title: "Progress Indicators Make a Slow System Less Insufferable"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Use a progress indicator for any action that takes longer than about 1.0 second."
+    excerpt_word_count: 14
+    author: "Katie Sherwin, Nielsen Norman Group"
+    published_date: "2014-10-26"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C16"]
+  - id: S55
+    url: "https://www.nngroup.com/articles/animation-usability/"
+    title: "Animation for Attention and Comprehension"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "the effect must begin within 0.1 seconds of the initial user action … the second viewing is tiresome … elements that slide in or otherwise display a shift in position at any degree of speed will attract attention faster than elements that slowly fade into place"
+    excerpt_word_count: 46
+    author: "Aurora Harley, Nielsen Norman Group"
+    published_date: "2014-09-21"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C1", "C14", "C16"]
+  - id: S56
+    url: "https://www.nngroup.com/articles/bottom-sheet/"
+    title: "Bottom Sheets: Definition and UX Guidelines"
+    tier: T1
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Lack of a clear way to dismiss the bottom sheet … Include a Close Button … supporting the use of Back for dismissing the bottom sheet"
+    excerpt_word_count: 26
+    author: "Nielsen Norman Group"
+    published_date: "2023-06-11"
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["R3"]
+  - id: S57
+    url: "https://web.dev/articles/inp"
+    title: "Interaction to Next Paint (INP), web.dev"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "An INP below or at 200 milliseconds means a page has good responsiveness"
+    excerpt_word_count: 13
+    author: "web.dev"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["R10"]
+  - id: S58
+    url: "https://web.dev/articles/cls"
+    title: "Cumulative Layout Shift (CLS), web.dev"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "sites should strive to have a CLS score of 0.1 or less"
+    excerpt_word_count: 12
+    author: "web.dev"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["R4", "R10"]
+  - id: S59
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior"
+    title: "overscroll-behavior, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "You can use overscroll-behavior to get rid of unwanted scroll chaining and the browser's \"pull to refresh\"-type behavior."
+    excerpt_word_count: 18
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["R3"]
+  - id: S60
+    url: "https://emilkowal.ski/ui/building-a-toast-component"
+    title: "Building a Toast Component (Sonner)"
+    tier: T2
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "By default the toast disappears after 4 seconds unless you hover over it. … CSS transitions, on the other hand, can be interrupted and retargeted"
+    excerpt_word_count: 25
+    author: "Emil Kowalski"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["C15", "C1"]
+  - id: S61
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap"
+    title: "text-wrap, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Baseline Widely available"
+    excerpt_word_count: 3
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "text-wrap shorthand; balance/pretty values not re-verified separately."
+    claim_ids: ["R9"]
+  - id: S62
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric"
+    title: "font-variant-numeric, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "font-variant-numeric: tabular-nums;"
+    excerpt_word_count: 2
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Page lists the value; font must ship the tnum feature (not re-checked for Figtree)."
+    claim_ids: ["R9"]
+  - id: S63
+    url: "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
+    title: "Optimistic Updates, TanStack Query docs"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "Cancel any outgoing refetches // (so they don't overwrite our optimistic update) … Always refetch after error or success:"
+    excerpt_word_count: 19
+    author: "TanStack"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: "Cache-based pattern: cancelQueries, snapshot in onMutate, rollback in onError, invalidate in onSettled."
+    claim_ids: ["R5"]
+  - id: S64
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover"
+    title: "hover media feature, MDN"
+    tier: T0
+    fetch_status: verified
+    verified_at: "2026-12-22T00:00:00Z"
+    excerpt: "many mobile devices emulate hovering when the user performs an inconvenient long tap"
+    excerpt_word_count: 13
+    author: "MDN"
+    published_date: null
+    accessed_date: "2026-12-22"
+    domain_tags: [technical]
+    contradicts: []
+    notes: ""
+    claim_ids: ["R2"]
+claims:
+  - id: C1
+    text: "Most UI motion should sit at 100-300 ms; 400 ms is the ceiling and only for large moves; simple press feedback is about 100-150 ms."
+    source_ids: ["S1", "S2", "S3", "S5", "S6", "S52", "S55"]
+    confidence:
+      headline: 79
+      SQ: 80
+      EC: 85
+      CG: 80
+      CO: 65
+      VR: 85
+    verify_status: verified
+  - id: C2
+    text: "Exits should be shorter than enters (about 150 ms out vs 210-300 ms in)."
+    source_ids: ["S1", "S3", "S8"]
+    confidence:
+      headline: 75
+      SQ: 75
+      EC: 70
+      CG: 85
+      CO: 60
+      VR: 85
+    verify_status: verified
+  - id: C2b
+    text: "Easing for exits is contested: NN/g, Carbon, M3 and the Next.js guide use accelerate (ease-in) curves; NN/g warns they can feel unresponsive; Emil Kowalski prefers ease-out for everything."
+    source_ids: ["S1", "S2", "S3", "S4", "S8"]
+    confidence:
+      headline: 55
+      SQ: 60
+      EC: 40
+      CG: 60
+      CO: 50
+      VR: 80
+    verify_status: contested
+  - id: C3
+    text: "Press feedback of scale(0.97) on :active with a ~150 ms transition is the cheap 'native feel' cue."
+    source_ids: ["S4", "S5"]
+    confidence:
+      headline: 56
+      SQ: 45
+      EC: 30
+      CG: 85
+      CO: 40
+      VR: 85
+    verify_status: verified
+  - id: C4
+    text: "Same-document View Transitions are Baseline since 2025-10-14 (Chrome 111, Safari 18, Firefox 144; 93.33% global)."
+    source_ids: ["S26", "S29", "S30"]
+    confidence:
+      headline: 85
+      SQ: 85
+      EC: 85
+      CG: 90
+      CO: 75
+      VR: 90
+    verify_status: verified
+  - id: C5
+    text: "The Pages Router has no official view-transition guide; installed Next 16.5.3 renders route updates inside React.startTransition, so React's <ViewTransition> may work without a helper library, but that is not tested; browser Back/Forward does not animate in the documented App Router case."
+    source_ids: ["S8", "S30", "S31", "S32", "S33", "S34"]
+    confidence:
+      headline: 53
+      SQ: 70
+      EC: 40
+      CG: 55
+      CO: 40
+      VR: 60
+    verify_status: verified
+  - id: C6
+    text: "@starting-style is Baseline 2024, but animating display with transition-behavior: allow-discrete is not supported in Firefox, so MDN's 'Limited availability' is right."
+    source_ids: ["S23", "S24", "S25"]
+    confidence:
+      headline: 84
+      SQ: 90
+      EC: 80
+      CG: 85
+      CO: 80
+      VR: 85
+    verify_status: verified
+  - id: C7
+    text: "navigator.vibrate does not exist on iOS Safari; Firefox removed it at 129; 79.39% global; MDN marks it non-Baseline."
+    source_ids: ["S27", "S28"]
+    confidence:
+      headline: 84
+      SQ: 85
+      EC: 75
+      CG: 90
+      CO: 85
+      VR: 85
+    verify_status: verified
+  - id: C8
+    text: "WCAG: 2.3.3 (AAA) needs interaction motion to be disableable; 2.2.2 (A) covers auto-starting motion over 5 s in parallel with content; 2.5.7 (AA) needs a non-drag way to do any drag action; prefers-reduced-motion is Baseline Widely available; 'reduce' means remove large movement, fades are safe."
+    source_ids: ["S18", "S19", "S20", "S49", "S50", "S51"]
+    confidence:
+      headline: 83
+      SQ: 95
+      EC: 70
+      CG: 90
+      CO: 70
+      VR: 90
+    verify_status: verified
+  - id: C9
+    text: "Evidence that skeleton screens feel faster is thin: NN/g's advice is reasoned, the one peer-reviewed study we could read about is cited second-hand, and the contrary Viget test could not be re-opened."
+    source_ids: ["S12", "S13"]
+    confidence:
+      headline: 40
+      SQ: 65
+      EC: 35
+      CG: 70
+      CO: 40
+      VR: 55
+    verify_status: verified
+  - id: C10
+    text: "Vendor benchmarks agree that short (3-4 steps), user-started tours finish far more often than long or timed ones (3-4 steps 72-74% vs 7+ steps 16%; click-triggered 67% vs delay-triggered 31%; chosen 64% vs 33.5% average), but the numbers are not comparable across reports."
+    source_ids: ["S14", "S15", "S16", "S17"]
+    confidence:
+      headline: 50
+      SQ: 35
+      EC: 30
+      CG: 85
+      CO: 40
+      VR: 75
+    verify_status: verified
+  - id: C11
+    text: "NN/g: instructional tutorials/coach marks interrupt, are dismissed quickly, and do not necessarily improve task performance; in-context tips work better."
+    source_ids: ["S9", "S10", "S11", "S17"]
+    confidence:
+      headline: 70
+      SQ: 80
+      EC: 55
+      CG: 75
+      CO: 55
+      VR: 85
+    verify_status: verified
+  - id: C12
+    text: "Libraries: driver.js is MIT, zero dependencies, ~15.1 kB gzip + 1.9 kB CSS; react-joyride is MIT, ~20.2 kB gzip + 10 runtime deps, React 16.8-19; Shepherd.js is AGPL-3.0 or a paid commercial licence, required for commercial products."
+    source_ids: ["S39", "S41", "S42"]
+    confidence:
+      headline: 81
+      SQ: 85
+      EC: 70
+      CG: 90
+      CO: 70
+      VR: 90
+    verify_status: verified
+  - id: C12b
+    text: "Accessibility of the tour libraries: vendors claim keyboard, focus and ARIA support; our dist scan found a focus trap + role=alertdialog in react-joyride and a live region + focus-on-popover but no dialog role or trap in driver.js; nothing was tested with a screen reader; driver.js tour fade is not disabled by prefers-reduced-motion."
+    source_ids: ["S39", "S40", "S41"]
+    confidence:
+      headline: 42
+      SQ: 40
+      EC: 30
+      CG: 60
+      CO: 30
+      VR: 50
+    verify_status: verified
+  - id: C13
+    text: "Mantine 9.9.1 defaults respectReducedMotion to false (the '// default' comment in the Transition docs is wrong); when true, JS Transition/Collapse/FloatingIndicator durations become 0 under the OS setting and a CSS rule removes Spoiler/Switch/Burger/Indicator animation. It removes, it does not swap to a fade."
+    source_ids: ["S35", "S36", "S37", "S49"]
+    confidence:
+      headline: 92
+      SQ: 95
+      EC: 85
+      CG: 95
+      CO: 90
+      VR: 95
+    verify_status: verified
+  - id: C14
+    text: "Counter-evidence: blur animation is not efficient (Chrome), non-composited animation janks on low-end phones, JS costs 2-5x more on average phones than on flagships; the Next.js guide's own blur(3px) example would hit the first problem."
+    source_ids: ["S8", "S45", "S46", "S47", "S55"]
+    confidence:
+      headline: 64
+      SQ: 80
+      EC: 55
+      CG: 70
+      CO: 50
+      VR: 65
+    verify_status: verified
+  - id: C15
+    text: "Toasts: Mantine notifications pause on hover and focus and default to role=alert; W3C allows a timed toast when the information is available elsewhere (S21) while Roselli says timed toasts violate 2.2.1 (S22)."
+    source_ids: ["S21", "S22", "S38", "S60"]
+    confidence:
+      headline: 55
+      SQ: 75
+      EC: 50
+      CG: 70
+      CO: 55
+      VR: 80
+    verify_status: contested
+  - id: C16
+    text: "Loading feedback: nothing under ~1 s; show-delay 150-300 ms and minimum visible time 300-500 ms (Vercel); full-screen waits get a layout-matching skeleton, a single module gets a spinner; use a progress indicator over ~1 s; start cause-and-effect animation within 0.1 s."
+    source_ids: ["S12", "S31", "S52", "S53", "S54", "S55"]
+    confidence:
+      headline: 75
+      SQ: 75
+      EC: 70
+      CG: 85
+      CO: 60
+      VR: 85
+    verify_status: verified
+  - id: C17
+    text: "Motion library cost: motion ~33 kB, m + LazyMotion ~5 kB (+24 kB features, vendor figures); AutoAnimate ~4.3 kB gzip (own measure); Vercel prefers CSS > WAAPI > JS libraries."
+    source_ids: ["S43", "S44", "S47", "S52"]
+    confidence:
+      headline: 74
+      SQ: 80
+      EC: 60
+      CG: 85
+      CO: 60
+      VR: 85
+    verify_status: verified
+  - id: C18
+    text: "35.4% of US adults 40+ had vestibular dysfunction in NHANES 2001-2004 (a balance measure, not a measure of UI-motion sensitivity)."
+    source_ids: ["S48"]
+    confidence:
+      headline: 72
+      SQ: 95
+      EC: 60
+      CG: 60
+      CO: 55
+      VR: 85
+    verify_status: verified
+unverified:
+  - "Viget 2017 skeleton-screen test (viget.com 429, Medium copy 403): only a search-engine summary seen; not cited as a source."
+  - "Mejtoft et al. 2018 full text (ACM): not read; only its title/metadata (Crossref) and a second-hand summary in S13."
+  - "Apple HIG pages (Motion, Sheets, Accessibility) and Fluent 2: Hunter read JSON/HTML via a summariser; not re-opened here, not cited."
+  - "Material 3 site pages (m3.material.io): JS-rendered, empty to curl; M3 numbers rest on the Android repo doc (S3)."
+  - "Whether React <ViewTransition> animates a Pages Router route change in Next 16.5.3 with React 19.3.1: no source, needs a runtime spike."
+  - "iOS haptic trick via <input type=checkbox switch>: no source opened."
+  - "Intercom/UserGuiding tour medians and Duolingo/Nike onboarding teardowns: search snippets only."
+  - "Screen-reader behaviour of driver.js and react-joyride: untested; only dist-code scans."
+  - "Pull-to-refresh patterns: no primary source found."

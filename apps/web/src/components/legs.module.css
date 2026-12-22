@@ -13,11 +13,9 @@
   white-space: nowrap;
 }
 .leg svg {
-  color: var(--line);
+  color: var(--course);
   flex: none;
 }
 .distance {
-  font-family: var(--display);
-  font-weight: 750;
-  font-size: 1.125rem;
+  font-weight: 700;
 }

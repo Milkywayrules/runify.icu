@@ -3,7 +3,8 @@ import { eventOutbox, raceReminder } from "@runify/db";
 import type { CategoryRow, EditionDetail } from "@runify/validation";
 import { eq } from "drizzle-orm";
 import { addDays, todayInJakarta } from "../lib/dates";
-import { sendDueReminders, stageFor, startReminders } from "../modules/race/schedule/reminders";
+import { startRacePasses } from "../modules/race/passes";
+import { sendDueReminders, stageFor } from "../modules/race/schedule/reminders";
 import { adminPath, people, publishedEdition, recorded } from "./fixtures";
 import { createHarness } from "./harness";
 
@@ -121,6 +122,33 @@ describe("sending once", () => {
       });
     expect(await send()).toBe(1);
     expect(await reminders()).toHaveLength(1);
+  });
+
+  test("saved categories with their own collection days are named in one reminder", async () => {
+    const who = await people(h);
+    const made = await publishedEdition(h, who.admin.cookie, { startDate: inDays(3) }, [
+      { name: "5K", distanceMeters: 5_000, racePackStartsOn: inDays(1), racePackEndsOn: inDays(1) },
+      {
+        name: "10K",
+        distanceMeters: 10_000,
+        racePackStartsOn: inDays(2),
+        racePackEndsOn: inDays(2),
+      },
+    ]);
+    for (const row of made.rows)
+      await h.call("POST", "/api/race/schedule", {
+        cookie: who.runner.cookie,
+        body: { categoryRowId: row.id },
+      });
+    expect(await send()).toBe(1);
+    const sent = await reminders();
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.payload).toMatchObject({
+      packDays: [
+        { rowName: "5K", startsOn: inDays(1), endsOn: inDays(1) },
+        { rowName: "10K", startsOn: inDays(2), endsOn: inDays(2) },
+      ],
+    });
   });
 
   test("one event per race and stage lists every runner", async () => {
@@ -249,9 +277,9 @@ describe("content", () => {
 });
 
 describe("runner", () => {
-  test("starts, runs a pass on the real clock, and stops cleanly", async () => {
+  test("starts, runs every pass on the real clock, and stops cleanly", async () => {
     await savedRace(7);
-    const stop = startReminders(h, { intervalMs: 60_000 });
+    const stop = startRacePasses(h);
     await stop();
     expect(await reminders()).toEqual([]);
   });

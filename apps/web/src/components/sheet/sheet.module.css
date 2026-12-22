@@ -1,0 +1,38 @@
+/* Mantine puts the class on the frame around the content too; only the content has a side. */
+.content[data-side] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.content[data-side="bottom"] {
+  flex: 0 1 100%;
+  height: auto;
+  max-height: 90dvh;
+  border-radius: var(--mantine-radius-lg) var(--mantine-radius-lg) 0 0;
+}
+.header {
+  flex: none;
+  padding-block: 8px;
+}
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.content[data-side="right"] .body {
+  flex: 1 1 auto;
+}
+.content[data-side="bottom"] > :last-child {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.footer {
+  flex: none;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line);
+}

@@ -8,10 +8,15 @@ import type { Deps } from "../../../lib/deps";
 import { readSettings } from "../../../lib/settings";
 import { grantRoles } from "../rbac";
 
+/** Google is asked once who somebody is. Its keys are of no use afterwards, so none are stored. */
+const NO_TOKENS = { accessToken: null, refreshToken: null, idToken: null };
+
 export function createAuth({ env, db, mailer, logger }: Deps) {
   /** Mail trouble is logged, never shown: an error here would reveal which addresses exist. */
   const send = (mail: Parameters<typeof mailer.send>[0]) =>
     mailer.send(mail).catch((error) => logger.error({ err: error }, "auth email failed"));
+
+  const { GOOGLE_CLIENT_ID: clientId, GOOGLE_CLIENT_SECRET: clientSecret } = env;
 
   return betterAuth({
     appName: "runify.icu",
@@ -59,6 +64,12 @@ export function createAuth({ env, db, mailer, logger }: Deps) {
         });
       },
     },
+    // Joins an existing account only when Google and runify both confirmed the address (the
+    // library's default), so nobody can wait in an account for its real owner.
+    socialProviders:
+      clientId && clientSecret
+        ? { google: { clientId, clientSecret, prompt: "select_account" } }
+        : undefined,
     plugins: [
       magicLink({
         expiresIn: 600,
@@ -75,11 +86,18 @@ export function createAuth({ env, db, mailer, logger }: Deps) {
       }),
     ],
     databaseHooks: {
+      account: {
+        create: { before: async (data) => ({ data: { ...data, ...NO_TOKENS } }) },
+        update: { before: async (data) => ({ data: { ...data, ...NO_TOKENS } }) },
+      },
       user: {
         create: {
           before: async (data) => {
             if (!(await readSettings(db)).signupsEnabled)
-              throw new APIError("FORBIDDEN", { message: "New sign-ups are paused" });
+              throw new APIError("FORBIDDEN", {
+                message: "New sign-ups are paused",
+                code: "SIGNUPS_PAUSED",
+              });
             // Magic-link sign-up sends no name; the hub needs something to show.
             return {
               data: { ...data, name: data.name?.trim() || data.email.split("@")[0] || "Runner" },

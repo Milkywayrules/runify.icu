@@ -22,10 +22,12 @@ Role keys (stored and checked in code): **`runner`**, **`race_admin`**, **`platf
 
 | Resource | Read | Create | Update | Delete / archive |
 | --- | --- | --- | --- | --- |
-| Own schedule entries | Own | Own (published, not cancelled row) | Own (`runner_status`, `priority`, `notes`, `hub_visibility`) | Own, archived only |
+| Own schedule entries | Own | Own (published, not cancelled row) | Own (`runner_status`, `priority`, `notes`, `hub_visibility`, `finish_seconds`) | Own, archived only |
 | Own calendar feed URL | Own | **Yes** | Regenerate | Revoke |
 | Own suggestions | Own | **Yes** | **No** after submit (admin workflow) | **No** in v1 unless spec later adds withdraw |
 | Catalog (published) | **Yes** | **No** | **No** | **No** |
+| Own files and memories of own entries | Own | Own | Keep or replace | Own |
+| Mistake reports | — | **Yes** | **No** | **No** |
 | Inbox (notification app) | Own | — | Read state own | — |
 
 ## Race admin (`race_admin`)
@@ -33,8 +35,12 @@ Role keys (stored and checked in code): **`runner`**, **`race_admin`**, **`platf
 | Resource | Read | Create | Update | Delete |
 | --- | --- | --- | --- | --- |
 | Catalog editions & category rows | All (incl. draft) | **Yes** | **Yes** (`publish_status`, fields) | Per soft-delete rules |
+| Race photos, notices, "still correct" | All | **Yes** | — | **Yes** |
+| Mistake reports | All | **No** (runners create) | Close | **No** |
+| Catalog import | — | **Yes**, as drafts | — | — |
+| Audit trail | **No** screen yet | Written by the server | **Never** | **Never** |
 | Suggestions queue | All | **No** (runners create) | **Yes** (review, `workflow_status`, publish) | Per policy |
-| Runner schedules | **Deny** | **Deny** | **Deny** | **Deny** |
+| Runner schedules, files, memories | **Deny** | **Deny** | **Deny** | **Deny** |
 | Ops / platform user admin | **Deny** | **Deny** | **Deny** | **Deny** |
 
 Race admin work **MUST** live under server/web **`race/*`** namespaces (**AD-9**).

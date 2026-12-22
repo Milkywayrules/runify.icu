@@ -1,20 +1,34 @@
-import { categoryRow, type Database } from "@runify/db";
+import { categoryRow, type Database, type Executor, eventEdition } from "@runify/db";
 import {
   type CreateCategoryRow,
   categoryRowProblems,
   type Leg,
+  phaseFees,
   type UpdateCategoryRow,
 } from "@runify/validation";
 import { and, eq, isNull } from "drizzle-orm";
 import { AppError, assertNoProblems, notFound } from "../../../lib/errors";
 import { present } from "../../../lib/patch";
+import { type AuditSource, changesBetween, recordAudit } from "../../history";
 import { hasEntries } from "../schedule/public";
-import { rowChanges } from "./changes";
 import { announceRow } from "./events";
 import { assertGates, assertRowGate } from "./gate";
 import { lockEdition, type Tx } from "./lock";
 import { detailOf, liveRows } from "./queries";
 import type { EditionRecord, RowRecord } from "./shape";
+
+const audited = (
+  actorId: string,
+  action: "created" | "updated" | "published" | "unpublished" | "deleted",
+  row: Pick<RowRecord, "id" | "editionId">,
+) =>
+  ({
+    actorId,
+    action,
+    entityType: "category_row",
+    entityId: row.id,
+    parentId: row.editionId,
+  }) as const;
 
 const sumOf = (legs: Leg[]) => legs.reduce((total, leg) => total + leg.distanceMeters, 0);
 
@@ -43,11 +57,13 @@ async function save(
   before: RowRecord,
   values: Partial<RowRecord>,
 ) {
-  const next = { ...before, ...values };
-  assertNoProblems(categoryRowProblems(next));
-  const derived = next.legs.length > 0 ? { ...values, distanceMeters: sumOf(next.legs) } : values;
+  // Phase prices decide the fee range, whatever the caller sent.
+  const priced = { ...values, ...phaseFees(edition.phases, before.id) };
+  const next = { ...before, ...priced };
+  assertNoProblems(categoryRowProblems(next, edition));
+  const derived = next.legs.length > 0 ? { ...priced, distanceMeters: sumOf(next.legs) } : priced;
   const after = { ...before, ...derived };
-  if (rowChanges(before, after).length === 0) return detailOf(tx, edition);
+  if (Object.keys(changesBetween(before, after)).length === 0) return detailOf(tx, edition);
 
   const [saved] = await tx
     .update(categoryRow)
@@ -58,8 +74,48 @@ async function save(
   if (saved.publishStatus === "published" && before.publishStatus !== "published")
     assertRowGate(saved, edition);
   assertGates(edition, await liveRows(tx, edition.id));
+  const listed = saved.publishStatus;
+  const action = listed === before.publishStatus || listed === "draft" ? "updated" : listed;
+  await recordAudit(tx, { ...audited(actorId, action, saved), before, after: saved });
   await announceRow(tx, actorId, edition, before, saved);
   return detailOf(tx, edition);
+}
+
+/** Inserts a draft category inside the caller's transaction. */
+export async function insertRow(
+  tx: Executor,
+  actorId: string,
+  editionId: string,
+  input: CreateCategoryRow,
+  source?: AuditSource,
+  race?: { startDate: string | null; endDate: string | null },
+): Promise<RowRecord> {
+  assertNoProblems(
+    categoryRowProblems(
+      {
+        feeMin: input.feeMin ?? null,
+        feeMax: input.feeMax ?? null,
+        raceDate: input.raceDate,
+        racePackStartsOn: input.racePackStartsOn,
+        racePackEndsOn: input.racePackEndsOn,
+      },
+      race,
+    ),
+  );
+  const legs = input.legs ?? [];
+  const [created] = await tx
+    .insert(categoryRow)
+    .values({
+      ...input,
+      editionId,
+      distanceMeters: legs.length > 0 ? sumOf(legs) : input.distanceMeters,
+      createdBy: actorId,
+      updatedBy: actorId,
+    })
+    .returning();
+  if (!created) throw new Error("category was not created");
+  await recordAudit(tx, { ...audited(actorId, "created", created), source, after: created });
+  return created;
 }
 
 export function createRow(
@@ -70,17 +126,7 @@ export function createRow(
 ) {
   return db.transaction(async (tx) => {
     const edition = await lockEdition(tx, editionId);
-    assertNoProblems(
-      categoryRowProblems({ feeMin: input.feeMin ?? null, feeMax: input.feeMax ?? null }),
-    );
-    const legs = input.legs ?? [];
-    await tx.insert(categoryRow).values({
-      ...input,
-      editionId,
-      distanceMeters: legs.length > 0 ? sumOf(legs) : input.distanceMeters,
-      createdBy: actorId,
-      updatedBy: actorId,
-    });
+    await insertRow(tx, actorId, editionId, input, undefined, edition);
     return detailOf(tx, edition);
   });
 }
@@ -123,7 +169,32 @@ export function deleteRow(db: Database, actorId: string, id: string) {
       .update(categoryRow)
       .set({ deletedAt: new Date(), deletedBy: actorId, updatedBy: actorId })
       .where(eq(categoryRow.id, id));
+    await recordAudit(tx, { ...audited(actorId, "deleted", row), before: row });
     assertGates(edition, await liveRows(tx, edition.id));
-    return detailOf(tx, edition);
+    return detailOf(tx, await dropPrices(tx, actorId, edition, id));
   });
+}
+
+/** Takes a deleted category out of the phase prices. */
+async function dropPrices(tx: Tx, actorId: string, edition: EditionRecord, rowId: string) {
+  if (!edition.phases.some((p) => p.prices.some((x) => x.categoryRowId === rowId))) return edition;
+  const phases = edition.phases.map((p) => ({
+    ...p,
+    prices: p.prices.filter((x) => x.categoryRowId !== rowId),
+  }));
+  const [after] = await tx
+    .update(eventEdition)
+    .set({ phases, updatedBy: actorId })
+    .where(eq(eventEdition.id, edition.id))
+    .returning();
+  if (!after) throw new Error("edition vanished while locked");
+  await recordAudit(tx, {
+    actorId,
+    action: "updated",
+    entityType: "event_edition",
+    entityId: edition.id,
+    before: edition,
+    after,
+  });
+  return after;
 }

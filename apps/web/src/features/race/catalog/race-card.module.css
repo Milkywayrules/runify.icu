@@ -1,0 +1,107 @@
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+.cards[data-view="list"] {
+  gap: 0;
+}
+.cards[data-view="grid"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+.card {
+  position: relative;
+  min-width: 0;
+}
+.card[data-view="photo"] {
+  --name-size: 1.1875rem;
+}
+.card[data-view="list"] {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.card[data-view="list"] .text {
+  margin-top: 0;
+}
+.name {
+  font-size: var(--name-size, 1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+}
+/* The whole card is the target; the title stays the link's name. */
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mantine-radius-lg);
+}
+.name:focus-visible {
+  outline: 0;
+}
+.name:focus-visible::after {
+  outline: 3px solid var(--course);
+  outline-offset: 2px;
+}
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fee {
+  font-weight: 600;
+  color: var(--ink);
+}
+.soon {
+  font-weight: 600;
+  color: light-dark(var(--mantine-color-flare-8), var(--mantine-color-flare-4));
+}
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--course);
+}
+@media (hover: hover) {
+  .card:hover .name {
+    color: var(--course);
+  }
+}
+@media (min-width: 48em) {
+  .cards[data-view="photo"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .cards[data-view="grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .cards[data-view="list"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+@media (min-width: 62em) {
+  .cards[data-view="grid"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

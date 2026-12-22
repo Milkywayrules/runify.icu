@@ -13,6 +13,10 @@ export const Me = z.object({
 });
 export type Me = z.infer<typeof Me>;
 
+/** Ways to sign in next to email, depending on how the server is set up. */
+export const SignInOptions = z.object({ google: z.boolean() });
+export type SignInOptions = z.infer<typeof SignInOptions>;
+
 export const UserListQuery = PageQuery.extend({
   q: z.string().trim().max(120).optional(),
   role: Role.optional(),

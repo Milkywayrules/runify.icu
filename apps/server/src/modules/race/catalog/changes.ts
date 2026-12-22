@@ -1,5 +1,5 @@
 import { EVENT_STATUS_FIELD, type FieldChange } from "@runify/events";
-import type { Leg, RaceLink } from "@runify/validation";
+import type { Leg, Phase, RaceLink } from "@runify/validation";
 import type { EditionRecord, RowRecord } from "./shape";
 
 interface Spec<R> {
@@ -50,11 +50,33 @@ export function fee(row: Pick<RowRecord, "feeMin" | "feeMax" | "currency">): str
   return `${currency} ${money(feeMin)} – ${money(feeMax)}`;
 }
 
+const month = (value: string | null) =>
+  value &&
+  new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${value}-01T00:00:00Z`),
+  );
+const phaseDates = (p: Phase) => `${p.name} ${p.opensOn}${p.closesOn ? ` to ${p.closesOn}` : ""}`;
+const phaseText = (phases: Phase[], prices: boolean) =>
+  phases.length === 0
+    ? null
+    : phases
+        .map((p) => {
+          const fees = p.prices.flatMap((x) => (x.fee === null ? [] : [money(x.fee)]));
+          return prices && fees.length > 0 ? `${p.name} ${fees.join(", ")}` : phaseDates(p);
+        })
+        .join("; ");
+
+/** Savers hear about these fields. Banner, map and source link are ours and stay quiet. */
 const editionSpecs: Spec<EditionRecord>[] = [
   plain("Title", (r) => r.title),
   named("Sport", (r) => r.sport),
   plain("Start date", (r) => r.startDate),
   plain("End date", (r) => r.endDate),
+  {
+    label: "Expected month",
+    raw: (r) => r.expectedMonth,
+    show: (r) => month(r.expectedMonth),
+  },
   plain("Time zone", (r) => r.timezone),
   plain("Venue", (r) => r.venue),
   plain("City", (r) => r.city),
@@ -62,6 +84,12 @@ const editionSpecs: Spec<EditionRecord>[] = [
   plain("Country", (r) => r.country),
   plain("Organizer", (r) => r.organizerName),
   { label: "Description", raw: (r) => r.description, show: () => null, summary: "updated" },
+  {
+    label: "Registration phases",
+    raw: (r) => r.phases,
+    show: (r) => phaseText(r.phases, false),
+    detail: (r) => phaseText(r.phases, true),
+  },
   plain("Registration opens", (r) => r.registrationOpensOn),
   plain("Registration closes", (r) => r.registrationClosesOn),
   plain("Race pack collection from", (r) => r.racePackStartsOn),
@@ -88,6 +116,7 @@ const rowSpecs: Spec<RowRecord>[] = [
   { label: "Distance", raw: (r) => r.distanceMeters, show: (r) => distance(r.distanceMeters) },
   { label: "Legs", raw: (r) => r.legs, show: (r) => legs(r.legs) },
   { label: "Fee", raw: (r) => [r.feeMin, r.feeMax, r.currency], show: fee },
+  plain("Race day", (r) => r.raceDate),
   plain("Start time", (r) => r.startTime),
   {
     label: "Cut-off",
@@ -95,6 +124,8 @@ const rowSpecs: Spec<RowRecord>[] = [
     show: (r) => (r.cutoffMinutes === null ? null : `${r.cutoffMinutes} min`),
   },
   { label: "Description", raw: (r) => r.description, show: () => null, summary: "updated" },
+  plain("Race pack collection from", (r) => r.racePackStartsOn),
+  plain("Race pack collection until", (r) => r.racePackEndsOn),
   {
     label: "Benefits",
     raw: (r) => r.benefits,

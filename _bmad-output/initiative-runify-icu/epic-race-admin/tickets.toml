@@ -1,0 +1,34 @@
+# Agreed children in build order. Status lives in each entry's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Import API and file format"
+description = "Check and create from JSON, duplicate search, JSON Schema, guide for the agent."
+verify = "API tests with a mixed file; the guide example passes."
+covers = ["CAP-15"]
+after = ["8.3"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Import page"
+description = "Upload, report, choose, create drafts."
+verify = "e2e."
+covers = ["CAP-15"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Race form in steps"
+description = "Steps in any order, autosave for drafts, country, province and city lists, phases, pack dates, banner maker, map."
+verify = "e2e: create, leave, return, publish."
+covers = ["CAP-16", "CAP-18", "CAP-19"]
+after = ["8.3", "10.1"]
+hitl = false
+risk = "high"

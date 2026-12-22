@@ -1,6 +1,17 @@
-import { Button, createTheme, type MantineColorsTuple, SegmentedControl } from "@mantine/core";
+import {
+  Badge,
+  Button,
+  Card,
+  createTheme,
+  Drawer,
+  type MantineColorsTuple,
+  Modal,
+  SegmentedControl,
+} from "@mantine/core";
 
-/** Course: the blue line painted on a marathon road. Primary actions and current selection. */
+/** Values and rules: DESIGN.md. The CSS variables for our own components are in styles/globals.css. */
+
+/** Actions, the current selection and progress. */
 const course: MantineColorsTuple = [
   "#eaf1ff",
   "#d3e0ff",
@@ -13,20 +24,20 @@ const course: MantineColorsTuple = [
   "#0c3fbd",
   "#0733a0",
 ];
-/** Flare: reserved for time pressure and change (countdowns, closing dates, clashes). */
+/** Amber, around `ask` and `now`: closing dates, clashes and other things that need the runner. */
 const flare: MantineColorsTuple = [
-  "#fff0e6",
-  "#ffe0cf",
-  "#fcbf9f",
-  "#f99c6b",
-  "#f67e3f",
-  "#f56b23",
-  "#f56013",
-  "#da5006",
-  "#c34600",
-  "#aa3a00",
+  "#fff7e5",
+  "#fff0cf",
+  "#ffe3ae",
+  "#ffd78f",
+  "#ffc65c",
+  "#ffb938",
+  "#a86c00",
+  "#966100",
+  "#8a5a00",
+  "#6b4500",
 ];
-/** Road greys for dark mode: text at 0, page at 8. */
+/** Dark mode: text at 0, surface at 6, page at 8. */
 const dark: MantineColorsTuple = [
   "#d5dbe5",
   "#b3bccb",
@@ -40,30 +51,44 @@ const dark: MantineColorsTuple = [
   "#0a0d12",
 ];
 
+const sheetTitle = { title: { fontSize: "1.25rem", fontWeight: 700, lineHeight: 1.2 } };
+
 export const theme = createTheme({
   primaryColor: "course",
   primaryShade: { light: 7, dark: 6 },
   colors: { course, flare, dark },
-  fontFamily: "'Sofia Sans Variable', system-ui, sans-serif",
+  fontFamily: "'Figtree Variable', system-ui, sans-serif",
   headings: {
-    fontFamily: "'Sofia Sans Condensed Variable', 'Sofia Sans Variable', system-ui, sans-serif",
-    fontWeight: "800",
+    fontWeight: "700",
     sizes: {
-      h1: { fontSize: "2.5rem", lineHeight: "1.05" },
-      h2: { fontSize: "2rem", lineHeight: "1.1" },
-      h3: { fontSize: "1.5rem", lineHeight: "1.15" },
-      h4: { fontSize: "1.25rem", lineHeight: "1.2" },
+      h1: { fontSize: "1.625rem", lineHeight: "1.12" },
+      h2: { fontSize: "1.25rem", lineHeight: "1.2" },
+      h3: { fontSize: "1.125rem", lineHeight: "1.25" },
+      h4: { fontSize: "1rem", lineHeight: "1.3" },
     },
   },
   fontSizes: { xs: "0.8125rem", sm: "0.9375rem", md: "1rem", lg: "1.125rem", xl: "1.25rem" },
+  lineHeights: { xs: "1.4", sm: "1.42", md: "1.42", lg: "1.42", xl: "1.42" },
+  radius: { md: "10px", lg: "14px" },
   defaultRadius: "md",
   cursorType: "pointer",
   respectReducedMotion: true,
   components: {
+    Badge: Badge.extend({
+      defaultProps: { radius: "sm" },
+      vars: () => ({ root: { "--badge-fz": "0.8125rem", "--badge-height": "1.5rem" } }),
+      styles: { root: { textTransform: "none", letterSpacing: 0 } },
+    }),
     Button: Button.extend({ styles: { label: { fontWeight: 700 } } }),
-    SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: "md" } }),
+    Card: Card.extend({ defaultProps: { radius: "lg", padding: 15 } }),
+    Drawer: Drawer.extend({ styles: sheetTitle }),
+    Modal: Modal.extend({ defaultProps: { radius: "lg" }, styles: sheetTitle }),
+    SegmentedControl: SegmentedControl.extend({
+      defaultProps: { color: "course", withItemsBorders: false },
+      styles: {
+        root: { background: "var(--surface)", border: "1px solid var(--line)" },
+        label: { fontWeight: 600 },
+      },
+    }),
   },
 });
-
-/** Orange text that stays readable on both grounds. */
-export const FLARE_TEXT = "light-dark(var(--mantine-color-flare-8), var(--mantine-color-flare-4))";

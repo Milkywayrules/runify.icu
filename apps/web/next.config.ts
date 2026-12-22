@@ -10,6 +10,8 @@ const config: NextConfig = {
   experimental: {
     optimizePackageImports: ["@mantine/core", "@mantine/hooks", "@tabler/icons-react"],
     agentUpgrade: false,
+    // Just above MAX_FILE_BYTES; the proxy cuts off anything longer, so the server could not explain it.
+    proxyClientMaxBodySize: "16mb",
   },
   // The root AGENTS.md is the only agent instruction file here.
   agentRules: false,

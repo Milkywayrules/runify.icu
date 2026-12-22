@@ -46,6 +46,8 @@ export async function startStack() {
     BETTER_AUTH_SECRET: "dev-only-secret-for-the-e2e-stack-only",
     INTERNAL_EVENTS_SECRET: "dev-only-events-secret-for-e2e-only",
     SMTP_URL: "",
+    GOOGLE_CLIENT_ID: "e2e",
+    GOOGLE_CLIENT_SECRET: "e2e",
   };
   if (!process.env.E2E_SKIP_BUILD)
     await run(["bun", "run", "build"], { ...env, NODE_ENV: "production" }, WEB);

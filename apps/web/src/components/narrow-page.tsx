@@ -9,9 +9,7 @@ export function NarrowPage({ title, children }: { title: string; children: React
       <Head>
         <title>{`${title} · runify.icu`}</title>
       </Head>
-      <Title order={1} size="h2">
-        {title}
-      </Title>
+      <Title order={1}>{title}</Title>
       {children}
     </Stack>
   );

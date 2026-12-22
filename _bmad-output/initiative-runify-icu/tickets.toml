@@ -47,3 +47,58 @@ slug = "epic-release"
 title = "runify.icu is live for the PO"
 covers = []
 after = [{ epic = 3, needs = "the season hub and feed" }, { epic = 5, needs = "the full tracer path" }, { epic = 6, needs = "the suggestion path" }]
+
+[[epic]]
+id = 8
+slug = "epic-race-facts"
+title = "A race carries every fact the new screens need"
+covers = ["CAP-14", "CAP-18", "CAP-19", "CAP-20", "CAP-22"]
+
+[[epic]]
+id = 9
+slug = "epic-race-admin"
+title = "Filling the catalog is quick"
+covers = ["CAP-15", "CAP-16"]
+after = [{ epic = 8, needs = "the new race facts" }]
+
+[[epic]]
+id = 10
+slug = "epic-new-look"
+title = "The app looks like the approved prototype"
+covers = ["CAP-17", "CAP-18", "CAP-20", "CAP-22"]
+after = [{ epic = 8, needs = "the new race facts" }]
+
+[[epic]]
+id = 11
+slug = "epic-registration-alerts"
+title = "Nobody misses a sale"
+covers = ["CAP-21"]
+after = [{ epic = 8, needs = "phases" }]
+
+[[epic]]
+id = 12
+slug = "epic-v2-release"
+title = "v2.0 is ready for the PO to try"
+covers = []
+after = [{ epic = 9, needs = "the admin side" }, { epic = 10, needs = "the runner side" }, { epic = 11, needs = "alerts" }, { epic = 13, needs = "files and memories" }, { epic = 14, needs = "notices and reports" }]
+
+[[epic]]
+id = 13
+slug = "epic-files-and-memories"
+title = "A race keeps its papers until it is over and its memories for good"
+covers = ["CAP-23", "CAP-24", "CAP-25"]
+after = [{ epic = 8, needs = "finish time" }]
+
+[[epic]]
+id = 14
+slug = "epic-trust"
+title = "Runners can trust the details"
+covers = ["CAP-26", "CAP-27"]
+after = [{ epic = 8, needs = "the race facts" }]
+
+[[epic]]
+id = 15
+slug = "epic-guide"
+title = "New runners find their way"
+covers = ["CAP-28"]
+after = [{ epic = 9, needs = "the new look" }]

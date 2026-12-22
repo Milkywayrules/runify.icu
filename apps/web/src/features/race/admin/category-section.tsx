@@ -1,17 +1,23 @@
-import { Alert, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
+import { Alert, Button, Group, Paper, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import type { CategoryRow, EditionDetail } from "@runify/validation";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
+import dayjs from "dayjs";
 import { useState } from "react";
 import { RaceLinks } from "@/components/race-links";
 import { api, unwrap } from "@/lib/api";
-import { formatDistance, formatFee, formatLegs } from "@/lib/format";
+import { formatDates, formatDistance, formatFee, formatLegs } from "@/lib/format";
 import { CategoryModal } from "./category-modal";
-import { adminEditionKey, adminEditionsKey } from "./keys";
+import type { EditionEditor } from "./edit/use-edition-editor";
 import { PublishControls } from "./publish-controls";
 
 const hoursAndMinutes = (minutes: number) =>
   minutes % 60 === 0 ? `${minutes / 60} h` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+
+interface Props {
+  edition: EditionDetail;
+  apply: EditionEditor["apply"];
+}
 
 function summary(row: CategoryRow) {
   return [
@@ -21,46 +27,46 @@ function summary(row: CategoryRow) {
         ? formatDistance(row.distanceMeters)
         : null,
     formatFee(row),
+    row.raceDate ? dayjs(row.raceDate).format("ddd D MMM") : null,
     row.startTime ? `Starts ${row.startTime}` : null,
     row.cutoffMinutes ? `Cut-off ${hoursAndMinutes(row.cutoffMinutes)}` : null,
+    row.racePackStartsOn
+      ? `Race pack ${formatDates(row.racePackStartsOn, row.racePackEndsOn)}`
+      : null,
   ]
     .filter(Boolean)
     .join(" · ");
 }
 
-export function CategorySection({ edition }: { edition: EditionDetail }) {
+export function CategorySection({ edition, apply }: Props) {
   const [editing, setEditing] = useState<CategoryRow | "new" | null>(null);
 
   return (
-    <Stack gap="sm" component="section" aria-labelledby="categories-title">
-      <Group justify="space-between" align="center">
-        <Title order={2} size="h3" id="categories-title">
-          Categories
-        </Title>
-        <Button size="xs" onClick={() => setEditing("new")}>
-          Add category
-        </Button>
-      </Group>
+    <Stack gap="sm">
       <Text size="sm" c="dimmed">
-        A category is what a runner saves, such as a half marathon. Each is published on its own,
+        A distance is what a runner saves, such as a half marathon. Each is published on its own,
         and the public sees it only when the race is published too.
       </Text>
       {edition.rows.length === 0 ? (
-        <Text c="dimmed">No categories yet.</Text>
+        <Text>No distances yet.</Text>
       ) : (
         <Stack gap="xs" component="ul" p={0} m={0} style={{ listStyle: "none" }}>
           {edition.rows.map((row) => (
             <li key={row.id}>
-              <CategoryItem edition={edition} row={row} onEdit={() => setEditing(row)} />
+              <CategoryItem apply={apply} row={row} onEdit={() => setEditing(row)} />
             </li>
           ))}
         </Stack>
       )}
+      <Button w="fit-content" onClick={() => setEditing("new")}>
+        Add distance
+      </Button>
       {editing && (
         <CategoryModal
           key={editing === "new" ? "new" : editing.id}
           edition={edition}
           row={editing === "new" ? null : editing}
+          apply={apply}
           onClose={() => setEditing(null)}
         />
       )}
@@ -69,27 +75,22 @@ export function CategorySection({ edition }: { edition: EditionDetail }) {
 }
 
 function CategoryItem({
-  edition,
+  apply,
   row,
   onEdit,
 }: {
-  edition: EditionDetail;
+  apply: Props["apply"];
   row: CategoryRow;
   onEdit: () => void;
 }) {
-  const queryClient = useQueryClient();
-  const accept = async (detail: EditionDetail) => {
-    queryClient.setQueryData(adminEditionKey(edition.id), detail);
-    await queryClient.invalidateQueries({ queryKey: adminEditionsKey });
-  };
   const publish = useMutation({
     mutationFn: (publishStatus: "published" | "unpublished") =>
-      unwrap(api.race.admin.rows({ id: row.id })["publish-status"].put({ publishStatus })),
-    onSuccess: accept,
+      apply(() =>
+        unwrap(api.race.admin.rows({ id: row.id })["publish-status"].put({ publishStatus })),
+      ),
   });
   const remove = useMutation({
-    mutationFn: () => unwrap(api.race.admin.rows({ id: row.id }).delete()),
-    onSuccess: accept,
+    mutationFn: () => apply(() => unwrap(api.race.admin.rows({ id: row.id }).delete())),
   });
 
   const confirmDelete = () =>
@@ -97,11 +98,11 @@ function CategoryItem({
       title: `Delete ${row.name}?`,
       children: (
         <Text size="sm">
-          This removes the category from the race. It cannot be undone. A category that runners have
+          This removes the distance from the race. It cannot be undone. A distance that runners have
           saved cannot be deleted; unpublish it instead.
         </Text>
       ),
-      labels: { confirm: "Delete category", cancel: "Keep it" },
+      labels: { confirm: "Delete distance", cancel: "Keep it" },
       confirmProps: { color: "red" },
       onConfirm: () => remove.mutate(),
     });
@@ -124,7 +125,7 @@ function CategoryItem({
         </Group>
         <RaceLinks links={row.links} />
         <PublishControls
-          noun="category"
+          noun="distance"
           status={row.publishStatus}
           pending={publish.isPending}
           problem={publish.error?.message ?? null}
@@ -139,7 +140,7 @@ function CategoryItem({
               loading={remove.isPending}
               onClick={confirmDelete}
             >
-              Delete category
+              Delete distance
             </Button>
           </Group>
         )}

@@ -27,6 +27,10 @@ When a row uses soft-delete:
 
 System or migration actors **MAY** use a documented sentinel id for bootstrap rows (see [`ops-bootstrap.md`](ops-bootstrap.md)).
 
+## Audit trail (CAP-14)
+
+`audit_trail`, append-only, owned by the history module: `id`, `at`, `actor_id`, `source` (`app`, `import`, `system`), `action` (`created`, `updated`, `published`, `unpublished`, `deleted`, `reviewed`), `entity_type` (`event_edition`, `category_row`, `race_photo`, `race_notice`, `race_report`, `race_suggestion`, `user_role`, `platform_setting`), `entity_id`, `parent_id` (the race a category belongs to), `changes` as `{field: {before, after}}` with the stored values. A trigger refuses update and delete. Audit columns stay out of `changes`. Runner data (entries, notes, times) is never recorded here.
+
 ## Orthogonal status dimensions (v1)
 
 **MUST NOT** collapse these into one `status` column.
@@ -82,6 +86,7 @@ Separate from catalog masterdata and from `hub_visibility`:
 - **`runner_status`** — `planned` (default), `registered`, `completed`, `dnf`, `skipped`.
 - **`priority`** — optional `A`, `B`, `C` (goal race, important, training race).
 - **`notes`** — free text for the runner only.
+- **`finish_seconds`** — optional, 1 second to 7 days, only from race day on. Setting it sets `runner_status` to `completed`; choosing another status clears it.
 
 Catalog field changes **do not** copy into notes; hub displays **live join** to catalog columns.
 

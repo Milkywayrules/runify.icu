@@ -1,0 +1,35 @@
+.card {
+  padding: 15px;
+  border-radius: var(--mantine-radius-lg);
+  background: var(--ask);
+  color: var(--ask-ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ask-ink);
+  border-radius: var(--mantine-radius-md);
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.action:first-child {
+  background: var(--ask-ink);
+  color: var(--ask);
+}
+.action:focus-visible {
+  outline-color: var(--ask-ink);
+}
+.action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

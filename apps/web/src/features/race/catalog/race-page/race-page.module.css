@@ -1,0 +1,237 @@
+.page {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.hero {
+  margin: calc(var(--mantine-spacing-md) * -1) calc(var(--mantine-spacing-md) * -1) 16px;
+}
+.source {
+  margin: 6px 16px 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.headText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.headText > p {
+  margin: 2px 0 0;
+}
+.place {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.place img {
+  margin-right: 6px;
+}
+.days {
+  margin-top: 14px;
+}
+.headText > .finish {
+  margin-top: 10px;
+}
+.finish strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.headText > .news {
+  margin-top: 10px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.actions:empty {
+  display: none;
+}
+.saves {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.checked {
+  padding-top: 32px;
+}
+.mapsLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+}
+.section {
+  padding-top: 26px;
+}
+.section:focus {
+  outline: none;
+}
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+.facts {
+  margin: 0;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts > div:first-child {
+  padding-top: 0;
+}
+.facts > div:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+/* A short label keeps its line; only the fact next to it wraps. */
+.facts dt {
+  overflow-wrap: break-word;
+}
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.stepFacts {
+  margin-top: 10px;
+}
+.open {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--ask);
+  color: var(--ask-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.overview {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+.prose {
+  max-width: 70ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cards {
+  display: grid;
+  gap: 10px;
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--mantine-radius-md);
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo {
+  display: block;
+  width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
+}
+.map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: var(--mantine-radius-lg);
+  background: var(--surface);
+}
+.showMap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--course);
+}
+@media (max-width: 47.99em) {
+  /* Waiting for the runner's own races: the bar would come and go. */
+  .actions[data-waiting] {
+    display: none;
+  }
+  .actions[data-bar] {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 95;
+    margin: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .actions[data-bar] > *,
+  .actions[data-bar] > div > * {
+    flex: 1 0 auto;
+  }
+  .page:has(.actions[data-bar]) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 48em) {
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .hero {
+    margin: 0;
+  }
+  .art {
+    overflow: hidden;
+    border-radius: var(--mantine-radius-lg);
+  }
+  .source {
+    margin-inline: 0;
+  }
+  .headText h1 {
+    font-size: 2.25rem;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .narrow {
+    max-width: 640px;
+  }
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .map {
+    aspect-ratio: 2 / 1;
+  }
+}

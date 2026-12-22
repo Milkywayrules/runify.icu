@@ -1,0 +1,1239 @@
+schema_version: "1.0"
+research_slug: v3-next-major-version
+generated_at: "2026-12-22T00:00:00Z"
+source_boundary: public-standard
+domain_primary: general
+domain_secondary: [legal, tech]
+# ids: S1-S21 and K1-K9 = Skeptic (pages it fetched or tried). M,I,V,U,A prefixes = worker reports (market, integrations, voice, ux-platform, ai-training).
+# opened_by_skeptic: true means the Skeptic fetched the page itself in this pass.
+sources:
+  - id: S1
+    url: "https://sbn.maybank.co.id/en/maybank-marathon/race-information/rules"
+    title: "Maybank Marathon race rules"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "The transfer and/or sale of a race registration is not permitted."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Also: pack collection by other personnel not permitted. Page year not shown."
+  - id: S2
+    url: "https://2024.borobudurmarathon.com/terms-conditions-bib-transfer/"
+    title: "Borobudur Marathon 2024 bib transfer T&C"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Bib transfer can only be done during the bib transfer periode, from 6th until 18th September 2024."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Ballot registrants only; via My Borobudur Marathon app. Found by Skeptic search."
+  - id: S3
+    url: "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/"
+    title: "WebKit: Web Push for Web Apps on iOS and iPadOS"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Now with iOS and iPadOS 16.4, we are adding support for Web Push to Home Screen web apps."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+  - id: S4
+    url: "https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers.md"
+    title: "Apple: Sending web push notifications"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Add web push to Home Screen web apps in iOS 16.4 or later and Webpages in Safari 16 for macOS 13 or later."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Gesture required; no invisible push; 4 KB payload."
+  - id: S5
+    url: "https://www.strava.com/legal/api_policy"
+    title: "Strava API Policy (effective 2026-06-01)"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "You may not retain Strava Data in your cache for longer than seven (7) days."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Also \u00a72.3 display to other users; \u00a75.3 AI Application ban; \u00a73.3 subscription requirement; \u00a76.1 capacity 9,999."
+  - id: S6
+    url: "https://communityhub.strava.com/developers-knowledge-base-14/strava-api-faq-12906"
+    title: "Strava API FAQ"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "The Standard Tier supports apps serving up to 9,999 athletes."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Also: no additional fee beyond subscription; apps exposing athlete data to third-party AI tools will not be approved."
+  - id: S7
+    url: "https://communityhub.strava.com/insider-journal-9/an-update-to-our-developer-program-13428"
+    title: "Strava: An update to our developer program"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "A Strava subscription will be required to access the API as a Standard Tier developer."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Effective 2026-06-01 new, 2026-06-30 existing; 'up to 10 athletes'."
+  - id: S8
+    url: "https://developers.strava.com/docs/getting-started/"
+    title: "Strava API getting started"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "A Strava subscription is a prerequisite for creating an app."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "New apps single-player (capacity 1); upgrade to 10 from dashboard; review beyond 10."
+  - id: S10
+    url: "https://9to5mac.com/2026/07/09/strava-gets-an-events-tab-with-upcoming-races-group-runs-more/"
+    title: "9to5Mac: Strava Events tab"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Users can search by distance, date, location, sport, elevation and temperature."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Live 2026-07-09; markets not named."
+  - id: S11
+    url: "https://webkit.org/blog/16993/news-from-wwdc25-web-technology-coming-this-fall-in-safari-26-beta/"
+    title: "WebKit: News from WWDC25"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "By default, every website added to the Home Screen opens as a web app."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "User may turn off 'Open as Web App'."
+  - id: S12
+    url: "https://www.facebook.com/legal/terms/"
+    title: "Facebook Terms (Indonesian)"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Anda tidak dapat mengakses atau mengumpulkan data dari Produk kami menggunakan cara otomatis"
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Covers Facebook Products; Instagram is under its own Terms (not read). Claim CORRECTED."
+  - id: S13
+    url: "https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_27_Tahun_2022"
+    title: "UU 27/2022 PDP (Wikisource transcription)"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Pengendali Data Pribadi wajib memastikan terdapat Pelindungan Data Pribadi yang memadai dan bersifat mengikat."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Art 56(1)-(5); Art 57 = administrative sanctions. Official BPK PDF downloaded but scanned, not parsed."
+  - id: S14
+    url: "https://siplawfirm.id/resources/pp-33-2026-pelindungan-data-pribadi"
+    title: "SIP Law Firm: PP 33/2026"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "mulai berlaku enam bulan kemudian, yaitu 16 Januari 2027"
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Promulgated 2026-07-16; Art 225; transfer: adequacy, safeguards, consent."
+  - id: S15
+    url: "https://katadata.co.id/finansial/makro/6a9979b7c5745/pp-pelindungan-data-pribadi-berlaku-januari-2027-ini-aturan-baru-data-anak"
+    title: "Katadata: PP PDP berlaku Januari 2027"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Aturan ini berlaku enam bulan sejak diundangkan atau pada 16 Januari 2027."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Independent of S14. Does not address small developers."
+  - id: S16
+    url: "https://www.goodnewsfromindonesia.id/short/war-tiket-merdeka-run-cuma-butuh-2-jam-antusiasme-hut-ri-kalahkan-sengitnya-konser-musik"
+    title: "Good News from Indonesia: Merdeka Run"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Tiket ajang lari Merdeka Run ludes terjual hanya dalam waktu dua jam"
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Article 2026-08-13; one outlet."
+  - id: S18
+    url: "https://www.cnbcindonesia.com/tech/20251031190226-37-681235/komdigi-ambil-foto-harus-izin-sebelum-beredar-di-internet"
+    title: "CNBC Indonesia: Komdigi on photos"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Nah kasusnya Fotoyu itu adalah persetujuan tidak eksplisit sebelum data diambil."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Also: 'Pada pihak platform juga akan dilakukan pemanggilan.' Outcome of summons not verified."
+  - id: S19
+    url: "https://openfreemap.org"
+    title: "OpenFreeMap"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Using our public instance is completely free: there are no limits on the number of map views or requests."
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "No API keys; commercial yes; attribution required; no SLA."
+  - id: S20
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+    title: "Anthropic pricing"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok ... $0.50 / MTok"
+    opened_by_worker: true
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Over 100k: $0.50/$2.50. Batch 50% off. Sonnet 5.5 $2/$10."
+  - id: S21
+    url: "https://developers.facebook.com/docs/instagram-platform/sharing-to-stories/"
+    title: "Meta: Sharing to Stories"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "You can integrate sharing into your Android and iOS apps so that users can share your content as an Instagram story."
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "No web path."
+  - id: K1
+    url: "https://help.instagram.com/581066165581870"
+    title: "Instagram Terms of Use"
+    tier: T0
+    fetch_status: failed
+    accessed_date: "2026-12-22"
+    excerpt: ""
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: skeptic
+    notes: "Fetch returned only 'Help Center' (script-rendered). Instagram's own automated-collection clause NOT verified."
+  - id: K2
+    url: "https://www.lb7.uscourts.gov/documents/19-1861URL1Termsofuse.pdf"
+    title: "Instagram Terms (2019 court copy)"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "clause barring creating accounts or collecting information in an automated way without express permission (search summary)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: skeptic
+    notes: "Fetch timed out. Old copy."
+  - id: K3
+    url: "https://developers.facebook.com/terms/"
+    title: "Meta Platform Terms (Indonesian)"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: ""
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "No automated-collection clause found in the fetched text."
+  - id: K4
+    url: "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
+    title: "UU 27/2022 at BPK"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: ""
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Page has abstract only; PDF is a scanned OCR file; articles not parsed."
+  - id: K5
+    url: "https://www.hukumonline.com/berita/a/transfer-data-lintas-negara-dan-ilusi-pelindungan-data-pribadi-pasca-putusan-mk-lt6981468330d9c"
+    title: "Hukumonline on MK ruling, Art 56"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "MK mempertahankan Pasal 56 UU PDP (search summary)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: skeptic
+    notes: "Ruling 137/PUU-XXIII/2025 read 2026-01-19 per Komdigi JDIH listing; outcome inferred."
+  - id: K6
+    url: "https://x.com/borobudurmrthn/status/1831996193011892597"
+    title: "Borobudur Marathon on X: bib transfer"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Transfer bib hanya berlaku untuk peserta yang mendaftar melalui pendaftaran Ballot"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: skeptic
+    notes: "Corroborates S2."
+  - id: K7
+    url: "https://about.instagram.com/blog/announcements/instagram-community-terms-of-use-faqs"
+    title: "Instagram ToU FAQ"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: ""
+    opened_by_worker: false
+    opened_by_skeptic: true
+    origin: skeptic
+    notes: "Does not address automated collection directly."
+  - id: K8
+    url: "https://documentation.onesignal.com/docs/web-push-for-ios"
+    title: "OneSignal iOS push"
+    tier: T2
+    fetch_status: failed
+    accessed_date: "2026-12-22"
+    excerpt: "On iOS 26 and iPadOS 26 and later, every site added to the Home Screen opens as a web app by default."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: skeptic
+    notes: "Skeptic fetch of /docs/web-push-for-ios returned 404; replaced by S11."
+  - id: K9
+    url: "https://www.fortuneidn.com/tech/komdigi-mau-panggil-pse-dan-asosiasi-perkara-fotografi-di-ruang-publik-00-5mjpg-pbzdm1"
+    title: "Fortune IDN: Komdigi to call PSE and associations"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Komdigi said it would call PSEs and associations (search summary)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: skeptic
+    notes: "Corroborates S18."
+  - id: M1
+    url: "https://lariku.info/borobudur-marathon-2019"
+    title: "lariku.info Borobudur 2019"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Only one ballot entry per individual is allowed, & may not be transferred to other person / category"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M2
+    url: "https://mojok.co/awam/kalender-event-lari-bergengsi-di-indonesia-tahun-2027/"
+    title: "Mojok / Popbela / GNFI calendars"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "not all organizers announced 2027 dates"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M3
+    url: "https://injourneydestination.id/en/2025/11/16/injourney-destination-management-siap-sambut-11-500-pelari-dari-38-negara-di-ajang-bank-jateng-borobudur-marathon-2025/"
+    title: "InJourney Borobudur 2025"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "registration via My Borobudur Marathon app or partners"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M5
+    url: "https://jatengprov.go.id/publik/banyak-yang-protes-tak-kebagian-tiket-borobudur-marathon-2018"
+    title: "Jateng provincial gov: Borobudur 2018/2019"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "10,000 tickets sold out in hours (2018)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M6
+    url: "https://www.ticketfairy.com/compare/ticketing/goers-vs-loket"
+    title: "Ticket Fairy: Goers vs Loket"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "GOERS 5% per ticket, min IDR 3,000"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M7
+    url: "https://ahotu.com/about-us"
+    title: "Ahotu / the5krunner"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "adding an event is completely free"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M8
+    url: "https://careers.letsdothis.com/organiser"
+    title: "Let's Do This"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "commission for incremental bookings"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M9
+    url: "https://info.runsignup.com/?p=148"
+    title: "RunSignup pricing"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "6% + $1 per cart"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M10
+    url: "https://www.findarace.com/us/race-directors"
+    title: "findarace"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "claimable event pages, reviews"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M12
+    url: "https://www.sinistersports.ca/bib_transfers"
+    title: "Sinister Sports bib transfers (Canada)"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "transfers via platform with fee; unofficial swaps may mean disqualification"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: M14
+    url: "https://amp.cbc.ca/news/canada/toronto/toronto-waterfront-marathon-online-bib-scam-1.7343515"
+    title: "CBC: Toronto bib scam"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "victims sent e-transfer for bibs sold online"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:market
+  - id: I2
+    url: "https://www.strava.com/legal/api"
+    title: "Strava legal/api"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Strava Data provided by a specific user can only be displayed or disclosed in your Developer Application to that user."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I3
+    url: "https://developers.strava.com/docs/rate-limits/"
+    title: "Strava rate limits"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "200 requests every 15 minutes, with up to 2,000 requests per day"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I4
+    url: "https://developers.strava.com/docs/authentication/"
+    title: "Strava authentication"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "activity:read ... visible to Everyone and Followers"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I5
+    url: "https://developers.strava.com/docs/webhooks/"
+    title: "Strava webhooks"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "acknowledge ... with a status code of 200 OK within two seconds"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I7
+    url: "https://developers.strava.com/guidelines/"
+    title: "Strava brand guidelines"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Never use Strava logos in any manner that implies ..."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I10
+    url: "https://communityhub.strava.com/developers-api-7/api-agreement-update-how-data-appears-on-3rd-party-apps-7636"
+    title: "Strava Nov 2024 agreement update"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Third-party apps are no longer able to display your Strava activity data ... to other users."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I11
+    url: "https://www.techrepublic.com/article/news-strava-api-scraping-crackdown/"
+    title: "TechRepublic"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "June 2026 update adds subscription requirements"
+    opened_by_worker: "no (403)"
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I12
+    url: "https://developer.garmin.com/gc-developer-program/overview/"
+    title: "Garmin developer programme"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "push only, with no historical data and limited user capacity"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I13
+    url: "https://garminrumors.com/garmin-connect-developer-program-personal-starter-enterprise/"
+    title: "GarminRumors"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "closed to new applications since March 2026; reopened October 2026"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I14
+    url: "https://openwearables.io/blog/garmin-connect-developer-program-reopened.md"
+    title: "OpenWearables"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Reopened 21 October 2026; billing starts 1 April 2027"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I15
+    url: "https://the5krunner.com/2026/09/14/garmin-developer-api-access-paused/"
+    title: "the5krunner"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Garmin stopped processing new applications in spring 2026"
+    opened_by_worker: "no (403)"
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I16
+    url: "https://developers.google.com/health/about"
+    title: "Google Health API"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "All Google Health API scopes are categorized as Restricted."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I17
+    url: "https://developer.android.com/health-and-fitness/health-connect/comparison-guide"
+    title: "Health Connect"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "compatible with Android SDK version 28 (Pie) and higher"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I18
+    url: "https://developer.apple.com/documentation/healthkit/about-the-healthkit-framework"
+    title: "Apple HealthKit"
+    tier: T0
+    fetch_status: failed
+    accessed_date: "2026-12-22"
+    excerpt: "Page returned only its title"
+    opened_by_worker: "yes (empty)"
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I21
+    url: "https://webkit.org/blog/16535/meet-declarative-web-push/"
+    title: "WebKit declarative web push"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "works without requiring an installed service worker; testable on iOS 18.4"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I22
+    url: "https://documentation.onesignal.com/docs/web-push-for-ios"
+    title: "OneSignal"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "every site added to the Home Screen opens as a web app by default"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I23
+    url: "https://nextjs.org/docs/app/guides/progressive-web-apps"
+    title: "Next.js PWA guide"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Web Push on iOS 16.4+ for applications installed to the home screen; web-push and VAPID"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I24
+    url: "https://web.dev/articles/push-notifications-overview"
+    title: "web.dev push"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "silent push: browsers currently don't allow that"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I25
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+    title: "Meta WhatsApp pricing"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Effective July 1, 2025 Meta charges on a per-message basis."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I26
+    url: "https://chatmaxima.com/id/whatsapp-api-pricing/indonesia/"
+    title: "ChatMaxima reseller IDR rates"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Marketing Rp586.33; Utility and Authentication Rp356.65, excluding 11% PPN"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I27
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review.md"
+    title: "WhatsApp template review"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "up to 24 hours for an approval decision"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I28
+    url: "https://help-center.qontak.com/hc/en-us/articles/48430892733465-Latest-WhatsApp-Message-Prices-October-2026"
+    title: "Qontak"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "per-message charging for all categories from 1 October 2026"
+    opened_by_worker: "no (403)"
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I29
+    url: "https://core.telegram.org/bots/faq"
+    title: "Telegram bots FAQ"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "bots can message their users at no cost within limits"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I30
+    url: "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    title: "Google sensitive scope verification"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "can take up to 10 days to complete"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I31
+    url: "https://developers.google.com/identity/protocols/oauth2/scopes"
+    title: "Google OAuth scopes"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "calendar.app.created ... make secondary Google calendars"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I32
+    url: "https://support.apple.com/121539"
+    title: "Apple calendar account help"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "sign in using an app-specific password instead"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I33
+    url: "https://usecarly.com/blog/google-calendar-ics-refresh-rate/"
+    title: "Carly: ICS refresh"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "refreshes roughly every 12 to 24 hours"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I34
+    url: "https://www.raceresult.com/en-ca/support/kbexport2?id=35643"
+    title: "RACE RESULT Simple API"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "static link without logging in to your customer account"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I35
+    url: "https://apis.io/providers/race-result/"
+    title: "APIs.io RACE RESULT"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "REST API requires API keys for the Customer ID being accessed"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I36
+    url: "https://api.chronotrack.com/dev/docs"
+    title: "ChronoTrack API"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "must originate from an application registered and approved by ChronoTrack"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I37
+    url: "https://run.id/main/overview"
+    title: "runID"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "official Indonesian partner of MyLaps"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I38
+    url: "https://operations.osmfoundation.org/policies/tiles/"
+    title: "OSMF tile policy"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Offline use is not permitted on tile.openstreetmap.org"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I40
+    url: "https://wiki.openstreetmap.org/wiki/Overpass_API"
+    title: "OSM wiki Overpass"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "quotas per IP; heavy use needs private instance"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I41
+    url: "https://www.tiket.com/affiliate"
+    title: "Tiket.com affiliate"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "affiliate service with API connection"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: I42
+    url: "https://datareportal.com/reports/digital-2026-indonesia"
+    title: "DataReportal Indonesia"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "WhatsApp 91.7% vs Telegram 61.6% (Statista 2024)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:integrations
+  - id: V2
+    url: "https://investortrust.id/lifestyle/66385/kiat-menang-war-flash-sale-tiket-5k-digiland-run-peserta-pakai-kartu-halo"
+    title: "Investortrust: Digiland Run"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Padahal yang lain rame bilang nggak dapet"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V3
+    url: "https://achmadnurhidayat.id/penyelenggara-buka-kuota-tambahan-merdeka-run-2026"
+    title: "Merdeka Run extra quota"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "organizer plans extra quota"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V5
+    url: "https://larisrun.com/"
+    title: "Laris Run rules"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "selling or handing over bibs is a violation"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V6
+    url: "https://btnrun.com/"
+    title: "BTN Run / Pocari Sweat Run / Kompas"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "surat kuasa bermaterai; Kompas paywalled (402)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V7
+    url: "https://investortrust.id/lifestyle/30914/ditutup-besok-ini-syarat-pengambilan-race-pack-jakim-2024"
+    title: "Jakim 2024 pickup"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "pickup requirements"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V8
+    url: "https://www.popbela.com/career/inspiration/kalender-event-lari-indonesia-2026-2027-n3v01-00-fzpls-cvd7ps"
+    title: "Popbela / Eraspace calendars"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "separate calendars per outlet"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V9
+    url: "https://www.indotelko.com/read/1783699077/strava-tambah-fitur-pencarian-race-dan-event-olahraga"
+    title: "IndoTelko: Strava race search"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Strava Events tab; Runna race data"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V10
+    url: "https://mojok.co/liputan/mendalam/maraknya-fotografer-pelari-di-jogja/"
+    title: "Mojok: runner photographers"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Meras privasinya dilanggar."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V11
+    url: "https://inet.detik.com/security/d-8185485/ramai-fotoyu-pakar-ingatkan-risiko-privasi-dan-pelanggaran-uu-pdp"
+    title: "Detik: FotoYu"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "FotoYu storing photos without consent goes viral"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V12
+    url: "https://mojok.co/liputan/urban/lari-malam-perempuan-rawan-catcalling-dan-cibiran-fomo/"
+    title: "Mojok: women night running"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "terpaksa mengubur dalam-dalam hobi lari malam"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V13
+    url: "https://www.thejakartapost.com/indonesia/2026/07/17/exercise-meets-anxiety-as-harassment-shadows-women-joggers"
+    title: "Jakarta Post"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "woman allegedly groped while jogging"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V14
+    url: "https://health.detik.com/kebugaran/d-8751320/gaduh-pelecehan-di-dunia-lari-ini-tips-pilih-pelatih-green-flag"
+    title: "Detik Health: harassment in running"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "allegations unproven"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V15
+    url: "https://www.malaymail.com/news/singapore/2026/12/04/a-disaster-byd-singapore-marathon-runners-slam-hour-long-queues-in-sweltering-heat/245907"
+    title: "Malay Mail: Singapore Marathon queues"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Singapore, not Indonesia"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V16
+    url: "https://investortrust.id/lifestyle/46992/pengambilan-race-pack-lancar-ribuan-pelari-siap-untuk-ifg-labuan-bajo-marathon-2024"
+    title: "Race pack pickup reports"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "mostly lancar (smooth)"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V17
+    url: "https://goodstats.id/article/5-event-lari-berlabel-world-athletics-di-indonesia-catat-jadwal-dan-harganya-wFIBg"
+    title: "Goodstats prices"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "10K Rp650,000 / 21K Rp800,000"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V18
+    url: "https://health.detik.com/kebugaran/d-8686363/baru-pertama-ikut-event-lari-5k-hingga-42k-catat-5-persiapan-ini"
+    title: "Detik Health first race"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "health check first"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V19
+    url: "https://jawapos.com/komunitas/2606080155/komunitas-lari-kian-berkembang-event-nasional-siapkan-kategori-hingga-half-marathon"
+    title: "Jawa Pos running trend"
+    tier: T1
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "running trend pushes more national events"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: V20
+    url: "https://www.trustpilot.com/review/runna.com?page=2"
+    title: "Trustpilot Runna / Mumsnet / Selular"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Enjoying the app but a little expensive"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:voice
+  - id: U1
+    url: "https://web.dev/articles/install-criteria"
+    title: "web.dev install criteria"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "at least 30 seconds and a tap; iOS: show manual install instructions"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U3
+    url: "https://www.magicbell.com/blog/pwa-ios-limitations-safari-support-complete-guide"
+    title: "MagicBell iOS PWA limits"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "seven-day storage cap; Safari-tab data not visible to Home Screen app"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U4
+    url: "https://developer.chrome.com/docs/capabilities/web-apis/web-share-target"
+    title: "Chrome web share target"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Chrome 76+ Android, installed apps only"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U5
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Badging_API"
+    title: "MDN Badging API"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Chrome Android unsupported"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U6
+    url: "https://heise.de/-10749652"
+    title: "heise iOS 26 web apps"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "every website added to the Home Screen opens as a web app by default"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U7
+    url: "https://support.strava.com/hc/en-us/articles/22067973274509-Your-Year-in-Sport"
+    title: "Strava Year in Sport"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "requires active subscription"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U8
+    url: "https://9to5mac.com/2026/12/11/strava-revamps-its-annual-fitness-recap-with-new-insights-collectible-cards-more/"
+    title: "9to5Mac Strava recap"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "collectible cards"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U9
+    url: "https://the5krunner.com/2026/11/30/yearbib-strava-year-in-sport-alternative/"
+    title: "Yearbib"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "training log card calendar"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U10
+    url: "https://uxdesign.cc/3-reframing-streaks-on-duolingo-5-ideas-for-a-more-healthy-and-flexible-approach-to-language-8fd89545771e"
+    title: "UX Collective: Duolingo streaks"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "freezes seen as prolonging the inevitable"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U11
+    url: "https://help.luma.com/p/event-guest-list.md"
+    title: "Luma guest list"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "host can hide guest list"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U12
+    url: "https://help.partiful.com/hc/en-us/articles/37861649246747-How-does-Partiful-protect-my-data"
+    title: "Partiful data"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "hidden guest list: only host sees RSVP"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U13
+    url: "https://www.pwc.com/id/en/publications/legal/legal-alert-2023-14.pdf"
+    title: "PwC ID / Chambers PDP"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "children's data is specific data"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U14
+    url: "https://web.dev/defining-core-web-vitals-thresholds"
+    title: "web.dev INP thresholds"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "INP good at 200 ms p75"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: U-L1
+    url: "docs/research/pdp-solo-indie-app/deep-research-brief.md"
+    title: "runify own PDP brief"
+    tier: own
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "There is no size exemption; effective 16 January 2027"
+    opened_by_worker: "yes (head)"
+    opened_by_skeptic: false
+    origin: worker:ux-platform
+  - id: A3
+    url: "https://aistudio.google.com/docs/pricing"
+    title: "Gemini pricing"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "Gemini 2.5 Flash-Lite $0.10 in / $0.40 out; free tier used to improve products"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A4
+    url: "https://developers.openai.com/api/docs/pricing"
+    title: "OpenAI pricing"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "gpt-5.4-nano $0.20 / $1.25"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A2
+    url: "https://platform.claude.com/docs/en/build-with-claude/vision"
+    title: "Claude vision cost"
+    tier: T0
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "An image costs ceil(width / 28) x ceil(height / 28) visual tokens."
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A6
+    url: "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/hashtag-search"
+    title: "Instagram hashtag search"
+    tier: T0
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "needs App Review"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A7
+    url: "https://arxiv.org/html/2509.12876v1"
+    title: "arXiv event extraction"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Qwen2.5-VL-7B textual event F1 41.6"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A8
+    url: "https://arxiv.org/html/2602.12203v1"
+    title: "arXiv ExStrucTiny"
+    tier: T1
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "open-source extraction declines with more fields"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A9
+    url: "https://www.hukumonline.com/berita/a/pasal-56-uu-pdp-dinilai-belum-memadai-melindungi-subjek-data-pribadi-lt68f98c9417fa9"
+    title: "Hukumonline Art 56"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "destination must have equal or higher protection"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A10
+    url: "https://www.hukumonline.com/berita/a/fasilitasi-transfer-data-dalam-art-tetap-berpayung-uu-pdp-lt699bfed1d8e8b/"
+    title: "Hukumonline ART transfers"
+    tier: T2
+    fetch_status: verified
+    accessed_date: "2026-12-22"
+    excerpt: "tetap tunduk pada aturan domestik"
+    opened_by_worker: true
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A11
+    url: "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/"
+    title: "ABA: Moffatt v Air Canada"
+    tier: T2
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Air Canada had to pay $650.88 CAD"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A12
+    url: "https://the5krunner.com/runna/runna-vs-garmin-coach/"
+    title: "Runna vs Garmin Coach"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Garmin Coach free for Garmin owners"
+    opened_by_worker: "no (403)"
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A13
+    url: "https://the5krunner.com/2026/02/21/runna-ai-marathon-training-injury/"
+    title: "Runna injury headline"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "Is your AI marathon training plan injuring you?"
+    opened_by_worker: "no (403)"
+    opened_by_skeptic: false
+    origin: worker:ai-training
+  - id: A14
+    url: "https://www.techradar.com/health-fitness/are-ai-training-apps-like-runna-putting-you-at-risk-of-injury-i-asked-a-real-life-running-coach"
+    title: "TechRadar Runna"
+    tier: T3
+    fetch_status: snippet-only
+    accessed_date: "2026-12-22"
+    excerpt: "headline only"
+    opened_by_worker: false
+    opened_by_skeptic: false
+    origin: worker:ai-training
+claims:
+  - {id: V1, text: "Strava API policy effective 2026-06-01", verdict: VERIFIED, source_ids: [S5]}
+  - {id: V2, text: "Strava data shown only to the athlete (s2.3)", verdict: VERIFIED, source_ids: [S5]}
+  - {id: V3, text: "Strava 7-day cache (s6.2)", verdict: VERIFIED, source_ids: [S5]}
+  - {id: V4, text: "Strava no AI use (s5.3); FAQ: no approval if data goes to third-party AI tools", verdict: VERIFIED, source_ids: [S5, S6]}
+  - {id: V5, text: "Strava developer subscription required, no extra fee; 11.99 USD price unverified", verdict: VERIFIED, source_ids: [S7, S8, S6]}
+  - {id: V6, text: "Strava capacity 1 then 10, then review", verdict: VERIFIED, source_ids: [S8, S6]}
+  - {id: V6b, text: "Worker-reported conflict 10 vs 9,999", verdict: CORRECTED, source_ids: [S6], note: "No conflict: >10 within Standard needs review; Standard tops out at 9,999"}
+  - {id: V7, text: "Strava Events tab and race search, July 2026", verdict: VERIFIED, source_ids: [S10], note: "Indonesia availability not stated"}
+  - {id: V8, text: "iOS web push needs 16.4+ and Home Screen install", verdict: VERIFIED, source_ids: [S3, S4]}
+  - {id: V9, text: "iOS 26 opens Home Screen sites as web apps by default", verdict: VERIFIED, source_ids: [S11]}
+  - {id: V10, text: "Meta terms forbid automated collection from Instagram", verdict: CORRECTED, source_ids: [S12, K1, K2, K7], note: "Verified for Facebook Products only; Instagram's own Terms not read"}
+  - {id: V11, text: "UU 27/2022 Art 56 cross-border transfer", verdict: VERIFIED, source_ids: [S13]}
+  - {id: V12, text: "Art 57 = record transfers", verdict: CORRECTED, source_ids: [S13], note: "Art 57 is administrative sanctions incl. breaches of Art 56(2)-(4)"}
+  - {id: V13, text: "PP 33/2026 applies from 2027-01-16", verdict: VERIFIED, source_ids: [S14, S15], note: "Two T2 sources; gazette not opened"}
+  - {id: V14, text: "Merdeka Run 2026 sold out in about 2 hours", verdict: VERIFIED, source_ids: [S16], note: "One outlet"}
+  - {id: V15, text: "Borobudur 2024 official bib transfer window 6-18 Sept", verdict: VERIFIED, source_ids: [S2, K6]}
+  - {id: V16, text: "Maybank Marathon bans bib transfer", verdict: VERIFIED, source_ids: [S1]}
+  - {id: V17, text: "FotoYu privacy controversy and Komdigi response (Oct 2025)", verdict: VERIFIED, source_ids: [S18, K9], note: "Summons outcome unverified"}
+  - {id: V18, text: "OpenFreeMap free, no key, commercial use allowed", verdict: VERIFIED, source_ids: [S19], note: "No SLA; attribution required"}
+  - {id: V19, text: "Claude Haiku 5.5 0.10 / 0.50 USD per MTok (prompts up to 100k)", verdict: VERIFIED, source_ids: [S20]}
+  - {id: V20, text: "Instagram Stories cannot be opened from the web", verdict: VERIFIED, source_ids: [S21]}
+  - {id: V21, text: "Garmin reopened 2026-10-21; WhatsApp IDR rates; Google ICS refresh 12-24 h; MK ruling outcome", verdict: UNVERIFIED, source_ids: [I13, I14, I26, I33, K5]}

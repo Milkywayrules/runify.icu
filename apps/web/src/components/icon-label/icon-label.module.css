@@ -1,0 +1,12 @@
+.label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.label svg {
+  flex: none;
+  /* Centres the icon on the first line, whatever the size of the text. */
+  height: 1.42em;
+  color: var(--muted);
+}

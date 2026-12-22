@@ -6,16 +6,16 @@ import {
   type Page,
 } from "@runify/validation";
 import dayjs from "dayjs";
-import { and, asc, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
+import { and, asc, eq, ilike, isNotNull, or, sql } from "drizzle-orm";
 import { Elysia } from "elysia";
 import { z } from "zod";
 import { todayInJakarta } from "../../../lib/dates";
 import type { Deps } from "../../../lib/deps";
 import { notFound } from "../../../lib/errors";
-import { listEditions, liveRows } from "./queries";
-import { publicEdition, toDetail } from "./shape";
+import { listEditions, publicDetail } from "./queries";
+import { expectedTo, firstDay, lastDay, publicEdition } from "./shape";
 
-const lastDay = sql`coalesce(${eventEdition.endDate}, ${eventEdition.startDate})`;
+/** A race with only an expected month counts as taking up that whole month. */
 const escapeLike = (text: string) => text.replace(/[\\%_]/g, "\\$&");
 
 export function catalogFilter(query: CatalogQuery, today = todayInJakarta()) {
@@ -33,16 +33,16 @@ export function catalogFilter(query: CatalogQuery, today = todayInJakarta()) {
         )
       : undefined,
     // Undated races stay unless the visitor asks for a date window.
-    query.includePast ? undefined : or(isNull(eventEdition.startDate), sql`${lastDay} >= ${today}`),
+    query.includePast ? undefined : or(sql`${lastDay} is null`, sql`${lastDay} >= ${today}`),
     query.from ? sql`${lastDay} >= ${monthStart(query.from)}` : undefined,
     query.to
-      ? sql`${eventEdition.startDate} < ${dayjs(monthStart(query.to)).add(1, "month").format("YYYY-MM-DD")}`
+      ? sql`${firstDay} < ${dayjs(monthStart(query.to)).add(1, "month").format("YYYY-MM-DD")}`
       : undefined,
   );
 }
 
 function browse(db: Database, query: CatalogQuery): Promise<Page<EditionListItem>> {
-  const dateOrder = sql`${eventEdition.startDate} asc nulls last`;
+  const dateOrder = sql`coalesce(${eventEdition.startDate}, ${expectedTo}) asc nulls last`;
   return listEditions(db, {
     where: catalogFilter(query),
     order:
@@ -77,7 +77,7 @@ export const browseApi = ({ db }: Deps) =>
           .from(eventEdition)
           .where(and(eq(eventEdition.slug, params.slug), publicEdition));
         if (!edition) throw notFound("Race");
-        return toDetail(edition, await liveRows(db, edition.id, true));
+        return publicDetail(db, edition);
       },
       { params: z.object({ slug: z.string().max(200) }) },
     );

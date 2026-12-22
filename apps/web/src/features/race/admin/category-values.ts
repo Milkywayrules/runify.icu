@@ -1,6 +1,6 @@
 import {
   type CategoryRow,
-  CategoryRowFields,
+  CreateCategoryRow,
   categoryRowProblems,
   type Leg,
   type RaceLink,
@@ -25,14 +25,17 @@ export interface CategoryValues {
   feeMin: number | string;
   feeMax: number | string;
   currency: string;
+  raceDate: string | null;
   startTime: string;
   cutoffHours: number | string;
   cutoffMinutes: number | string;
   description: string;
   benefits: string[];
   links: RaceLink[];
+  racePackStartsOn: string | null;
+  racePackEndsOn: string | null;
 }
-export type CategoryPayload = z.input<typeof CategoryRowFields>;
+export type CategoryPayload = z.input<typeof CreateCategoryRow>;
 
 /** Contract field names to the form's names. */
 export const CATEGORY_FIELD_NAMES = {
@@ -56,12 +59,15 @@ export const emptyCategory = (): CategoryValues => ({
   feeMin: "",
   feeMax: "",
   currency: "IDR",
+  raceDate: null,
   startTime: "",
   cutoffHours: "",
   cutoffMinutes: "",
   description: "",
   benefits: [],
   links: [],
+  racePackStartsOn: null,
+  racePackEndsOn: null,
 });
 
 export const categoryToValues = (row: CategoryRow, sport: Sport): CategoryValues => ({
@@ -75,12 +81,15 @@ export const categoryToValues = (row: CategoryRow, sport: Sport): CategoryValues
   feeMin: row.feeMin ?? "",
   feeMax: row.feeMax ?? "",
   currency: row.currency,
+  raceDate: row.raceDate,
   startTime: row.startTime ?? "",
   cutoffHours: row.cutoffMinutes ? Math.floor(row.cutoffMinutes / 60) : "",
   cutoffMinutes: row.cutoffMinutes ? row.cutoffMinutes % 60 : "",
   description: row.description ?? "",
   benefits: row.benefits,
   links: row.links,
+  racePackStartsOn: row.racePackStartsOn,
+  racePackEndsOn: row.racePackEndsOn,
 });
 
 const amount = (value: number | string) => (value === "" ? null : Number(value));
@@ -118,6 +127,7 @@ export function categoryPayload(
     feeMin: amount(v.feeMin),
     feeMax: amount(v.feeMax),
     currency: v.currency.trim().toUpperCase(),
+    raceDate: v.raceDate || null,
     startTime: v.startTime || null,
     cutoffMinutes: hasCutoff
       ? Number(v.cutoffHours || 0) * 60 + Number(v.cutoffMinutes || 0)
@@ -125,17 +135,29 @@ export function categoryPayload(
     description: v.description.trim() || null,
     benefits: v.benefits.map((benefit) => benefit.trim()).filter(Boolean),
     links: v.links.map((link) => ({ ...link, label: link.label.trim(), url: link.url.trim() })),
+    racePackStartsOn: v.racePackStartsOn || null,
+    racePackEndsOn: v.racePackEndsOn || null,
   };
   return { payload, errors };
 }
 
-export function validateCategory(v: CategoryValues, sport: Sport): Record<string, string> {
+export function validateCategory(
+  v: CategoryValues,
+  sport: Sport,
+  race?: { startDate: string | null; endDate: string | null },
+): Record<string, string> {
   const { payload, errors } = categoryPayload(v, sport);
-  const parsed = CategoryRowFields.safeParse(payload);
-  const problems = categoryRowProblems({
-    feeMin: payload.feeMin ?? null,
-    feeMax: payload.feeMax ?? null,
-  });
+  const parsed = CreateCategoryRow.safeParse(payload);
+  const problems = categoryRowProblems(
+    {
+      feeMin: payload.feeMin ?? null,
+      feeMax: payload.feeMax ?? null,
+      raceDate: payload.raceDate,
+      racePackStartsOn: payload.racePackStartsOn,
+      racePackEndsOn: payload.racePackEndsOn,
+    },
+    race,
+  );
   const found = parsed.success ? {} : renameFields(fieldErrors(parsed.error), CATEGORY_FIELD_NAMES);
   for (const key of Object.keys(found))
     if (key.startsWith("benefits.")) {

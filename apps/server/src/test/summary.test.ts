@@ -15,6 +15,7 @@ function entry(
     fee?: [number | null, number | null];
     currency?: string;
     name?: string;
+    raceDate?: string;
   } = {},
 ): ScheduleEntry {
   const id = `e${++n}`;
@@ -23,6 +24,13 @@ function entry(
     runnerStatus: over.status ?? "planned",
     priority: null,
     notes: null,
+    finishSeconds: null,
+    story: null,
+    resultsUrl: null,
+    photosUrl: null,
+    keepFiles: false,
+    files: [],
+    picture: null,
     hubVisibility: over.hub ?? "active",
     createdAt: "2026-12-01T00:00:00.000Z",
     row: {
@@ -34,8 +42,11 @@ function entry(
       feeMin: over.fee?.[0] ?? null,
       feeMax: over.fee?.[1] ?? null,
       currency: over.currency ?? "IDR",
+      raceDate: over.raceDate ?? null,
       startTime: null,
       cutoffMinutes: null,
+      racePackStartsOn: null,
+      racePackEndsOn: null,
       description: null,
       benefits: [],
       links: [],
@@ -48,6 +59,11 @@ function entry(
       sport: "running",
       startDate: over.start === undefined ? "2027-03-01" : over.start,
       endDate: over.end ?? null,
+      expectedMonth: null,
+      phases: [],
+      banner: null,
+      mapEmbedUrl: null,
+      checkedAt: null,
       timezone: "Asia/Jakarta",
       venue: null,
       city: null,
@@ -85,7 +101,33 @@ describe("next race", () => {
   });
 });
 
+describe("race day per distance", () => {
+  test("a distance with its own day counts to that day, and never clashes with its race", () => {
+    const sunday = entry({ start: "2027-04-03", end: "2027-04-04", raceDate: "2027-04-04" });
+    expect(summary([sunday]).next).toMatchObject({ date: "2027-04-04" });
+    const other = entry({ start: "2027-04-17" });
+    expect(summary([sunday, other]).clashes).toEqual([
+      { entryIds: [sunday.id, other.id], kind: "tight", gapDays: 13 },
+    ]);
+    const moved = entry({ start: "2027-05-01", raceDate: "2027-04-04" });
+    expect(summary([moved]).next).toMatchObject({ date: "2027-05-01" });
+  });
+});
+
 describe("clashes", () => {
+  test("two distances of one race never clash, and count once against another race", () => {
+    const saturday = entry({ start: "2027-04-03", end: "2027-04-04", name: "10K" });
+    const sunday = entry({ start: "2027-04-03", end: "2027-04-04", name: "Half" });
+    sunday.edition = saturday.edition;
+    expect(summary([saturday, sunday]).clashes).toEqual([]);
+    const other = entry({ start: "2027-04-10" });
+    expect(summary([saturday, sunday, other]).clashes).toEqual([
+      { entryIds: [saturday.id, other.id], kind: "tight", gapDays: 6 },
+    ]);
+    saturday.runnerStatus = "completed";
+    expect(summary([saturday, sunday, other]).clashes[0]?.entryIds[0]).toBe(sunday.id);
+  });
+
   test("flags overlaps and gaps under 14 days between adjacent races, in order", () => {
     const a = entry({ start: "2027-04-01", end: "2027-04-03" });
     const b = entry({ start: "2027-04-03" });

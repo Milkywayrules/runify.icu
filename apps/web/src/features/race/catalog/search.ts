@@ -36,13 +36,16 @@ export function toUrlQuery(query: CatalogQuery): Record<string, string> {
   return out;
 }
 
-export const hasFilters = (query: CatalogQuery) =>
-  Boolean(
-    query.q ||
-      query.sport ||
-      query.city ||
-      query.from ||
-      query.to ||
-      query.includePast ||
-      query.sort !== "date",
-  );
+/** Everything except the search text. */
+export const NO_FILTERS = {
+  sport: undefined,
+  city: undefined,
+  from: undefined,
+  to: undefined,
+  includePast: false,
+  sort: "date",
+} as const satisfies Partial<CatalogQuery>;
+
+/** How many filters are on; the search text has its own field. */
+export const countFilters = ({ q, page, ...filters }: CatalogQuery) =>
+  Object.keys(toUrlQuery({ ...filters, page: 1 })).length;

@@ -16,6 +16,7 @@
     "@runify/db": "workspace:*",
     "@runify/events": "workspace:*",
     "@runify/mailer": "workspace:*",
+    "@runify/storage": "workspace:*",
     "@runify/validation": "workspace:*",
     "better-auth": "catalog:",
     "dayjs": "catalog:",

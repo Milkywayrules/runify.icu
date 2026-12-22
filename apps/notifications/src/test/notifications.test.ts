@@ -7,7 +7,7 @@ import { createApp } from "../app";
 import { createDb } from "../db";
 import { loadEnv } from "../env";
 import { AppError, sessionUnavailable } from "../lib";
-import { render } from "../templates";
+import { render, topicOf } from "../templates";
 
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error("Run through `bun run test` so TEST_DATABASE_URL is set");
@@ -251,6 +251,56 @@ describe("reminder templates", () => {
       remind(7, 7, { startsOn: "2027-04-30", endsOn: null, venue: "Hall A" }).lines.join(" "),
     ).not.toContain("Hall A");
   });
+});
+
+test("collection days that differ by distance are named in one line", () => {
+  const { lines } = render({
+    ...edition([uuidv7()]),
+    type: "schedule.race.reminder",
+    payload: {
+      editionId: uuidv7(),
+      editionTitle: "Bromo Marathon",
+      stage: 3,
+      daysUntil: 3,
+      startDate: "2027-05-02",
+      racePack: { startsOn: "2027-04-29", endsOn: "2027-04-29", venue: "Hall A" },
+      packDays: [
+        { rowName: "5K", startsOn: "2027-04-29", endsOn: "2027-04-29" },
+        { rowName: "10K", startsOn: "2027-04-30", endsOn: "2027-05-01" },
+        { rowName: "Half", startsOn: null, endsOn: null },
+      ],
+    },
+  } as DomainEvent);
+  expect(lines[0]).toBe(
+    "Race pack collection at Hall A: 5K on 29 Apr, 10K on 30 Apr to 1 May, Half not announced yet.",
+  );
+});
+
+test("the message after a race names the distance when the runner saved several", () => {
+  const after = (rowName?: string) =>
+    render({
+      ...edition([uuidv7()]),
+      type: "schedule.race.after",
+      payload: {
+        entryId: uuidv7(),
+        editionTitle: "Bromo Marathon",
+        rowName,
+        step: "ask",
+        missing: ["medal"],
+        fileCount: 0,
+        deletesOn: null,
+      },
+    } as DomainEvent).title;
+  expect(after()).toBe("How was Bromo Marathon?");
+  expect(after("10K")).toBe("How was Bromo Marathon 10K?");
+});
+
+test("a stored message knows its topic", () => {
+  expect(topicOf("catalog.event_edition.updated", "Bromo Marathon is cancelled")).toBe(
+    "race_cancelled",
+  );
+  expect(topicOf("catalog.event_edition.updated", "Bromo Marathon changed")).toBe("race_changed");
+  expect(topicOf("something.newer", "Hello")).toBeNull();
 });
 
 test("env refuses the dev secret in production", () => {

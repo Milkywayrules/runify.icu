@@ -2,6 +2,7 @@ import { type Executor, SYSTEM_ACTOR_ID, userRole } from "@runify/db";
 import { ROLES, type Role } from "@runify/validation";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { AppError } from "../../../lib/errors";
+import { recordAudit } from "../../history";
 
 export async function rolesOf(db: Executor, userId: string): Promise<Role[]> {
   const rows = await db
@@ -51,6 +52,15 @@ export async function setRoles(
       roles.filter((role) => !current.includes(role)),
       actorId,
     );
-    return rolesOf(tx, userId);
+    const held = await rolesOf(tx, userId);
+    await recordAudit(tx, {
+      actorId,
+      action: "updated",
+      entityType: "user_role",
+      entityId: userId,
+      before: { roles: current },
+      after: { roles: held },
+    });
+    return held;
   });
 }

@@ -4,35 +4,32 @@ import {
   Group,
   Loader,
   Pagination,
-  Select,
-  SimpleGrid,
   Stack,
-  Switch,
   Text,
   TextInput,
   Title,
 } from "@mantine/core";
-import { MonthPickerInput } from "@mantine/dates";
-import { useDebouncedCallback, useDisclosure } from "@mantine/hooks";
+import { useDebouncedCallback } from "@mantine/hooks";
+import type { CatalogQuery, EditionListItem, Page } from "@runify/validation";
 import {
-  CATALOG_SORTS,
-  type CatalogQuery,
-  type EditionListItem,
-  type Page,
-  SPORTS,
-} from "@runify/validation";
-import { IconAdjustmentsHorizontal } from "@tabler/icons-react";
+  IconAdjustmentsHorizontal,
+  IconCalendarMonth,
+  IconLayoutGrid,
+  IconList,
+  IconPhoto,
+} from "@tabler/icons-react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import dayjs from "dayjs";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { EmptyState, ErrorState } from "@/components/states";
+import { useView, ViewSwitch } from "@/components/view-switch";
 import { api, unwrap } from "@/lib/api";
-import { SPORT_LABELS } from "@/lib/format";
 import classes from "./browse.module.css";
-import { RaceListItem } from "./race-list-item";
-import { catalogKey, hasFilters, parseCatalogQuery, toUrlQuery } from "./search";
+import { RaceCalendar } from "./race-calendar";
+import { RaceCards } from "./race-cards";
+import { FilterFields, FilterSheet } from "./race-filters";
+import { catalogKey, countFilters, NO_FILTERS, parseCatalogQuery, toUrlQuery } from "./search";
 
 export interface BrowseProps {
   initialQuery: CatalogQuery;
@@ -40,33 +37,25 @@ export interface BrowseProps {
   initialCities: string[] | null;
 }
 
-const SORT_LABELS: Record<(typeof CATALOG_SORTS)[number], string> = {
-  date: "Date, soonest first",
-  title: "Title, A to Z",
-};
-const monthValue = (month: string | undefined) => (month ? `${month}-01` : null);
-
-function byMonth(races: EditionListItem[], grouped: boolean): [string, EditionListItem[]][] {
-  if (!grouped) return [["Races", races]];
-  const groups = new Map<string, EditionListItem[]>();
-  for (const race of races) {
-    const month = race.startDate
-      ? dayjs(race.startDate).format("MMMM YYYY")
-      : "Date to be announced";
-    groups.set(month, [...(groups.get(month) ?? []), race]);
-  }
-  return [...groups];
-}
+const VIEWS = ["list", "grid", "photo", "calendar"] as const;
+const VIEW_OPTIONS = [
+  { value: "list", label: "List", icon: IconList },
+  { value: "grid", label: "Grid", icon: IconLayoutGrid },
+  { value: "photo", label: "Photo", icon: IconPhoto },
+  { value: "calendar", label: "Calendar", icon: IconCalendarMonth },
+] satisfies { value: (typeof VIEWS)[number]; label: string; icon: unknown }[];
 
 export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps) {
   const router = useRouter();
   const query = parseCatalogQuery(router.query);
   const [q, setQ] = useState(query.q ?? "");
+  const [view, setView] = useView("runify-races-view", VIEWS, "photo");
+  const [filtering, setFiltering] = useState(false);
   const fromServer = JSON.stringify(query) === JSON.stringify(initialQuery);
 
   const list = useQuery({
     queryKey: [...catalogKey, "list", query],
-    queryFn: () => unwrap(api.race.catalog.get({ query: query })),
+    queryFn: () => unwrap(api.race.catalog.get({ query })),
     initialData: fromServer ? (initial ?? undefined) : undefined,
     placeholderData: keepPreviousData,
   });
@@ -77,23 +66,24 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
     staleTime: 5 * 60_000,
   });
 
-  function go(change: Partial<CatalogQuery>) {
-    const next = { ...query, page: 1, ...change };
-    return router.push({ pathname: "/races", query: toUrlQuery(next) }, undefined, {
-      shallow: true,
-      scroll: false,
-    });
-  }
+  const url = (next: CatalogQuery) => ({ pathname: "/races", query: toUrlQuery(next) });
+  const quiet = { shallow: true, scroll: false };
+  const go = (change: Partial<CatalogQuery>) =>
+    router.push(url({ ...query, page: 1, ...change }), undefined, quiet);
   const search = useDebouncedCallback((text: string) => go({ q: text.trim() || undefined }), 350);
+  const reset = () => {
+    setQ("");
+    go({ ...NO_FILTERS, q: undefined });
+  };
 
   const data = list.data;
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
-  const refreshing = list.isPlaceholderData;
-  const [showFilters, filters] = useDisclosure(false);
-  const active = Object.keys(toUrlQuery(query)).filter((k) => k !== "q" && k !== "page").length;
+  const active = countFilters(query);
+  const narrowed = active > 0 || Boolean(query.q);
+  const fields = { query, cities: cities.data ?? [] };
 
   return (
-    <Stack gap="lg">
+    <Stack gap="md">
       <Head>
         <title>Races · runify.icu</title>
         <meta
@@ -102,12 +92,16 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
         />
         <link rel="canonical" href="/races" />
       </Head>
-      <Stack gap={4}>
+      <div className={classes.head}>
         <Title order={1}>Races</Title>
-        <Text c="dimmed" maw={640}>
-          Running, trail and triathlon across Indonesia. Add the ones you plan to do to your season.
-        </Text>
-      </Stack>
+        <ViewSwitch
+          label="Layout of the races"
+          value={view}
+          onChange={setView}
+          options={VIEW_OPTIONS}
+          iconsOnly
+        />
+      </div>
 
       <Stack
         component="form"
@@ -118,8 +112,8 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
       >
         <div className={classes.search}>
           <TextInput
-            label="Search"
-            placeholder="Race name, city or organiser"
+            aria-label="Search"
+            placeholder="Race, city or organizer"
             type="search"
             value={q}
             onChange={(e) => {
@@ -129,153 +123,92 @@ export function BrowsePage({ initialQuery, initial, initialCities }: BrowseProps
           />
           <Button
             variant="default"
-            className={classes.toggle}
+            className={classes.openSheet}
             leftSection={<IconAdjustmentsHorizontal size={20} aria-hidden />}
-            aria-expanded={showFilters}
-            aria-controls="race-filters"
-            onClick={filters.toggle}
+            onClick={() => setFiltering(true)}
           >
             {active > 0 ? `Filters (${active})` : "Filters"}
           </Button>
         </div>
-        <Stack
-          id="race-filters"
-          gap="sm"
-          className={classes.filters}
-          data-open={showFilters || undefined}
-        >
-          <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
-            <Select
-              label="Sport"
-              placeholder="All sports"
-              clearable
-              data={SPORTS.map((value) => ({ value, label: SPORT_LABELS[value] }))}
-              value={query.sport ?? null}
-              onChange={(value) => go({ sport: SPORTS.find((s) => s === value) })}
-            />
-            <Select
-              label="City"
-              placeholder="All cities"
-              clearable
-              searchable
-              nothingFoundMessage="No such city"
-              data={cities.data ?? []}
-              value={query.city ?? null}
-              onChange={(value) => go({ city: value ?? undefined })}
-            />
-            <MonthPickerInput
-              label="From month"
-              placeholder="Any"
-              clearable
-              valueFormat="MMM YYYY"
-              value={monthValue(query.from)}
-              onChange={(value) => go({ from: value ? dayjs(value).format("YYYY-MM") : undefined })}
-            />
-            <MonthPickerInput
-              label="To month"
-              placeholder="Any"
-              clearable
-              valueFormat="MMM YYYY"
-              value={monthValue(query.to)}
-              onChange={(value) => go({ to: value ? dayjs(value).format("YYYY-MM") : undefined })}
-            />
-          </SimpleGrid>
-          <Group justify="space-between" align="flex-end">
-            <Group align="flex-end" gap="md">
-              <Select
-                label="Sort by"
-                allowDeselect={false}
-                data={CATALOG_SORTS.map((value) => ({ value, label: SORT_LABELS[value] }))}
-                value={query.sort}
-                onChange={(value) => go({ sort: CATALOG_SORTS.find((s) => s === value) ?? "date" })}
-                w={190}
-              />
-              <Switch
-                label="Include past races"
-                checked={query.includePast}
-                onChange={(e) => go({ includePast: e.currentTarget.checked })}
-                pb={8}
-              />
-            </Group>
-            <Button
-              variant="default"
-              disabled={!hasFilters(query)}
-              onClick={() => {
-                setQ("");
-                router.push("/races", undefined, { shallow: true, scroll: false });
-              }}
-            >
+        <div className={classes.inline}>
+          <FilterFields {...fields} onChange={go} />
+          {narrowed && (
+            <Button variant="subtle" className={classes.reset} onClick={reset}>
               Reset filters
             </Button>
-          </Group>
-        </Stack>
+          )}
+        </div>
       </Stack>
+      <FilterSheet
+        {...fields}
+        opened={filtering}
+        onClose={() => setFiltering(false)}
+        // Takes the place of the sheet's own step in the history, so one press on back undoes it.
+        onApply={(next) => router.replace(url({ ...next, page: 1 }), undefined, quiet)}
+      />
 
-      <div aria-live="polite" aria-busy={refreshing}>
-        {list.error && !data ? (
-          <ErrorState error={list.error} retry={() => list.refetch()} />
-        ) : !data ? (
-          <Center mih={200}>
-            <Loader aria-label="Loading races" />
-          </Center>
-        ) : data.items.length === 0 ? (
-          hasFilters(query) ? (
-            <EmptyState
-              title="No races match these filters"
-              action={
-                <Button
-                  variant="light"
-                  onClick={() => {
-                    setQ("");
-                    router.push("/races", undefined, { shallow: true, scroll: false });
-                  }}
-                >
-                  Reset filters
-                </Button>
-              }
-            >
-              Try a wider month range, another city, or include past races.
-            </EmptyState>
+      {view === "calendar" ? (
+        <RaceCalendar
+          key={query.from}
+          query={query}
+          startMonth={data?.items.find((race) => race.startDate)?.startDate?.slice(0, 7)}
+        />
+      ) : (
+        <div aria-live="polite" aria-busy={list.isPlaceholderData}>
+          {list.error && !data ? (
+            <ErrorState error={list.error} retry={() => list.refetch()} />
+          ) : !data ? (
+            <Center mih={200}>
+              <Loader aria-label="Loading races" />
+            </Center>
+          ) : data.items.length === 0 ? (
+            <NoRaces narrowed={narrowed} reset={reset} />
           ) : (
-            <EmptyState title="No races are listed yet">
-              Race admins are still adding races. Check back soon.
-            </EmptyState>
-          )
-        ) : (
-          <Stack gap="md" style={{ opacity: refreshing ? 0.6 : 1 }}>
-            <Text size="sm" c="dimmed">
-              {data.total === 1 ? "1 race" : `${data.total} races`}
-              {pages > 1 && `, page ${data.page} of ${pages}`}
-            </Text>
-            {byMonth(data.items, query.sort === "date").map(([month, races]) => (
-              <section key={month} aria-label={month}>
-                {query.sort === "date" && (
-                  <Title order={2} size="h3" className={classes.month}>
-                    {month}
-                  </Title>
-                )}
-                <ul className={classes.list}>
-                  {races.map((race) => (
-                    <RaceListItem key={race.id} race={race} />
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </Stack>
-        )}
-      </div>
+            <Stack gap="sm" style={{ opacity: list.isPlaceholderData ? 0.6 : 1 }}>
+              <Text size="sm" c="dimmed">
+                {data.total === 1 ? "1 race" : `${data.total} races`}
+                {pages > 1 && `, page ${data.page} of ${pages}`}
+              </Text>
+              <RaceCards races={data.items} view={view} label="Races" />
+            </Stack>
+          )}
+        </div>
+      )}
 
-      {data && pages > 1 && (
-        <Group justify="center">
+      {view !== "calendar" && data && pages > 1 && (
+        <Group justify="center" mt="md">
           <Pagination
             value={data.page}
             onChange={(page) => go({ page })}
             total={pages}
-            size="sm"
             siblings={0}
+            getControlProps={(control) => ({
+              "aria-label": control === "next" ? "Next page" : "Previous page",
+            })}
           />
         </Group>
       )}
     </Stack>
+  );
+}
+
+function NoRaces({ narrowed, reset }: { narrowed: boolean; reset: () => void }) {
+  if (!narrowed)
+    return (
+      <EmptyState title="No races are listed yet">
+        Race admins are still adding races. Check back soon.
+      </EmptyState>
+    );
+  return (
+    <EmptyState
+      title="No races match these filters"
+      action={
+        <Button variant="light" onClick={reset}>
+          Reset filters
+        </Button>
+      }
+    >
+      Try a wider month range, another city, or include past races.
+    </EmptyState>
   );
 }

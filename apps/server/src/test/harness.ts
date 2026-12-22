@@ -1,5 +1,10 @@
+import { randomUUID } from "node:crypto";
+import { rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createDb, user } from "@runify/db";
 import { memoryMailer } from "@runify/mailer";
+import { diskStorage } from "@runify/storage";
 import type { Role } from "@runify/validation";
 import { eq, sql } from "drizzle-orm";
 import pino from "pino";
@@ -20,6 +25,7 @@ export function createHarness() {
   shared ??= createDb(url, { max: 5 });
   const db = shared;
   const mailer = memoryMailer();
+  const files = join(tmpdir(), `runify-test-files-${randomUUID()}`);
   const env = loadEnv({
     NODE_ENV: "test",
     PUBLIC_URL: ORIGIN,
@@ -28,7 +34,7 @@ export function createHarness() {
     BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret",
     INTERNAL_EVENTS_SECRET: "test-events-secret-test-events-secret",
   });
-  const deps = { env, db, mailer, logger: pino({ level: "silent" }) };
+  const deps = { env, db, mailer, storage: diskStorage(files), logger: pino({ level: "silent" }) };
   const app = createApp(deps);
 
   async function call<T = unknown>(
@@ -36,6 +42,8 @@ export function createHarness() {
     path: string,
     options: { body?: unknown; cookie?: string } = {},
   ) {
+    const { body } = options;
+    const isForm = body instanceof FormData;
     const response = await app.handle(
       new Request(`${ORIGIN}${path}`, {
         method,
@@ -43,9 +51,9 @@ export function createHarness() {
         headers: {
           origin: ORIGIN,
           ...(options.cookie ? { cookie: options.cookie } : {}),
-          ...(options.body === undefined ? {} : { "content-type": "application/json" }),
+          ...(body === undefined || isForm ? {} : { "content-type": "application/json" }),
         },
-        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        body: body === undefined || isForm ? body : JSON.stringify(body),
       }),
     );
     const text = await response.text();
@@ -74,14 +82,29 @@ export function createHarness() {
     return { id: found.id, cookie };
   }
 
-  /** Empties every domain table. Call in beforeEach. */
+  /**
+   * Empties every domain table except the append-only audit trail. Call in beforeEach.
+   * Deletes instead of truncating: a truncate rewrites every table file, about a second per test.
+   */
   async function reset() {
     mailer.sent.length = 0;
-    await db.execute(
-      sql`truncate "user", event_edition, event_outbox, platform_setting, verification cascade`,
-    );
+    await db.transaction(async (tx) => {
+      await tx.execute(sql`set local session_replication_role = replica`);
+      await tx.execute(sql`set local synchronous_commit = off`);
+      const tables = await tx.execute<{ name: string }>(sql`
+        select quote_ident(tablename) as name from pg_tables
+        where schemaname = 'public' and tablename <> 'audit_trail'`);
+      await tx.execute(sql.raw(tables.map((t) => `delete from ${t.name}`).join("; ")));
+    });
   }
 
-  return { ...deps, app, call, signIn, reset, close: async () => {} };
+  return {
+    ...deps,
+    app,
+    call,
+    signIn,
+    reset,
+    close: () => rm(files, { recursive: true, force: true }),
+  };
 }
 export type Harness = ReturnType<typeof createHarness>;

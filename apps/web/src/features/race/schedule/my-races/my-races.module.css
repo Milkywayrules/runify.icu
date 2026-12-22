@@ -1,0 +1,168 @@
+.page {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.year {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.year > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.pick {
+  flex: none;
+  width: 96px;
+  margin-top: 4px;
+}
+.list,
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* The square drawing, cut to 4:3. */
+.thumb {
+  flex: 0 0 84px;
+  height: 63px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.thumb > * {
+  margin-top: -12px;
+  border-radius: 0;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+/* The whole row answers to the press; the name is what is read out. */
+.name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mantine-radius-lg);
+}
+.name:focus-visible {
+  outline: 0;
+}
+.name:focus-visible::after {
+  outline: 3px solid var(--course);
+  outline-offset: 2px;
+}
+.meta {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.time {
+  flex: none;
+}
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.card,
+.finished {
+  position: relative;
+  min-width: 0;
+}
+.card {
+  padding: 15px;
+  border-radius: var(--mantine-radius-lg);
+  background: var(--surface);
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.line > strong {
+  flex: none;
+}
+.progress {
+  margin-top: 8px;
+}
+.finished .name {
+  font-size: 1.1875rem;
+}
+.month {
+  margin: 18px 0 2px;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.facts {
+  margin: 0;
+}
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fact:last-child {
+  border-bottom: 0;
+}
+.fact > dt {
+  min-width: 0;
+}
+.fact > dd {
+  flex: none;
+  max-width: 60%;
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.raceLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.more > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+@media (min-width: 48em) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}

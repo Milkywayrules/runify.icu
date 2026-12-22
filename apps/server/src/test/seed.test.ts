@@ -18,7 +18,7 @@ test("seeding twice changes nothing the second time, and the seeded password sig
   const first = await counts();
   await seedDev(h.db);
   expect(await counts()).toEqual(first);
-  expect(first).toEqual([3, 8, 2]);
+  expect(first).toEqual([3, 13, 7]);
 
   const login = await h.call("POST", "/api/auth/sign-in/email", {
     body: { email: "curator@runify.test", password: DEV_PASSWORD },
@@ -32,5 +32,5 @@ test("seeding twice changes nothing the second time, and the seeded password sig
     "/api/race/catalog?includePast=true&pageSize=50",
   );
   expect(catalog.body.items.map((i) => i.title)).not.toContain("Bukit Teh Ultra 2027");
-  expect(catalog.body.total).toBe(7);
+  expect(catalog.body.total).toBe(12);
 });

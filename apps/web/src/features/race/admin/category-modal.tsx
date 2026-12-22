@@ -18,10 +18,12 @@ import { TimeInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useMediaQuery } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { type CategoryRow, DISCIPLINES, type EditionDetail } from "@runify/validation";
+import { type CategoryRow, DISCIPLINES, type EditionDetail, phaseFees } from "@runify/validation";
 import { IconArrowDown, IconArrowUp, IconTrash } from "@tabler/icons-react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
+import dayjs from "dayjs";
 import { api, RequestError, unwrap } from "@/lib/api";
+import { formatFee } from "@/lib/format";
 import {
   CATEGORY_FIELD_NAMES,
   categoryPayload,
@@ -32,8 +34,9 @@ import {
   validateCategory,
 } from "./category-values";
 import { TRIATHLON_PRESETS, unitFor } from "./distance";
+import { DateField } from "./edit/date-field";
+import type { EditionEditor } from "./edit/use-edition-editor";
 import { changedFields, renameFields } from "./field-errors";
-import { adminEditionKey, adminEditionsKey } from "./keys";
 import { LinksEditor } from "./links-editor";
 
 const BENEFIT_SUGGESTIONS = [
@@ -53,36 +56,50 @@ const DISCIPLINE_OPTIONS = DISCIPLINES.map((value) => ({
   label: value === "swim" ? "Swim" : value === "bike" ? "Bike" : "Run",
 }));
 
+/** Each day of a race over several days, to pick one for a distance. */
+function raceDays({ startDate, endDate }: EditionDetail) {
+  if (!startDate || !endDate || endDate <= startDate) return [];
+  const count = Math.min(dayjs(endDate).diff(dayjs(startDate), "day") + 1, 31);
+  return Array.from({ length: count }, (_, i) => {
+    const day = dayjs(startDate).add(i, "day");
+    return { value: day.format("YYYY-MM-DD"), label: day.format("dddd D MMMM") };
+  });
+}
+
 interface Props {
   edition: EditionDetail;
   /** The category being edited, or null to add one. */
   row: CategoryRow | null;
+  apply: EditionEditor["apply"];
   onClose: () => void;
 }
 
-export function CategoryModal({ edition, row, onClose }: Props) {
-  const queryClient = useQueryClient();
+export function CategoryModal({ edition, row, apply, onClose }: Props) {
   const narrow = useMediaQuery("(max-width: 48em)");
   const multisport = MULTISPORT.includes(edition.sport);
+  const days = raceDays(edition);
   const baseline = row
     ? categoryToValues(row, edition.sport)
     : { ...emptyCategory(), layout: multisport ? ("legs" as const) : ("single" as const) };
   const form = useForm({
     initialValues: baseline,
-    validate: (values) => validateCategory(values, edition.sport),
+    validate: (values) => validateCategory(values, edition.sport, edition),
   });
 
   const save = useMutation({
     mutationFn: (values: typeof form.values) => {
       const { payload } = categoryPayload(values, edition.sport);
-      if (!row) return unwrap(api.race.admin.editions({ id: edition.id }).rows.post(payload));
       const base = categoryPayload(baseline, edition.sport).payload;
-      return unwrap(api.race.admin.rows({ id: row.id }).patch(changedFields(payload, base)));
+      return apply(() =>
+        unwrap(
+          row
+            ? api.race.admin.rows({ id: row.id }).patch(changedFields(payload, base))
+            : api.race.admin.editions({ id: edition.id }).rows.post(payload),
+        ),
+      );
     },
-    onSuccess: async (detail) => {
-      queryClient.setQueryData(adminEditionKey(edition.id), detail);
-      await queryClient.invalidateQueries({ queryKey: adminEditionsKey });
-      notifications.show({ message: row ? "Category saved" : "Category added" });
+    onSuccess: () => {
+      notifications.show({ message: row ? "Distance saved" : "Distance added" });
       onClose();
     },
     onError: (error) => {
@@ -92,6 +109,7 @@ export function CategoryModal({ edition, row, onClose }: Props) {
   });
 
   const { layout, legs } = form.values;
+  const fromPhases = row && phaseFees(edition.phases, row.id);
   const applyPreset = (preset: (typeof TRIATHLON_PRESETS)[number]) => {
     form.setValues({
       layout: "legs",
@@ -106,7 +124,10 @@ export function CategoryModal({ edition, row, onClose }: Props) {
     <Modal
       opened
       onClose={onClose}
-      title={row ? `Edit ${row.name}` : "Add a category"}
+      title={row ? `Edit ${row.name}` : "Add a distance"}
+      // A slip of the finger must not throw away what was typed.
+      closeOnClickOutside={!form.isDirty()}
+      closeOnEscape={!form.isDirty()}
       size="lg"
       fullScreen={narrow}
     >
@@ -119,7 +140,7 @@ export function CategoryModal({ edition, row, onClose }: Props) {
           )}
           {row?.publishStatus === "published" && (
             <Alert variant="light" color="gray">
-              This category is published. Runners who saved it will be told about changes.
+              This distance is published. Runners who saved it will be told about changes.
             </Alert>
           )}
           <TextInput
@@ -250,8 +271,15 @@ export function CategoryModal({ edition, row, onClose }: Props) {
             </Stack>
           )}
 
+          {row && fromPhases && (
+            <Text size="sm">
+              Fee: {formatFee({ ...fromPhases, currency: row.currency })}. It follows from the
+              registration phases.
+            </Text>
+          )}
           <SimpleGrid cols={{ base: 1, xs: 3 }}>
             <NumberInput
+              display={fromPhases ? "none" : undefined}
               label="Lowest fee"
               min={0}
               allowDecimal={false}
@@ -260,6 +288,7 @@ export function CategoryModal({ edition, row, onClose }: Props) {
               {...form.getInputProps("feeMin")}
             />
             <NumberInput
+              display={fromPhases ? "none" : undefined}
               label="Highest fee"
               min={0}
               allowDecimal={false}
@@ -275,6 +304,17 @@ export function CategoryModal({ edition, row, onClose }: Props) {
             />
           </SimpleGrid>
 
+          {days.length > 1 && (
+            <Select
+              label="Race day"
+              description="The race takes more days. Pick the day this distance is run."
+              inputWrapperOrder={["label", "input", "description", "error"]}
+              placeholder="Every day of the race"
+              clearable
+              data={days}
+              {...form.getInputProps("raceDate")}
+            />
+          )}
           <SimpleGrid cols={{ base: 1, xs: 2 }}>
             <TimeInput label="Start time" {...form.getInputProps("startTime")} />
             <Group gap="xs" align="flex-start" wrap="nowrap">
@@ -299,6 +339,16 @@ export function CategoryModal({ edition, row, onClose }: Props) {
             </Group>
           </SimpleGrid>
 
+          <SimpleGrid cols={{ base: 1, xs: 2 }}>
+            <DateField
+              label="Race pack from"
+              description="Only when it differs from the race's own days"
+              inputWrapperOrder={["label", "input", "description", "error"]}
+              {...form.getInputProps("racePackStartsOn")}
+            />
+            <DateField label="Race pack until" {...form.getInputProps("racePackEndsOn")} />
+          </SimpleGrid>
+
           <Textarea
             label="Description"
             autosize
@@ -321,7 +371,7 @@ export function CategoryModal({ edition, row, onClose }: Props) {
             links={form.values.links}
             errors={form.errors}
             onChange={(links) => form.setFieldValue("links", links)}
-            description="Optional when the race has links of its own. A published category needs a link on itself or its race."
+            description="Optional when the race has links of its own. A published distance needs a link on itself or its race."
           />
 
           <Group justify="flex-end">
@@ -329,7 +379,7 @@ export function CategoryModal({ edition, row, onClose }: Props) {
               Cancel
             </Button>
             <Button type="submit" loading={save.isPending}>
-              {row ? "Save category" : "Add category"}
+              {row ? "Save distance" : "Add distance"}
             </Button>
           </Group>
         </Stack>

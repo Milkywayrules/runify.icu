@@ -111,6 +111,23 @@ flowchart TB
 - **Prevents:** Cross-site cookies and CORS; notifications reading auth tables
 - **Rule:** The browser talks only to the web origin; Next rewrites `/api/*` to the server and `/notify/*` to notifications, and **MUST NOT** expose `/internal/*`. Notifications resolves sessions by forwarding the cookie to the server.
 
+### AD-13 — One history module [ADOPTED]
+
+- **Binds:** `apps/server/src/modules/history`, every module that changes shared data
+- **Prevents:** Audit writes scattered over handlers; history that can be edited; a dependency from `race` to `ops`
+- **Rule:** `history` is a leaf: every namespace **MAY** call its `index.ts`, it calls none. Its table is exported only from `@runify/db/history`, which only this module **MAY** import (checked by dependency-cruiser). Callers pass the transaction that made the change. A later activity log joins this module with its own table and a 12-month limit.
+
+### AD-14 — Scheduled work lives with its feature [ADOPTED]
+
+- **Binds:** reminders, registration alerts
+- **Rule:** A pass is a plain function that takes the database and the time, sends each message once through a unique key, and is started by one shared timer.
+
+### AD-15 — Outside services sit behind a package [ADOPTED]
+
+- **Binds:** `packages/mailer`, `packages/storage`, any later outside service
+- **Prevents:** Vendor calls in features; a missing account blocking development or tests
+- **Rule:** A package offers a small interface, a local version for development and tests, and the real one. `apps/server/src/lib/runtime.ts` picks from the environment; features receive it through `Deps`. `packages/storage`: `put`, `get`, `delete`. A key waits in `storage_cleanup` before its upload and after its removal; a timed pass deletes what is due, so no file is ever left behind unknown.
+
 ## Consistency Conventions
 
 | Concern | Convention |
@@ -162,6 +179,7 @@ packages/
   validation/src/          # Zod contracts
   events/src/              # event contracts, outbox
   mailer/src/              # SMTP auth email
+  storage/src/             # files: disk or S3-compatible bucket
 ```
 
 `apps/notifications` owns its own `notify` schema and migrations inside the app.

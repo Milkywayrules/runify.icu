@@ -52,6 +52,9 @@ When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, on
 - **Contracts first.** Change `packages/validation` (Zod) before a route or a form. Response shapes live there too; return ISO strings, never `Date`.
 - **Roles are enforced only by the `allow` macro** in `modules/account/rbac/guard.ts`. `allow: []` means signed in. UI gates are convenience.
 - **Errors:** throw `AppError`; never build an error body by hand.
+- **Audit trail:** every admin change calls `recordAudit(tx, …)` from `modules/history` in the same transaction. One admin action MUST NOT send a runner more than one notice.
+- **Timed work** is a plain function of database and time, listed in `modules/race/passes.ts`.
+- **Files** go through `deps.storage` and `modules/race/files/store.ts`, never straight to disk or a bucket.
 - **Domain events:** call `recordEvent(tx, …)` with the transaction that made the change. Never call notifications from a handler.
 - **Cross-namespace calls** go through a submodule's `index.ts`, `api.ts` or `public.ts`. `bun run lint` fails otherwise.
 - **Schema change:** edit `packages/db/src/schema`, run `bun run db:generate`, commit the migration. Domain tables spread `audit`.
@@ -68,6 +71,7 @@ When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, on
 
 - **Planning:** `_bmad-output/initiative-runify-icu/` (index: `initiative-runify-icu.md`)
 - **Code:** `apps/`, `packages/`; map in [README](README.md)
+- **Race import file:** [docs/import](docs/import/README.md). After changing its contract run `bun run docs:import-schema`.
 - **Design system:** [DESIGN.md](DESIGN.md) (how it looks), [EXPERIENCE.md](EXPERIENCE.md) (how it behaves)
 - **Deploy:** [docs/deploy.md](docs/deploy.md)
 - **Versions, tags, releases:** [docs/release.md](docs/release.md); add user-visible changes to `Unreleased` in [CHANGELOG.md](CHANGELOG.md)
@@ -78,7 +82,7 @@ When writing specs, tickets, PRs, or comments: use **MUST / MUST NOT / MAY**, on
 - BMad runtime: **`uv`** + `_bmad/scripts/*`; after clone run **`bmad setup`** if `_bmad/` is stale.
 - GitHub agent mutations: load env via `.cursor/skills/verasic-github-cli-init/scripts/load-gh-env.sh`, verify with `check-gh.sh` (not bare `gh auth status`).
 - Setup and dev: [README](README.md). Before calling work done: `bun run lint`, `bun run check-types`, `bun run test`, and `bun run test:e2e` for UI changes.
-- Tests run on a throwaway database created by `scripts/test.ts`; use the harness in `apps/server/src/test/harness.ts`.
+- Tests run on throwaway databases created by `scripts/test.ts`; use the harness in `apps/server/src/test/harness.ts`.
 - Required CI check name: **`ci`**.
 
 ## Conventions that differ from defaults

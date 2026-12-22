@@ -1,4 +1,5 @@
 import type { ScheduleEntry } from "@runify/validation";
+import { raceDaysOf } from "@runify/validation";
 import { addDays } from "../../../lib/dates";
 
 const DEFAULT_DURATION_MIN = 120;
@@ -66,8 +67,9 @@ export function zonedToUtc(date: string, time: string, zone: string): Date {
 
 function eventLines(entry: ScheduleEntry, publicUrl: string, now: Date): string[] | null {
   const { edition, row } = entry;
-  const start = edition.startDate;
-  if (!start || entry.runnerStatus === "skipped" || edition.eventStatus === "postponed")
+  const days = raceDaysOf(edition, row);
+  const start = days?.start;
+  if (!days || !start || entry.runnerStatus === "skipped" || edition.eventStatus === "postponed")
     return null;
 
   const when: string[] = [];
@@ -78,7 +80,7 @@ function eventLines(entry: ScheduleEntry, publicUrl: string, now: Date): string[
   } else {
     when.push(
       `DTSTART;VALUE=DATE:${compact(start)}`,
-      `DTEND;VALUE=DATE:${compact(addDays(edition.endDate ?? start, 1))}`,
+      `DTEND;VALUE=DATE:${compact(addDays(days.end, 1))}`,
     );
   }
   const place = [edition.venue, edition.city].filter(Boolean).join(", ");
